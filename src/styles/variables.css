@@ -1,0 +1,50 @@
+:root {
+  /* Brand Colour Palette */
+  --color-primary-orange: #FF6B00;
+  --color-secondary-orange: #FF8C00;
+  --color-golden-yellow: #FFC107;
+  --color-light-yellow: #FFF3C4;
+  --color-dark-bg: #151515;
+  --color-primary-text: #222222;
+  --color-secondary-text: #666666;
+  --color-white: #FFFFFF;
+  --color-light-bg: #FFFDF8;
+
+  /* Supporting Tokens */
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #FFF9EC;
+  --color-dark-surface: #1F1F1F;
+  --color-dark-muted: #B8B8B8;
+  --color-border: #EFE5D5;
+  --color-border-strong: #E4D2B4;
+  --color-dark-border: rgba(255, 255, 255, 0.12);
+  --color-orange-soft: rgba(255, 107, 0, 0.08);
+  --color-orange-hover: rgba(255, 107, 0, 0.14);
+  --color-orange-border: rgba(255, 107, 0, 0.28);
+  --color-yellow-soft: rgba(255, 193, 7, 0.18);
+
+  /* Gradients & Shadows */
+  --gradient-brand: linear-gradient(135deg, var(--color-primary-orange) 0%, var(--color-secondary-orange) 60%, var(--color-golden-yellow) 100%);
+  --gradient-indicator: linear-gradient(90deg, var(--color-primary-orange) 0%, var(--color-golden-yellow) 100%);
+  --shadow-sm: 0 2px 8px rgba(21, 21, 21, 0.05);
+  --shadow-header: 0 4px 20px rgba(21, 21, 21, 0.06);
+  --shadow-dropdown: 0 18px 42px rgba(21, 21, 21, 0.12);
+  --shadow-cta: 0 6px 18px rgba(255, 107, 0, 0.24);
+
+  /* Typography */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1320px;
+  --header-height: 76px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.18s ease;
+  --transition-base: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+

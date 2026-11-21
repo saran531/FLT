@@ -1,0 +1,143 @@
+export const SERVICES_DATA = [
+  {
+    id: 'website-application-development',
+    number: 'SERVICE 01',
+    title: 'Website & Application Development',
+    headline: 'Build Your Digital Foundation.',
+    description:
+      'Your digital presence is often the first impression people have of your business. Make it professional, meaningful and memorable.\n\nWe develop websites and applications that help businesses communicate their value, connect with customers and establish a strong digital foundation.',
+    offerings: [
+      'Corporate and business website development.',
+      'WordPress website development.',
+      'E-commerce website development.',
+      'Web application development.',
+      'Mobile application development.',
+      'Website redesign and maintenance.',
+      'Landing page development.',
+      'Website integration and optimisation.',
+    ],
+    businessOutcomes:
+      'Professional online presence, improved accessibility, stronger customer engagement and digital business opportunities.',
+    cta: 'Discuss Your Website Project',
+    route: '/services/website-application-development',
+    relatedIds: ['ai-business-solutions', 'branding-creative-design', 'digital-marketing-seo'],
+  },
+  {
+    id: 'ai-business-solutions',
+    number: 'SERVICE 02',
+    title: 'AI Business Solutions',
+    headline: 'Make Artificial Intelligence Work for Your Business.',
+    description:
+      'Artificial intelligence is creating new possibilities for businesses of every size.\n\nWe help businesses understand, explore and adopt practical AI solutions that simplify tasks, improve productivity and support better decision-making.',
+    offerings: [
+      'AI adoption consulting.',
+      'AI-powered business workflows.',
+      'Intelligent business assistants.',
+      'AI integration and implementation.',
+      'AI-powered content and productivity solutions.',
+      'Business process enhancement using AI.',
+      'AI awareness and training.',
+      'AI tools and application guidance.',
+    ],
+    businessOutcomes:
+      'Improved productivity, reduced repetitive work, better information access and smarter business processes.',
+    cta: 'Explore AI for Your Business',
+    route: '/services/ai-business-solutions',
+    relatedIds: ['business-automation', 'website-application-development', 'digital-marketing-seo'],
+  },
+  {
+    id: 'digital-marketing-seo',
+    number: 'SERVICE 03',
+    title: 'Digital Marketing & SEO',
+    headline: 'Get Seen. Get Discovered. Grow Digitally.',
+    description:
+      'Having a great business is only part of the journey. Your customers also need to find you.\n\nWe help businesses strengthen their online presence, improve search visibility and connect with relevant audiences through digital marketing strategies.',
+    offerings: [
+      'Search Engine Optimisation (SEO).',
+      'Local SEO.',
+      'Google Business Profile optimisation.',
+      'Social media management.',
+      'Social media marketing.',
+      'Online advertising campaigns.',
+      'Website content optimisation.',
+      'Digital visibility strategy.',
+      'Marketing creatives and campaign support.',
+    ],
+    businessOutcomes:
+      'Better online discoverability, stronger brand visibility, audience engagement and opportunities for business enquiries.',
+    cta: 'Improve Your Digital Visibility',
+    route: '/services/digital-marketing-seo',
+    relatedIds: ['branding-creative-design', 'website-application-development', 'ai-business-solutions'],
+  },
+  {
+    id: 'branding-creative-design',
+    number: 'SERVICE 04',
+    title: 'Branding & Creative Design',
+    headline: 'Build a Brand People Remember.',
+    description:
+      'Your brand is more than a logo. It is the identity, personality and experience people associate with your business.\n\nWe help businesses and professionals create a consistent visual identity and meaningful communication that reflects who they are.',
+    offerings: [
+      'Logo design and brand identity.',
+      'Brand guidelines.',
+      'Corporate branding.',
+      'Personal branding.',
+      'Social media creatives.',
+      'Marketing and promotional designs.',
+      'Business presentations.',
+      'Corporate profiles and brochures.',
+      'Visual communication materials.',
+    ],
+    businessOutcomes:
+      'Consistent brand identity, stronger recognition, professional presentation and meaningful audience connection.',
+    cta: 'Build Your Brand',
+    route: '/services/branding-creative-design',
+    relatedIds: ['website-application-development', 'digital-marketing-seo', 'business-automation'],
+  },
+  {
+    id: 'business-automation',
+    number: 'SERVICE 05',
+    title: 'Business Automation',
+    headline: 'Simplify Processes. Improve Productivity. Focus on Growth.',
+    description:
+      'Business growth often brings operational complexity. Repetitive tasks, disconnected systems and manual processes can consume valuable time.\n\nWe help businesses identify opportunities for automation and improve their workflows through practical technology and structured business processes.',
+    offerings: [
+      'Business process analysis.',
+      'Workflow automation.',
+      'Process digitisation.',
+      'Standard Operating Procedure (SOP) development.',
+      'Business system integration.',
+      'Productivity solutions.',
+      'Automated reporting and notifications.',
+      'Operational process improvement.',
+    ],
+    businessOutcomes:
+      'Better process consistency, reduced manual effort, improved operational visibility and increased productivity.',
+    cta: 'Automate Your Business',
+    route: '/services/business-automation',
+    relatedIds: ['ai-business-solutions', 'cloud-email-security', 'website-application-development'],
+  },
+  {
+    id: 'cloud-email-security',
+    number: 'SERVICE 06',
+    title: 'Cloud, Email & Security Solutions',
+    headline: 'Connect Your Business. Protect Your Digital Workplace.',
+    description:
+      'A reliable digital workplace needs the right tools, connected systems and responsible security practices.\n\nWe help businesses establish professional email environments, improve collaboration and explore suitable cloud and endpoint security solutions.',
+    offerings: [
+      'Professional business email setup.',
+      'Microsoft 365 implementation and configuration.',
+      'Business email migration.',
+      'Google Workspace collaboration solutions.',
+      'Cloud collaboration setup.',
+      'Email security configuration.',
+      'Endpoint security solutions through appropriate technology partners.',
+      'Technology setup and support.',
+    ],
+    businessOutcomes:
+      'Professional communication, improved collaboration, organised digital workspaces and better-managed technology security.',
+    cta: 'Strengthen Your Digital Workplace',
+    route: '/services/cloud-email-security',
+    relatedIds: ['business-automation', 'website-application-development', 'ai-business-solutions'],
+  },
+]
+

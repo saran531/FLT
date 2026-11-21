@@ -1,0 +1,326 @@
+/* ==========================================================================
+   FaithAndLifeTech - Footer Stylesheet
+   Theme: Orange (#FF6B00) + Golden Yellow (#FFC107) + Dark (#151515)
+   ========================================================================== */
+
+.site-footer {
+  background-color: #151515;
+  color: #FFFFFF;
+  border-top: 4px solid var(--color-primary-orange, #FF6B00);
+  position: relative;
+  width: 100%;
+}
+
+.footer-top-accent {
+  height: 2px;
+  background: linear-gradient(90deg, #FFC107 0%, #FF6B00 50%, transparent 100%);
+  opacity: 0.65;
+}
+
+.footer-main {
+  padding-block: clamp(48px, 6vw, 72px) clamp(36px, 4.5vw, 52px);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1.05fr 0.95fr 1fr;
+  gap: clamp(28px, 4vw, 44px);
+}
+
+/* Column 1 - Company */
+.footer-company-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  text-decoration: none;
+}
+
+.footer-brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 60%, #FFC107 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-weight: 850;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.35);
+}
+
+.footer-brand-name {
+  font-size: 1.25rem;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.footer-brand-name span {
+  color: #FFC107;
+}
+
+.footer-tagline {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #FFC107;
+  margin-bottom: 12px;
+  letter-spacing: 0.01em;
+}
+
+.footer-description {
+  font-size: 0.88rem;
+  color: #B8B8B8;
+  line-height: 1.68;
+  margin-bottom: 18px;
+}
+
+.footer-company-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-company-link {
+  font-size: 0.86rem;
+  color: #E0E0E0;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.footer-company-link:hover,
+.footer-company-link.active {
+  color: #FFC107;
+  transform: translateX(2px);
+}
+
+/* Column Headings */
+.footer-col-title {
+  font-size: 1rem;
+  font-weight: 750;
+  color: #FFFFFF;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  position: relative;
+  letter-spacing: -0.01em;
+}
+
+.footer-col-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #FF6B00 0%, #FFC107 100%);
+}
+
+.footer-link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #B8B8B8;
+  text-decoration: none;
+  line-height: 1.45;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.footer-link::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #FF6B00;
+  opacity: 0.7;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.footer-link:hover {
+  color: #FFC107;
+  transform: translateX(3px);
+}
+
+.footer-link:hover::before {
+  background-color: #FFC107;
+  opacity: 1;
+}
+
+.footer-link.active {
+  color: #FF8C00;
+  font-weight: 600;
+}
+
+.footer-link:focus-visible {
+  outline: 2px solid #FFC107;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Column 4 - Connect */
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: #B8B8B8;
+}
+
+.footer-contact-icon {
+  color: #FF6B00;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.footer-contact-link {
+  color: #B8B8B8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  word-break: break-word;
+}
+
+.footer-contact-link:hover {
+  color: #FFC107;
+}
+
+.footer-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background-color: rgba(255, 107, 0, 0.1);
+  border: 1px solid rgba(255, 107, 0, 0.22);
+  color: #FFC107;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Footer Legal Links Row (Separate Row) */
+.footer-legal-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #121212;
+  padding-block: 16px;
+}
+
+.footer-legal-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 28px;
+}
+
+.footer-legal-link {
+  font-size: 0.84rem;
+  color: #A0A0A0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-legal-link:hover,
+.footer-legal-link.active {
+  color: #FFC107;
+}
+
+.footer-legal-link:focus-visible {
+  outline: 2px solid #FFC107;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Footer Copyright Row (Separate Row) */
+.footer-copyright-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: #0D0D0D;
+  padding-block: 16px;
+}
+
+.footer-copyright-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+
+.footer-copyright-text {
+  font-size: 0.83rem;
+  color: #8E8E8E;
+  margin: 0;
+}
+
+.footer-copyright-text strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.footer-copyright-tagline {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #FFC107;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+/* Responsive Layout */
+@media (max-width: 1040px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footer-legal-inner {
+    justify-content: flex-start;
+    gap: 10px 18px;
+  }
+
+  .footer-copyright-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

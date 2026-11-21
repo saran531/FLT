@@ -1,0 +1,1200 @@
+/* ==========================================================================
+   FaithAndLifeTech - About Us Page Stylesheet
+   Theme: Orange (#FF6B00) + Golden Yellow (#FFC107) + Dark (#151515)
+   ========================================================================== */
+
+.flt-about {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--color-light-bg);
+}
+
+/* Base Section Structure */
+.flt-about-section {
+  position: relative;
+  padding-block: clamp(60px, 8vw, 108px);
+  width: 100%;
+}
+
+.flt-about-section--subtle {
+  background-color: var(--color-surface-subtle);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.flt-about-section--dark {
+  background-color: var(--color-dark-bg);
+  color: var(--color-white);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.flt-about-header {
+  text-align: center;
+  max-width: 820px;
+  margin-inline: auto;
+  margin-bottom: clamp(40px, 5.5vw, 68px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.flt-about-header--left {
+  text-align: left;
+  align-items: flex-start;
+  margin-inline: 0;
+}
+
+/* Badges */
+.flt-about-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-light-yellow);
+  border: 1px solid rgba(255, 193, 7, 0.55);
+  color: #8C4700;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.flt-about-badge--dark {
+  background-color: rgba(255, 193, 7, 0.12);
+  border-color: rgba(255, 193, 7, 0.35);
+  color: var(--color-golden-yellow);
+}
+
+.flt-about-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  box-shadow: 0 0 8px rgba(255, 107, 0, 0.6);
+}
+
+/* Typography Highlights */
+.flt-about-title {
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--color-primary-text);
+}
+
+.flt-about-section--dark .flt-about-title {
+  color: var(--color-white);
+}
+
+.flt-text-orange {
+  color: var(--color-primary-orange);
+}
+
+.flt-text-yellow {
+  color: #D69E00;
+}
+
+.flt-text-gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline;
+}
+
+.flt-about-intro-text {
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  color: var(--color-secondary-text);
+  line-height: 1.75;
+}
+
+/* Buttons */
+.flt-about-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 30px;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-brand);
+  color: var(--color-white);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-cta);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+  white-space: nowrap;
+}
+
+.flt-about-btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 10px 24px rgba(255, 107, 0, 0.36);
+  color: var(--color-white);
+}
+
+/* ==========================================================================
+   SECTION 01 – ABOUT HERO
+   ========================================================================== */
+.flt-about-hero {
+  position: relative;
+  padding-block: clamp(56px, 7.5vw, 96px);
+  background: radial-gradient(circle at 85% 20%, rgba(255, 193, 7, 0.14) 0%, transparent 50%),
+              radial-gradient(circle at 10% 70%, rgba(255, 107, 0, 0.09) 0%, transparent 45%),
+              var(--color-light-bg);
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.flt-about-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  align-items: center;
+  gap: clamp(40px, 5.5vw, 68px);
+}
+
+.flt-about-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.flt-about-hero-headline {
+  font-size: clamp(2.35rem, 4.2vw, 3.75rem);
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--color-primary-text);
+}
+
+.flt-about-hero-lead {
+  font-size: clamp(1.1rem, 1.3vw, 1.22rem);
+  font-weight: 500;
+  color: var(--color-primary-text);
+  line-height: 1.68;
+}
+
+.flt-about-hero-body {
+  font-size: 1.02rem;
+  color: var(--color-secondary-text);
+  line-height: 1.76;
+}
+
+.flt-about-hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.flt-about-pill-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary-text);
+  box-shadow: 0 2px 6px rgba(21, 21, 21, 0.04);
+}
+
+.flt-about-pill-icon {
+  color: var(--color-primary-orange);
+}
+
+/* Hero Technology Visual Composition */
+.flt-about-hero-visual-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flt-about-hero-visual-box {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1 / 1;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #FFFFFF 0%, #FFF8EC 100%);
+  border: 1.5px solid var(--color-border);
+  box-shadow: 0 24px 50px rgba(255, 107, 0, 0.12), 0 8px 24px rgba(21, 21, 21, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.flt-about-hero-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 107, 0, 0.22) 0%, rgba(255, 193, 7, 0.12) 50%, transparent 75%);
+  filter: blur(34px);
+  pointer-events: none;
+  animation: flt-about-pulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes flt-about-pulse {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  100% { transform: scale(1.12); opacity: 1; }
+}
+
+.flt-about-hero-orbit-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.flt-about-center-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  box-shadow: 0 0 35px rgba(255, 107, 0, 0.45);
+  z-index: 3;
+  text-align: center;
+}
+
+.flt-about-center-badge span {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.flt-about-orbit-card {
+  position: absolute;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  box-shadow: 0 6px 18px rgba(21, 21, 21, 0.08);
+  z-index: 4;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.flt-about-orbit-card:hover {
+  transform: scale(1.06);
+  border-color: var(--color-primary-orange);
+}
+
+.flt-about-orbit-card--1 { top: 8%; left: 50%; transform: translateX(-50%); }
+.flt-about-orbit-card--2 { top: 32%; right: 4%; }
+.flt-about-orbit-card--3 { bottom: 12%; right: 10%; }
+.flt-about-orbit-card--4 { bottom: 12%; left: 10%; }
+.flt-about-orbit-card--5 { top: 32%; left: 4%; }
+
+/* ==========================================================================
+   SECTION 02 – WHO WE ARE
+   ========================================================================== */
+.flt-who-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(40px, 6vw, 72px);
+}
+
+.flt-who-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.flt-who-p {
+  font-size: 1.05rem;
+  color: var(--color-secondary-text);
+  line-height: 1.78;
+}
+
+.flt-who-quote {
+  padding: 16px 22px;
+  border-left: 4px solid var(--color-primary-orange);
+  background-color: var(--color-surface-subtle);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-primary-text);
+  line-height: 1.6;
+}
+
+.flt-who-visual-card {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3.5vw, 36px);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.flt-who-visual-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.flt-who-visual-title {
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: var(--color-primary-text);
+}
+
+.flt-who-caps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.flt-who-cap-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-light-bg);
+  border: 1px solid var(--color-border);
+  transition: all var(--transition-fast);
+}
+
+.flt-who-cap-item:hover {
+  background: var(--color-surface-subtle);
+  border-color: var(--color-primary-orange);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.08);
+}
+
+.flt-who-cap-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--color-light-yellow);
+  color: var(--color-primary-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flt-who-cap-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-primary-text);
+}
+
+/* ==========================================================================
+   SECTION 03 – OUR STORY
+   ========================================================================== */
+.flt-story-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 4vw, 48px);
+}
+
+.flt-story-text-block {
+  max-width: 860px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+}
+
+.flt-story-p {
+  font-size: 1.08rem;
+  color: var(--color-secondary-text);
+  line-height: 1.8;
+}
+
+.flt-story-pillars-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 32px);
+  margin-top: 16px;
+}
+
+.flt-story-pillar-card {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.flt-story-pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-brand);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.flt-story-pillar-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-primary-orange);
+  box-shadow: 0 16px 36px rgba(255, 107, 0, 0.12);
+}
+
+.flt-story-pillar-card:hover::before {
+  opacity: 1;
+}
+
+.flt-story-pillar-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--color-light-yellow) 0%, #FFE699 100%);
+  color: var(--color-primary-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.12);
+}
+
+.flt-story-pillar-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-primary-text);
+}
+
+.flt-story-pillar-tagline {
+  font-size: 0.92rem;
+  color: var(--color-secondary-text);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   SECTIONS 04 & 05 – VISION & MISSION
+   ========================================================================== */
+.flt-vm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(24px, 3.5vw, 40px);
+}
+
+.flt-vm-card {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: 20px;
+  padding: clamp(32px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.flt-vm-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-primary-orange);
+  box-shadow: 0 20px 42px rgba(255, 107, 0, 0.14);
+}
+
+.flt-vm-card--vision::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 193, 7, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.flt-vm-card--mission::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 107, 0, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.flt-vm-card-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.flt-vm-icon-box {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary-orange);
+  background: var(--color-light-yellow);
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.1);
+}
+
+.flt-vm-card-title {
+  font-size: 1.6rem;
+  font-weight: 850;
+  color: var(--color-primary-text);
+  letter-spacing: -0.02em;
+}
+
+.flt-vm-card-text {
+  font-size: 1.08rem;
+  color: var(--color-secondary-text);
+  line-height: 1.78;
+}
+
+.flt-vm-card-text strong {
+  color: var(--color-primary-text);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SECTION 06 – OUR CORE VALUES
+   ========================================================================== */
+.flt-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 2.5vw, 30px);
+}
+
+.flt-value-card {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 2.5vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: all var(--transition-base);
+}
+
+.flt-value-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-golden-yellow);
+  box-shadow: 0 14px 32px rgba(255, 193, 7, 0.16);
+}
+
+.flt-value-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flt-value-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--color-light-yellow);
+  color: var(--color-primary-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-fast);
+}
+
+.flt-value-card:hover .flt-value-icon {
+  transform: scale(1.1) rotate(4deg);
+}
+
+.flt-value-num {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--color-primary-orange);
+  background-color: var(--color-orange-soft);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-orange-border);
+}
+
+.flt-value-title {
+  font-size: 1.25rem;
+  font-weight: 750;
+  color: var(--color-primary-text);
+}
+
+.flt-value-desc {
+  font-size: 0.95rem;
+  color: var(--color-secondary-text);
+  line-height: 1.68;
+}
+
+/* ==========================================================================
+   SECTION 07 – OUR PHILOSOPHY (Dark Section)
+   ========================================================================== */
+.flt-philo-section {
+  background-color: var(--color-dark-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.flt-philo-section::before {
+  content: '';
+  position: absolute;
+  top: -15%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 107, 0, 0.18) 0%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.flt-philo-section::after {
+  content: '';
+  position: absolute;
+  bottom: -15%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 193, 7, 0.14) 0%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.flt-philo-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(40px, 6vw, 72px);
+  position: relative;
+  z-index: 2;
+}
+
+.flt-philo-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.flt-philo-lead {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--color-white);
+  line-height: 1.65;
+}
+
+.flt-philo-p {
+  font-size: 1.05rem;
+  color: #C0C0C0;
+  line-height: 1.76;
+}
+
+.flt-philo-quote-box {
+  padding: 20px 24px;
+  border-left: 4px solid var(--color-golden-yellow);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--color-white);
+  line-height: 1.65;
+}
+
+.flt-philo-visual-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: clamp(28px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  backdrop-filter: blur(8px);
+}
+
+.flt-philo-equation-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.flt-philo-eq-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.25) 0%, rgba(255, 193, 7, 0.25) 100%);
+  color: var(--color-golden-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flt-philo-eq-title {
+  font-size: 1.02rem;
+  font-weight: 750;
+  color: var(--color-white);
+}
+
+.flt-philo-eq-desc {
+  font-size: 0.85rem;
+  color: #A0A0A0;
+}
+
+/* ==========================================================================
+   SECTION 08 – FOUNDER PROFILE
+   ========================================================================== */
+.flt-founder-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: flex-start;
+  gap: clamp(40px, 6vw, 72px);
+}
+
+.flt-founder-card-side {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: 24px;
+  padding: clamp(28px, 3.5vw, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.flt-founder-card-side::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-brand);
+}
+
+.flt-founder-avatar-placeholder {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFF3C4 0%, #FFE082 50%, #FFB74D 100%);
+  border: 4px solid var(--color-white);
+  box-shadow: 0 8px 24px rgba(255, 107, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #8C4700;
+  font-weight: 800;
+}
+
+.flt-founder-initials {
+  font-size: 2.2rem;
+  letter-spacing: -0.03em;
+  color: var(--color-primary-orange);
+}
+
+.flt-founder-name {
+  font-size: 1.6rem;
+  font-weight: 850;
+  color: var(--color-primary-text);
+  line-height: 1.25;
+}
+
+.flt-founder-designation {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-primary-orange);
+  background: var(--color-orange-soft);
+  border: 1px solid var(--color-orange-border);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+}
+
+.flt-founder-bio-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.flt-founder-p {
+  font-size: 1.02rem;
+  color: var(--color-secondary-text);
+  line-height: 1.76;
+}
+
+.flt-founder-highlights-box {
+  margin-top: 10px;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.flt-founder-highlights-title {
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: var(--color-primary-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flt-founder-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.92rem;
+  color: var(--color-secondary-text);
+  line-height: 1.6;
+}
+
+.flt-founder-check-icon {
+  color: var(--color-primary-orange);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SECTION 09 – OUR COMMITMENT
+   ========================================================================== */
+.flt-commit-box {
+  background: linear-gradient(145deg, #FFFFFF 0%, #FFF8EC 100%);
+  border: 1.5px solid var(--color-border);
+  border-radius: 28px;
+  padding: clamp(36px, 6vw, 68px);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(36px, 5vw, 64px);
+}
+
+.flt-commit-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.flt-commit-p {
+  font-size: 1.08rem;
+  color: var(--color-secondary-text);
+  line-height: 1.8;
+}
+
+.flt-commit-quote-accent {
+  font-size: 1.15rem;
+  font-weight: 750;
+  color: var(--color-primary-text);
+  border-left: 4px solid var(--color-primary-orange);
+  padding-left: 18px;
+  margin-top: 4px;
+}
+
+.flt-commit-visual-card {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: 20px;
+  padding: clamp(24px, 3.5vw, 36px);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.flt-commit-visual-stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-light-bg);
+  border: 1px solid var(--color-border);
+}
+
+.flt-commit-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-light-yellow);
+  color: var(--color-primary-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flt-commit-stat-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-primary-text);
+}
+
+/* ==========================================================================
+   SECTION 10 – FINAL CTA
+   ========================================================================== */
+.flt-about-final-cta-section {
+  position: relative;
+  background-color: var(--color-dark-bg);
+  padding-block: clamp(72px, 9vw, 120px);
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.flt-about-final-cta-mesh {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 40%, rgba(255, 107, 0, 0.24) 0%, transparent 55%),
+    radial-gradient(circle at 80% 60%, rgba(255, 193, 7, 0.18) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.flt-about-final-cta-box {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.flt-about-final-cta-title {
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  font-weight: 850;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--color-white);
+}
+
+/* ==========================================================================
+   SUBPAGE NAVIGATION & BREADCRUMBS
+   ========================================================================== */
+.flt-about-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--color-secondary-text);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.flt-about-breadcrumbs a {
+  color: var(--color-secondary-text);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.flt-about-breadcrumbs a:hover {
+  color: var(--color-primary-orange);
+}
+
+.flt-about-breadcrumbs span {
+  color: var(--color-primary-orange);
+  font-weight: 600;
+}
+
+.flt-about-subpage-hero {
+  position: relative;
+  padding-block: clamp(48px, 6vw, 84px);
+  background: radial-gradient(circle at 85% 20%, rgba(255, 193, 7, 0.12) 0%, transparent 50%),
+              radial-gradient(circle at 10% 70%, rgba(255, 107, 0, 0.08) 0%, transparent 45%),
+              var(--color-light-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.flt-about-subpage-hero-content {
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.flt-about-subnav-section {
+  padding-block: clamp(48px, 6vw, 76px);
+  background-color: var(--color-surface-subtle);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.flt-about-subnav-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.flt-about-subnav-card {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  text-decoration: none;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.flt-about-subnav-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-primary-orange);
+  box-shadow: 0 14px 28px rgba(255, 107, 0, 0.14);
+}
+
+.flt-about-subnav-card.active {
+  border-color: var(--color-primary-orange);
+  background: #FFFDF8;
+}
+
+.flt-about-subnav-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flt-about-subnav-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-light-yellow);
+  color: var(--color-primary-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flt-about-subnav-title {
+  font-size: 1.15rem;
+  font-weight: 750;
+  color: var(--color-primary-text);
+}
+
+.flt-about-subnav-desc {
+  font-size: 0.88rem;
+  color: var(--color-secondary-text);
+  line-height: 1.55;
+}
+
+.flt-about-subnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-primary-orange);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .flt-about-subnav-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flt-about-hero-grid,
+  .flt-who-grid,
+  .flt-philo-grid,
+  .flt-founder-grid,
+  .flt-commit-box {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .flt-story-pillars-row,
+  .flt-values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flt-vm-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .flt-story-pillars-row,
+  .flt-values-grid,
+  .flt-about-subnav-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-about-hero-visual-box {
+    max-width: 380px;
+  }
+
+  .flt-about-btn-primary {
+    width: 100%;
+  }
+}
+
+/* Accessibility: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .flt-about-hero-glow {
+    animation: none;
+  }
+  .flt-about-orbit-card,
+  .flt-story-pillar-card,
+  .flt-vm-card,
+  .flt-value-card,
+  .flt-who-cap-item {
+    transition: none;
+  }
+}
+

@@ -1,0 +1,1333 @@
+/* ==========================================================================
+   FaithAndLifeTech - Homepage Stylesheet
+   Theme: Orange (#FF6B00) + Golden Yellow (#FFC107) + Dark (#151515)
+   ========================================================================== */
+
+.flt-home {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--color-light-bg);
+}
+
+/* Base Section Structure */
+.flt-section {
+  position: relative;
+  padding-block: clamp(60px, 8vw, 108px);
+  width: 100%;
+}
+
+.flt-section--dark {
+  background-color: var(--color-dark-bg);
+  color: var(--color-white);
+}
+
+.flt-section--subtle {
+  background-color: var(--color-surface-subtle);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.flt-section-header {
+  text-align: center;
+  max-width: 780px;
+  margin-inline: auto;
+  margin-bottom: clamp(40px, 5.5vw, 68px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.flt-section-header--left {
+  text-align: left;
+  align-items: flex-start;
+  margin-inline: 0;
+}
+
+/* Badges */
+.flt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-light-yellow);
+  border: 1px solid rgba(255, 193, 7, 0.55);
+  color: #8C4700;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.flt-badge--dark {
+  background-color: rgba(255, 193, 7, 0.12);
+  border-color: rgba(255, 193, 7, 0.35);
+  color: var(--color-golden-yellow);
+}
+
+.flt-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  box-shadow: 0 0 8px rgba(255, 107, 0, 0.6);
+}
+
+/* Section Headings & Text */
+.flt-section-title {
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--color-primary-text);
+}
+
+.flt-section--dark .flt-section-title {
+  color: var(--color-white);
+}
+
+.flt-text-gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline;
+}
+
+.flt-section-intro {
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  color: var(--color-secondary-text);
+  line-height: 1.7;
+  max-width: 68ch;
+}
+
+.flt-section--dark .flt-section-intro {
+  color: #B5B5B5;
+}
+
+/* Buttons & Action Links */
+.flt-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-brand);
+  color: var(--color-white);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-cta);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+  white-space: nowrap;
+}
+
+.flt-btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 10px 24px rgba(255, 107, 0, 0.36);
+  color: var(--color-white);
+}
+
+.flt-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  color: var(--color-primary-text);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border: 1.5px solid var(--color-border-strong);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.flt-btn-secondary:hover {
+  background-color: var(--color-surface-subtle);
+  border-color: var(--color-primary-orange);
+  color: var(--color-primary-orange);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(21, 21, 21, 0.08);
+}
+
+.flt-btn-secondary--dark {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--color-white);
+}
+
+.flt-btn-secondary--dark:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--color-golden-yellow);
+  color: var(--color-golden-yellow);
+}
+
+.flt-card-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-primary-orange);
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-top: auto;
+  transition: gap var(--transition-fast), color var(--transition-fast);
+}
+
+.flt-card-cta-link:hover {
+  color: var(--color-secondary-orange);
+  gap: 12px;
+}
+
+/* ==========================================================================
+   SECTION 1 – HERO BANNER
+   ========================================================================== */
+.flt-hero-section {
+  position: relative;
+  padding-block: clamp(50px, 7vw, 90px);
+  background: radial-gradient(circle at 85% 20%, rgba(255, 193, 7, 0.12) 0%, transparent 50%),
+              radial-gradient(circle at 10% 70%, rgba(255, 107, 0, 0.08) 0%, transparent 45%),
+              var(--color-light-bg);
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.flt-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  align-items: center;
+  gap: clamp(40px, 5vw, 64px);
+}
+
+.flt-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.flt-hero-headline {
+  font-size: clamp(2.4rem, 4.2vw, 3.85rem);
+  font-weight: 850;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  color: var(--color-primary-text);
+}
+
+.flt-hero-lead {
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  color: var(--color-secondary-text);
+  line-height: 1.7;
+}
+
+.flt-hero-body {
+  font-size: 1rem;
+  color: var(--color-secondary-text);
+  line-height: 1.75;
+}
+
+.flt-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.flt-hero-trust-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.flt-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-secondary-text);
+}
+
+.flt-trust-icon {
+  color: var(--color-primary-orange);
+}
+
+/* Hero Creative Technology Visual */
+.flt-hero-visual-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flt-hero-visual-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1 / 1;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #FFFFFF 0%, #FFF7E8 100%);
+  border: 1.5px solid var(--color-border);
+  box-shadow: 0 24px 50px rgba(255, 107, 0, 0.12), 0 8px 24px rgba(21, 21, 21, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.flt-hero-glow-orb {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 107, 0, 0.22) 0%, rgba(255, 193, 7, 0.12) 50%, transparent 75%);
+  filter: blur(36px);
+  pointer-events: none;
+  animation: flt-pulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes flt-pulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.15); opacity: 1; }
+}
+
+.flt-tech-mesh {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.flt-mesh-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.flt-core-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  box-shadow: 0 0 35px rgba(255, 107, 0, 0.45);
+  z-index: 3;
+  text-align: center;
+}
+
+.flt-core-node span {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.flt-orbit-node {
+  position: absolute;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  box-shadow: 0 6px 18px rgba(21, 21, 21, 0.08);
+  z-index: 4;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.flt-orbit-node:hover {
+  transform: scale(1.05);
+  border-color: var(--color-primary-orange);
+}
+
+.flt-orbit-node--1 { top: 8%; left: 50%; transform: translateX(-50%); }
+.flt-orbit-node--2 { top: 32%; right: 4%; }
+.flt-orbit-node--3 { bottom: 12%; right: 10%; }
+.flt-orbit-node--4 { bottom: 12%; left: 10%; }
+.flt-orbit-node--5 { top: 32%; left: 4%; }
+
+.flt-orbit-icon {
+  color: var(--color-primary-orange);
+  display: flex;
+}
+
+.flt-hero-floating-badge {
+  position: absolute;
+  bottom: -12px;
+  right: -12px;
+  background: var(--color-dark-bg);
+  color: var(--color-white);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  z-index: 5;
+}
+
+.flt-hero-floating-badge span.sparkle-icon {
+  color: var(--color-golden-yellow);
+}
+
+/* ==========================================================================
+   SECTION 2 – INTRODUCTION TO FAITHANDLIFETECH
+   ========================================================================== */
+.flt-intro-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(40px, 6vw, 72px);
+}
+
+.flt-intro-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.flt-intro-p {
+  font-size: 1.05rem;
+  color: var(--color-secondary-text);
+  line-height: 1.78;
+}
+
+.flt-intro-p strong {
+  color: var(--color-primary-text);
+  font-weight: 700;
+}
+
+.flt-intro-highlight-quote {
+  padding: 16px 20px;
+  border-left: 4px solid var(--color-primary-orange);
+  background-color: var(--color-surface-subtle);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-primary-text);
+  line-height: 1.6;
+}
+
+.flt-intro-visual-card {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3.5vw, 36px);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.flt-intro-visual-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.flt-intro-visual-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-primary-text);
+}
+
+.flt-intro-pillars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.flt-intro-pillar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-light-bg);
+  border: 1px solid var(--color-border);
+  transition: all var(--transition-fast);
+}
+
+.flt-intro-pillar-item:hover {
+  background: var(--color-surface-subtle);
+  border-color: var(--color-primary-orange);
+  transform: translateX(4px);
+}
+
+.flt-pillar-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--color-light-yellow);
+  color: var(--color-primary-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flt-pillar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.flt-pillar-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-primary-text);
+}
+
+.flt-pillar-desc {
+  font-size: 0.85rem;
+  color: var(--color-secondary-text);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   SECTION 3 – OUR SERVICES
+   ========================================================================== */
+.flt-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 2.5vw, 30px);
+}
+
+.flt-service-card {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 2.5vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.flt-service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-brand);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.flt-service-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-orange-border);
+  box-shadow: 0 16px 36px rgba(255, 107, 0, 0.12), 0 4px 12px rgba(21, 21, 21, 0.04);
+}
+
+.flt-service-card:hover::before {
+  opacity: 1;
+}
+
+.flt-service-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flt-service-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--color-light-yellow) 0%, #FFE699 100%);
+  color: var(--color-primary-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.12);
+  transition: transform var(--transition-fast);
+}
+
+.flt-service-card:hover .flt-service-icon-box {
+  transform: scale(1.08) rotate(3deg);
+}
+
+.flt-service-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-primary-orange);
+  background-color: var(--color-orange-soft);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-orange-border);
+}
+
+.flt-service-title {
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.35;
+  color: var(--color-primary-text);
+  letter-spacing: -0.015em;
+}
+
+.flt-service-desc {
+  font-size: 0.94rem;
+  color: var(--color-secondary-text);
+  line-height: 1.68;
+  flex: 1 0 auto;
+}
+
+/* ==========================================================================
+   SECTION 4 – WHO WE EMPOWER
+   ========================================================================== */
+.flt-empower-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 2.5vw, 28px);
+}
+
+.flt-empower-grid > :nth-child(4),
+.flt-empower-grid > :nth-child(5) {
+  grid-column: span 1;
+}
+
+@media (min-width: 992px) {
+  .flt-empower-grid-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+  }
+  .flt-empower-item-5 {
+    width: calc(33.333% - 20px);
+  }
+  .flt-empower-item-5:nth-child(4),
+  .flt-empower-item-5:nth-child(5) {
+    width: calc(50% - 20px);
+    max-width: 520px;
+  }
+}
+
+.flt-empower-card {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 2.5vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: all var(--transition-base);
+}
+
+.flt-empower-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-golden-yellow);
+  box-shadow: 0 14px 32px rgba(255, 193, 7, 0.16);
+}
+
+.flt-empower-header-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.flt-empower-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--color-light-yellow);
+  color: #B56000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flt-empower-title {
+  font-size: 1.15rem;
+  font-weight: 750;
+  color: var(--color-primary-text);
+  line-height: 1.3;
+}
+
+.flt-empower-desc {
+  font-size: 0.92rem;
+  color: var(--color-secondary-text);
+  line-height: 1.68;
+}
+
+.flt-empower-cta-row {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(36px, 4.5vw, 52px);
+}
+
+/* ==========================================================================
+   SECTION 5 – WHY FAITHANDLIFETECH? (Dark contrast section)
+   ========================================================================== */
+.flt-why-section {
+  background-color: var(--color-dark-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.flt-why-section::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 107, 0, 0.15) 0%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.flt-why-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.flt-why-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  backdrop-filter: blur(8px);
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.flt-why-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 193, 7, 0.45);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 107, 0, 0.18);
+}
+
+.flt-why-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flt-why-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.25) 0%, rgba(255, 193, 7, 0.25) 100%);
+  color: var(--color-golden-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.flt-why-index {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.flt-why-card:hover .flt-why-index {
+  color: var(--color-golden-yellow);
+}
+
+.flt-why-card-title {
+  font-size: 1.1rem;
+  font-weight: 750;
+  color: var(--color-white);
+  line-height: 1.35;
+}
+
+.flt-why-card-desc {
+  font-size: 0.88rem;
+  color: #B0B0B0;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   SECTION 6 – OUR APPROACH (Structured 4-Step Process Layout)
+   ========================================================================== */
+.flt-home-process-container {
+  position: relative;
+  margin-top: clamp(32px, 4.5vw, 48px);
+}
+
+.flt-home-process-connector {
+  position: absolute;
+  top: 58px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 107, 0, 0.3) 0%,
+    rgba(255, 140, 0, 0.8) 50%,
+    rgba(255, 193, 7, 0.3) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.flt-home-process-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(18px, 2.2vw, 28px);
+}
+
+.flt-home-process-card {
+  background: var(--color-white);
+  border: 1.5px solid rgba(255, 107, 0, 0.16);
+  border-radius: var(--radius-lg);
+  padding: clamp(26px, 2.8vw, 34px) clamp(20px, 2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  box-shadow: 0 4px 18px rgba(21, 21, 21, 0.04);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.flt-home-process-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary-orange), var(--color-golden-yellow));
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.flt-home-process-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-primary-orange);
+  box-shadow: 0 16px 36px rgba(255, 107, 0, 0.12), 0 0 0 1px rgba(255, 107, 0, 0.2);
+}
+
+.flt-home-process-card:hover::before {
+  opacity: 1;
+}
+
+.flt-home-process-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.flt-home-process-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: #FFFDF8;
+  border: 2px solid rgba(255, 107, 0, 0.22);
+  color: var(--color-primary-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 5px #FFFDF8, 0 4px 12px rgba(255, 107, 0, 0.08);
+  transition: all var(--transition-fast);
+  z-index: 3;
+}
+
+.flt-home-process-card:hover .flt-home-process-icon {
+  background: var(--gradient-brand);
+  color: var(--color-white);
+  border-color: var(--color-white);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 5px #FFFDF8, 0 8px 22px rgba(255, 107, 0, 0.32);
+}
+
+.flt-home-process-num {
+  font-family: var(--font-heading, inherit);
+  font-size: 1.65rem;
+  font-weight: 850;
+  color: rgba(255, 107, 0, 0.35);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  transition: color var(--transition-fast);
+}
+
+.flt-home-process-card:hover .flt-home-process-num {
+  color: var(--color-primary-orange);
+}
+
+.flt-home-process-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-primary-text);
+  line-height: 1.32;
+  margin: 0;
+}
+
+.flt-home-process-desc {
+  font-size: 0.92rem;
+  color: var(--color-secondary-text);
+  line-height: 1.68;
+  margin: 0;
+}
+
+.flt-approach-cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(36px, 4.5vw, 54px);
+}
+
+@media (max-width: 1024px) {
+  .flt-home-process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .flt-home-process-connector {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .flt-home-process-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   SECTION 7 – OUR WORK (Portfolio Showcase)
+   ========================================================================== */
+.flt-work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 3vw, 32px);
+  margin-bottom: clamp(36px, 4vw, 48px);
+}
+
+.flt-work-card {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-base);
+}
+
+.flt-work-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-primary-orange);
+  box-shadow: 0 18px 40px rgba(255, 107, 0, 0.14);
+}
+
+.flt-work-preview-placeholder {
+  height: 200px;
+  background: linear-gradient(135deg, #FFF6E5 0%, #FFE9BF 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.flt-work-preview-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 107, 0, 0.16) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  opacity: 0.7;
+}
+
+.flt-work-placeholder-graphic {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-primary-orange);
+}
+
+.flt-work-placeholder-badge {
+  background: var(--color-white);
+  color: var(--color-primary-text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+}
+
+.flt-work-card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 0 auto;
+}
+
+.flt-work-card-category {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary-orange);
+}
+
+.flt-work-card-title {
+  font-size: 1.18rem;
+  font-weight: 750;
+  color: var(--color-primary-text);
+  line-height: 1.35;
+}
+
+.flt-work-card-desc {
+  font-size: 0.9rem;
+  color: var(--color-secondary-text);
+  line-height: 1.62;
+}
+
+.flt-work-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   SECTION 8 – TRAINING & CONSULTING HIGHLIGHT
+   ========================================================================== */
+.flt-training-container {
+  background: linear-gradient(145deg, #FFFFFF 0%, #FFF9EE 100%);
+  border: 1.5px solid var(--color-border);
+  border-radius: 24px;
+  padding: clamp(32px, 5vw, 64px);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(36px, 5vw, 64px);
+}
+
+.flt-training-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.flt-training-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.flt-training-item {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 4px 12px rgba(21, 21, 21, 0.03);
+  transition: all var(--transition-fast);
+}
+
+.flt-training-item:hover {
+  border-color: var(--color-primary-orange);
+  transform: translateX(6px);
+  box-shadow: 0 8px 20px rgba(255, 107, 0, 0.1);
+}
+
+.flt-training-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--color-light-yellow);
+  color: var(--color-primary-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flt-training-item-title {
+  font-size: 1.02rem;
+  font-weight: 750;
+  color: var(--color-primary-text);
+}
+
+.flt-training-item-desc {
+  font-size: 0.85rem;
+  color: var(--color-secondary-text);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   SECTION 9 – RESOURCES HIGHLIGHT
+   ========================================================================== */
+.flt-resources-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(18px, 2.2vw, 26px);
+  margin-bottom: clamp(36px, 4.5vw, 52px);
+}
+
+.flt-resource-card {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.flt-resource-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-golden-yellow);
+  box-shadow: 0 14px 30px rgba(255, 193, 7, 0.15);
+}
+
+.flt-resource-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flt-resource-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-surface-subtle);
+  color: var(--color-primary-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flt-resource-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #8C4700;
+  background: var(--color-light-yellow);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.flt-resource-title {
+  font-size: 1.1rem;
+  font-weight: 750;
+  color: var(--color-primary-text);
+  line-height: 1.35;
+}
+
+.flt-resource-desc {
+  font-size: 0.88rem;
+  color: var(--color-secondary-text);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   SECTION 10 – FINAL CALL TO ACTION
+   ========================================================================== */
+.flt-final-cta-section {
+  position: relative;
+  background-color: var(--color-dark-bg);
+  padding-block: clamp(72px, 9vw, 120px);
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.flt-final-cta-mesh {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 40%, rgba(255, 107, 0, 0.22) 0%, transparent 55%),
+    radial-gradient(circle at 80% 60%, rgba(255, 193, 7, 0.18) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.flt-final-cta-box {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 820px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.flt-final-cta-title {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 850;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--color-white);
+}
+
+.flt-final-cta-desc {
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  color: #D2D2D2;
+  line-height: 1.75;
+}
+
+.flt-final-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .flt-hero-grid,
+  .flt-intro-grid,
+  .flt-training-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .flt-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flt-why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flt-why-grid > :nth-child(5) {
+    grid-column: span 2;
+    max-width: 500px;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .flt-timeline-track {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .flt-timeline-track::before {
+    display: none;
+  }
+
+  .flt-resources-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .flt-hero-visual-container {
+    max-width: 380px;
+  }
+
+  .flt-services-grid,
+  .flt-empower-grid,
+  .flt-work-grid,
+  .flt-resources-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-why-grid > :nth-child(5) {
+    grid-column: span 1;
+    max-width: none;
+  }
+
+  /* Vertical timeline on mobile */
+  .flt-timeline-track {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .flt-timeline-step {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: 16px;
+  }
+
+  .flt-step-indicator {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+  }
+
+  .flt-step-digit {
+    font-size: 1.1rem;
+  }
+
+  .flt-hero-actions,
+  .flt-final-cta-buttons,
+  .flt-work-actions-row {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .flt-btn-primary,
+  .flt-btn-secondary {
+    width: 100%;
+  }
+}
+

@@ -1,0 +1,694 @@
+/* ==========================================================================
+   FaithAndLifeTech - Premium Digital Transformation Visual System
+   Hybrid: Digital Universe + Scroll Journey + 3D Floating + Blueprint
+   Theme: Orange (#FF6B00) + Golden Yellow (#FFC107) + Dark (#151515)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Digital Universe Ambient Canvas & Orbs
+   -------------------------------------------------------------------------- */
+.flt-digital-universe-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.flt-digital-universe-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Glow Orbs & Ambient Depth */
+.flt-digital-universe-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(255, 107, 0, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 18% 75%, rgba(255, 193, 7, 0.10) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 140, 0, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.flt-digital-universe-wrap.hero .flt-digital-universe-glow {
+  background:
+    radial-gradient(circle at 85% 25%, rgba(255, 107, 0, 0.18) 0%, transparent 48%),
+    radial-gradient(circle at 15% 70%, rgba(255, 193, 7, 0.15) 0%, transparent 52%),
+    radial-gradient(circle at 50% 10%, rgba(255, 140, 0, 0.08) 0%, transparent 65%);
+}
+
+.flt-digital-universe-wrap.dark .flt-digital-universe-glow {
+  background:
+    radial-gradient(circle at 80% 30%, rgba(255, 107, 0, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 20% 65%, rgba(255, 193, 7, 0.16) 0%, transparent 45%);
+}
+
+/* --------------------------------------------------------------------------
+   2. Digital Blueprint Technical Visuals
+   -------------------------------------------------------------------------- */
+.flt-blueprint-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Fine technical grid with soft edge vignette mask */
+.flt-blueprint-pattern {
+  position: absolute;
+  inset: 0;
+  background-size: 38px 38px;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0) 78%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0) 78%);
+}
+
+.flt-blueprint--light .flt-blueprint-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 107, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 107, 0, 0.06) 1px, transparent 1px);
+}
+
+.flt-blueprint--dark .flt-blueprint-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 193, 7, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 193, 7, 0.09) 1px, transparent 1px);
+}
+
+/* Corner Alignment Crosshairs */
+.flt-blueprint-corners {
+  position: absolute;
+  inset: 24px;
+  pointer-events: none;
+}
+
+.flt-corner-cross {
+  position: absolute;
+  font-family: var(--font-mono, monospace);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1;
+  user-select: none;
+}
+
+.flt-blueprint--light .flt-corner-cross {
+  color: rgba(255, 107, 0, 0.35);
+}
+
+.flt-blueprint--dark .flt-corner-cross {
+  color: rgba(255, 193, 7, 0.45);
+}
+
+.flt-corner-cross--tl { top: 0; left: 0; }
+.flt-corner-cross--tr { top: 0; right: 0; }
+.flt-corner-cross--bl { bottom: 0; left: 0; }
+.flt-corner-cross--br { bottom: 0; right: 0; }
+
+/* Technical Telemetry Tag */
+.flt-blueprint-tag {
+  position: absolute;
+  bottom: 22px;
+  right: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.flt-blueprint--light .flt-blueprint-tag {
+  background: rgba(255, 243, 196, 0.45);
+  border: 1px solid rgba(255, 107, 0, 0.22);
+  color: #8C4700;
+}
+
+.flt-blueprint--dark .flt-blueprint-tag {
+  background: rgba(21, 21, 21, 0.7);
+  border: 1px solid rgba(255, 193, 7, 0.35);
+  color: #FFC107;
+}
+
+.flt-blueprint-indicator {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-primary-orange);
+  box-shadow: 0 0 8px var(--color-primary-orange);
+}
+
+/* Subtle Animated Circuit Scanline */
+.flt-blueprint-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 107, 0, 0.5) 50%, transparent 100%);
+  opacity: 0.6;
+  animation: blueprintScan 14s linear infinite;
+}
+
+@keyframes blueprintScan {
+  0% {
+    top: -5%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    top: 105%;
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. 3D Floating Interface & Specular Sheen
+   -------------------------------------------------------------------------- */
+.flt-tilt-card {
+  position: relative;
+  border-radius: inherit;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.flt-tilt-card:hover {
+  box-shadow:
+    0 22px 50px rgba(255, 107, 0, 0.12),
+    0 8px 24px rgba(21, 21, 21, 0.05);
+  border-color: rgba(255, 140, 0, 0.45);
+}
+
+.flt-tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 5;
+  mix-blend-mode: overlay;
+}
+
+/* --------------------------------------------------------------------------
+   4. Cinematic Scroll Journey (Reveal Transitions)
+   -------------------------------------------------------------------------- */
+.flt-scroll-reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flt-reveal--fade-up {
+  transform: translateY(32px);
+}
+
+.flt-reveal--fade-in {
+  transform: none;
+}
+
+.flt-reveal--scale-up {
+  transform: scale(0.94) translateY(20px);
+}
+
+.flt-reveal--slide-right {
+  transform: translateX(-32px);
+}
+
+.flt-scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. Cinematic Section Dividers & Seams
+   -------------------------------------------------------------------------- */
+.flt-cinematic-divider {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  margin-block: 0;
+}
+
+.flt-divider-beam {
+  position: absolute;
+  inset: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 107, 0, 0.2) 20%,
+    rgba(255, 193, 7, 0.75) 50%,
+    rgba(255, 107, 0, 0.2) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgba(255, 107, 0, 0.3);
+}
+
+.flt-divider-badge {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 12px;
+  border-radius: 9999px;
+  background: #FFFDF8;
+  border: 1px solid rgba(255, 140, 0, 0.35);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8C4700;
+  box-shadow: 0 2px 10px rgba(255, 107, 0, 0.15);
+}
+
+.flt-divider--dark-to-light .flt-divider-badge,
+.flt-divider--light-to-dark .flt-divider-badge {
+  background: #151515;
+  color: #FFC107;
+  border-color: rgba(255, 193, 7, 0.4);
+}
+
+.flt-divider-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-primary-orange);
+  box-shadow: 0 0 6px var(--color-primary-orange);
+}
+
+/* --------------------------------------------------------------------------
+   6. Connected Visual Journey (Vertical Navigation Line)
+   -------------------------------------------------------------------------- */
+.flt-journey-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 107, 0, 0.3) 0%,
+    rgba(255, 193, 7, 0.4) 50%,
+    rgba(255, 107, 0, 0.2) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   7. Responsive & Reduced Motion Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .flt-blueprint-pattern {
+    background-size: 26px 26px;
+  }
+
+  .flt-blueprint-corners {
+    inset: 12px;
+  }
+
+  .flt-blueprint-tag {
+    display: none;
+  }
+
+  .flt-tilt-card {
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Website-Wide Interactive Card Modal Popup
+   -------------------------------------------------------------------------- */
+.flt-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 15, 15, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: clamp(16px, 3vw, 32px);
+  animation: fltBackdropFade 0.22s ease-out forwards;
+}
+
+@keyframes fltBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.flt-modal-container {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 720px;
+  max-height: min(88vh, 760px);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 193, 7, 0.35);
+  animation: fltModalScale 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  overflow: hidden;
+  outline: none;
+}
+
+@keyframes fltModalScale {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.flt-modal-top-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #FF6B00 0%, #FF8C00 50%, #FFC107 100%);
+  z-index: 5;
+}
+
+.flt-modal-close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FFFDF8;
+  border: 1px solid rgba(228, 210, 180, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666666;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.18s ease;
+}
+
+.flt-modal-close-btn:hover {
+  background: #FF6B00;
+  color: #FFFFFF;
+  border-color: #FF6B00;
+  transform: rotate(90deg);
+  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.35);
+}
+
+.flt-modal-close-btn:focus-visible {
+  outline: 2px solid #FF6B00;
+  outline-offset: 2px;
+}
+
+.flt-modal-header {
+  padding: clamp(24px, 3vw, 32px) clamp(24px, 3vw, 32px) 16px;
+  border-bottom: 1px solid #EFE5D5;
+  background: #FFFDF8;
+}
+
+.flt-modal-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.flt-modal-num-badge {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #FF6B00;
+  background: rgba(255, 107, 0, 0.12);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  letter-spacing: 0.06em;
+}
+
+.flt-modal-tag-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #B56000;
+  background: #FFF3C4;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.flt-modal-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.flt-modal-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.15) 0%, rgba(255, 193, 7, 0.2) 100%);
+  border: 1.5px solid rgba(255, 107, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FF6B00;
+  flex-shrink: 0;
+}
+
+.flt-modal-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 850;
+  color: #222222;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.flt-modal-headline {
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  font-weight: 700;
+  color: #FF6B00;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.flt-modal-body {
+  padding: clamp(20px, 2.5vw, 28px) clamp(24px, 3vw, 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: #FFFFFF;
+}
+
+.flt-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.flt-modal-body::-webkit-scrollbar-track {
+  background: #F5EFE4;
+}
+
+.flt-modal-body::-webkit-scrollbar-thumb {
+  background: #FF8C00;
+  border-radius: 9999px;
+}
+
+.flt-modal-desc-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flt-modal-paragraph {
+  font-size: 0.98rem;
+  color: #444444;
+  line-height: 1.72;
+  margin: 0;
+}
+
+.flt-modal-items-section {
+  background: #FFFDF8;
+  border: 1px solid #EFE5D5;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.flt-modal-items-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #222222;
+  margin: 0 0 14px 0;
+  letter-spacing: -0.01em;
+}
+
+.flt-modal-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 16px;
+}
+
+@media (max-width: 600px) {
+  .flt-modal-items-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flt-modal-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: #333333;
+  line-height: 1.5;
+}
+
+.flt-modal-item-icon {
+  color: #FF6B00;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.flt-modal-outcomes-box {
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.08) 0%, rgba(255, 193, 7, 0.12) 100%);
+  border-left: 4px solid #FF6B00;
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+}
+
+.flt-modal-outcomes-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8C4700;
+  margin-bottom: 6px;
+}
+
+.flt-modal-outcomes-text {
+  font-size: 0.94rem;
+  color: #222222;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.flt-modal-footer {
+  padding: 18px clamp(24px, 3vw, 32px);
+  border-top: 1px solid #EFE5D5;
+  background: #FFFDF8;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .flt-modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+.flt-modal-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 60%, #FFC107 100%);
+  color: #FFFFFF !important;
+  font-size: 0.94rem;
+  font-weight: 750;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.28);
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.flt-modal-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 107, 0, 0.38);
+}
+
+.flt-modal-btn-secondary {
+  padding: 11px 20px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1.5px solid #E4D2B4;
+  color: #555555;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.flt-modal-btn-secondary:hover {
+  border-color: #FF6B00;
+  color: #FF6B00;
+}
+
+/* Interactive Card Quick-Inspect Affordance */
+.flt-card-inspect-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary-orange, #FF6B00);
+  background: rgba(255, 107, 0, 0.08);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  margin-top: 10px;
+  border: 1px solid rgba(255, 107, 0, 0.2);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.flt-card-inspect-trigger:hover {
+  background: var(--color-primary-orange, #FF6B00);
+  color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flt-modal-backdrop,
+  .flt-modal-container {
+    animation: none !important;
+  }
+}
+
