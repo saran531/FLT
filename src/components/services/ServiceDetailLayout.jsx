@@ -120,7 +120,7 @@ function ServiceDetailLayout({ service, visualContent, offeringIcon: OfferingIco
               </h2>
               <p className="flt-services-intro-text">
                 Technology is only as valuable as the real-world results it delivers.
-                Here is what you can expect when partnering with FaithAndLifeTech.
+                Here is what you can expect when partnering with Faithandlifetech.
               </p>
             </div>
 

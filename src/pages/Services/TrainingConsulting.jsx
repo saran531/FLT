@@ -232,7 +232,7 @@ function TrainingConsulting() {
               </p>
 
               <p className="flt-training-hero-body">
-                At FaithAndLifeTech, we believe that technology adoption begins with knowledge.
+                At Faithandlifetech, we believe that technology adoption begins with knowledge.
                 Through training, workshops and business consulting, we help individuals and
                 organisations strengthen their capabilities and prepare for emerging opportunities.
               </p>
@@ -253,43 +253,102 @@ function TrainingConsulting() {
               <div className="flt-training-hero-visual-box">
                 <div className="flt-training-hero-glow" />
 
-                {/* Orbit Rings */}
-                <div className="flt-train-orbit flt-train-orbit--outer" />
-                <div className="flt-train-orbit flt-train-orbit--inner" />
+                <div style={{ position: 'relative', width: '100%', height: '100%' }} role="region" aria-label="Training and Consulting Ecosystem Orbit">
+                  {/* Static Ambient Orbit Rings */}
+                  <svg
+                    viewBox="0 0 440 440"
+                    fill="none"
+                    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none', zIndex: 1 }}
+                    aria-hidden="true"
+                  >
+                    <circle
+                      cx="220"
+                      cy="220"
+                      r="146"
+                      stroke="#FFC107"
+                      strokeWidth="1.5"
+                      strokeDasharray="4 6"
+                      opacity="0.45"
+                    />
+                    <circle
+                      cx="220"
+                      cy="220"
+                      r="98"
+                      stroke="#FF6B00"
+                      strokeWidth="1.5"
+                      strokeDasharray="6 6"
+                      opacity="0.35"
+                    />
+                  </svg>
 
-                {/* Central Focus Card */}
-                <div className="flt-train-center-hub">
-                  <div className="flt-train-hub-icon-wrapper">
-                    <BookOpen size={36} />
+                  {/* Rotating Orbital Track: Circuit Lines + 5 Orbit Nodes */}
+                  <div className="flt-orbit-track">
+                    <svg
+                      viewBox="0 0 440 440"
+                      fill="none"
+                      style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none' }}
+                      aria-hidden="true"
+                    >
+                      {/* Radial Connectors */}
+                      <line x1="220" y1="220" x2="220" y2="74" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="358.85" y2="174.88" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="305.82" y2="338.12" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="134.18" y2="338.12" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="81.15" y2="174.88" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+
+                      {/* Inter-node perimeter lines */}
+                      <line x1="220" y1="74" x2="358.85" y2="174.88" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="358.85" y1="174.88" x2="305.82" y2="338.12" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="305.82" y1="338.12" x2="134.18" y2="338.12" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="134.18" y1="338.12" x2="81.15" y2="174.88" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="81.15" y1="174.88" x2="220" y2="74" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                    </svg>
+
+                    {/* Surrounding Floating Pills */}
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-1">
+                      <div className="flt-train-canvas-node" tabIndex={0} role="button" aria-label="AI & Innovation" title="AI & Innovation">
+                        <Cpu size={15} color="#FF6B00" />
+                        <span>AI &amp; Innovation</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-2">
+                      <div className="flt-train-canvas-node" tabIndex={0} role="button" aria-label="Digital Tools" title="Digital Tools">
+                        <Laptop size={15} color="#FF8C00" />
+                        <span>Digital Tools</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-3">
+                      <div className="flt-train-canvas-node" tabIndex={0} role="button" aria-label="Process Automation" title="Process Automation">
+                        <Zap size={15} color="#FFC107" />
+                        <span>Process Automation</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-4">
+                      <div className="flt-train-canvas-node" tabIndex={0} role="button" aria-label="Business Strategy" title="Business Strategy">
+                        <Briefcase size={15} color="#FF6B00" />
+                        <span>Business Strategy</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-5">
+                      <div className="flt-train-canvas-node" tabIndex={0} role="button" aria-label="Practical Skills" title="Practical Skills">
+                        <Target size={15} color="#FF8C00" />
+                        <span>Practical Skills</span>
+                      </div>
+                    </div>
                   </div>
-                  <span className="flt-train-hub-title">FaithAndLifeTech</span>
-                  <span className="flt-train-hub-sub">Knowledge Platform</span>
-                </div>
 
-                {/* Surrounding Floating Pills */}
-                <div className="flt-train-canvas-node flt-train-canvas-node--1">
-                  <Cpu size={15} color="#FF6B00" />
-                  <span>AI &amp; Innovation</span>
-                </div>
-
-                <div className="flt-train-canvas-node flt-train-canvas-node--2">
-                  <Laptop size={15} color="#FF8C00" />
-                  <span>Digital Tools</span>
-                </div>
-
-                <div className="flt-train-canvas-node flt-train-canvas-node--3">
-                  <Zap size={15} color="#FFC107" />
-                  <span>Process Automation</span>
-                </div>
-
-                <div className="flt-train-canvas-node flt-train-canvas-node--4">
-                  <Briefcase size={15} color="#FF6B00" />
-                  <span>Business Strategy</span>
-                </div>
-
-                <div className="flt-train-canvas-node flt-train-canvas-node--5">
-                  <Target size={15} color="#FF8C00" />
-                  <span>Practical Skills</span>
+                  {/* Central Focus Card (Fixed stationary) */}
+                  <div className="flt-train-center-hub" style={{ zIndex: 5 }} aria-label="Knowledge Platform Hub">
+                    <div className="flt-train-hub-icon-wrapper">
+                      <BookOpen size={36} />
+                    </div>
+                    <span className="flt-train-hub-title">Faithandlifetech</span>
+                    <span className="flt-train-hub-sub">Knowledge Platform</span>
+                  </div>
                 </div>
               </div>
             </ScrollReveal>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -36,16 +36,132 @@ import TiltCard from '../components/effects/TiltCard'
 import ScrollReveal from '../components/effects/ScrollReveal'
 import CinematicDivider from '../components/effects/CinematicDivider'
 import CardDetailModal from '../components/effects/CardDetailModal'
+import FallingWords from '../components/effects/FallingWords'
+import { useIntro } from '../context/IntroContext'
 import '../styles/home.css'
 
+// Module-scoped flag: resets on full browser refresh/reload, persists across in-app navigation
+let hasCompletedHomeAssemblyInApp = false
+
+function shouldRunAssembly() {
+  if (typeof window === 'undefined') return false
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return false
+    }
+    return !hasCompletedHomeAssemblyInApp
+  } catch {
+    return false
+  }
+}
+
 function Home() {
+  const { showIntro } = useIntro()
   const [modalCard, setModalCard] = useState(null)
+  const [isAssemblyActive, setIsAssemblyActive] = useState(shouldRunAssembly)
+  // lowestVisibleFloor: 10 = initial state (all hidden), 9 = Final CTA, down to 0 = Hero
+  const [lowestVisibleFloor, setLowestVisibleFloor] = useState(() => (shouldRunAssembly() ? 10 : 0))
+
+  const fw = (blockIndex, baseDelay = 100, stagger = 110) => ({
+    active: isAssemblyActive ? blockIndex >= lowestVisibleFloor : true,
+    isAssemblyActive,
+    baseDelay,
+    stagger,
+  })
+
+  useEffect(() => {
+    if (!isAssemblyActive) return undefined
+
+    // If Earth intro is active, wait until it finishes before starting the sequence
+    if (showIntro) return undefined
+
+    let isCancelled = false
+    const timers = []
+
+    const startConstruction = () => {
+      // 1000ms initial delay with Header and Footer visible and central content empty
+      const initialTimer = window.setTimeout(() => {
+        if (isCancelled) return
+
+        const TOTAL_FLOORS = 10
+        const DURATION_MS = 2600 // 2600ms word-by-word falling sequence duration per floor
+        const SETTLING_PAUSE_MS = 400 // 400ms pause after floor settles before next floor starts
+        const STEP_INTERVAL_MS = DURATION_MS + SETTLING_PAUSE_MS // 3000ms per floor
+
+        // Step 1 reveals index 9 (Final CTA), Step 2 reveals index 8 (Resources), ..., Step 10 reveals index 0 (Hero)
+        for (let step = 1; step <= TOTAL_FLOORS; step++) {
+          const targetFloor = TOTAL_FLOORS - step // 9 down to 0
+          const stepTimer = window.setTimeout(() => {
+            if (isCancelled) return
+            setLowestVisibleFloor(targetFloor)
+
+            if (step === TOTAL_FLOORS) {
+              const finishTimer = window.setTimeout(() => {
+                if (isCancelled) return
+                hasCompletedHomeAssemblyInApp = true
+                setIsAssemblyActive(false)
+                try {
+                  window.dispatchEvent(new Event('scroll'))
+                  window.dispatchEvent(new Event('resize'))
+                } catch {
+                  // ignore
+                }
+              }, DURATION_MS + 400)
+              timers.push(finishTimer)
+            }
+          }, (step - 1) * STEP_INTERVAL_MS)
+          timers.push(stepTimer)
+        }
+      }, 1000)
+
+      timers.push(initialTimer)
+    }
+
+    // Fallback check: if .earth-intro-overlay element is still in DOM, wait for it to unmount
+    if (typeof document !== 'undefined' && document.querySelector('.earth-intro-overlay')) {
+      const observer = new MutationObserver(() => {
+        if (!document.querySelector('.earth-intro-overlay')) {
+          observer.disconnect()
+          if (!isCancelled) {
+            startConstruction()
+          }
+        }
+      })
+      observer.observe(document.body, { childList: true, subtree: true })
+
+      return () => {
+        isCancelled = true
+        observer.disconnect()
+        timers.forEach((t) => window.clearTimeout(t))
+      }
+    }
+
+    startConstruction()
+
+    return () => {
+      isCancelled = true
+      timers.forEach((t) => window.clearTimeout(t))
+    }
+  }, [isAssemblyActive, showIntro])
+
+  const getBlockClass = (blockIndex) => {
+    if (!isAssemblyActive) return ''
+    if (blockIndex >= lowestVisibleFloor) {
+      const isTopmost = blockIndex === lowestVisibleFloor
+      return `flt-assembly-block flt-assembly-block--entering${isTopmost ? ' flt-assembly-block--top-anchor' : ''}`
+    }
+    return 'flt-assembly-block flt-assembly-block--hidden'
+  }
+
   return (
     <div className="flt-home">
-      {/* =====================================================================
-          SECTION 1 – HERO BANNER (Digital Universe Experience)
-          ===================================================================== */}
-      <section className="flt-hero-section" aria-label="Hero Banner">
+      <div className={`flt-home-assembly-container ${isAssemblyActive ? 'flt-home-assembly-container--assembling' : ''}`}>
+        {/* Block 0: Hero Section */}
+        <div className={getBlockClass(0)}>
+          {/* =====================================================================
+              SECTION 1 – HERO BANNER (Digital Universe Experience)
+              ===================================================================== */}
+          <section className="flt-hero-section" aria-label="Hero Banner">
         <DigitalUniverseBackground variant="hero" nodeCount={44} />
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="flt-hero-grid">
@@ -53,33 +169,51 @@ function Home() {
             <ScrollReveal animation="fade-up" className="flt-hero-content">
               <div className="flt-badge">
                 <span className="flt-badge-dot"></span>
-                <span>Business Enablement & Digital Transformation</span>
+                <span>
+                  <FallingWords {...fw(0, 100, 100)}>
+                    Business Enablement & Digital Transformation
+                  </FallingWords>
+                </span>
               </div>
 
               <h1 className="flt-hero-headline">
-                Transform Your Ideas Into{' '}
-                <span className="flt-text-gradient">Digital Growth.</span>
+                <FallingWords {...fw(0, 350, 120)}>
+                  Transform Your Ideas Into{' '}
+                  <span className="flt-text-gradient">Digital Growth.</span>
+                </FallingWords>
               </h1>
 
               <p className="flt-hero-lead">
-                Your business has the potential to achieve more. The right technology,
-                creative thinking and business strategies can turn that potential into
-                progress.
+                <FallingWords {...fw(0, 1100, 60)}>
+                  Your business has the potential to achieve more. The right technology,
+                  creative thinking and business strategies can turn that potential into
+                  progress.
+                </FallingWords>
               </p>
 
               <p className="flt-hero-body">
-                At FaithAndLifeTech, we empower startups, businesses, professionals and
-                organisations with innovative technology solutions that simplify operations,
-                strengthen digital presence and create opportunities for growth.
+                <FallingWords {...fw(0, 1700, 50)}>
+                  At Faithandlifetech, we empower startups, businesses, professionals and
+                  organisations with innovative technology solutions that simplify operations,
+                  strengthen digital presence and create opportunities for growth.
+                </FallingWords>
               </p>
 
               <div className="flt-hero-actions">
                 <Link to="/contact" className="flt-btn-primary">
-                  <span>Let's Discuss Your Business</span>
+                  <span>
+                    <FallingWords {...fw(0, 2300, 80)}>
+                      Let's Discuss Your Business
+                    </FallingWords>
+                  </span>
                   <ArrowRight size={18} />
                 </Link>
                 <Link to="/services" className="flt-btn-secondary">
-                  <span>Explore Our Services</span>
+                  <span>
+                    <FallingWords {...fw(0, 2450, 80)}>
+                      Explore Our Services
+                    </FallingWords>
+                  </span>
                   <ArrowUpRight size={18} />
                 </Link>
               </div>
@@ -87,15 +221,27 @@ function Home() {
               <div className="flt-hero-trust-bar">
                 <div className="flt-trust-item">
                   <CheckCircle2 size={16} className="flt-trust-icon" />
-                  <span>Purpose-Driven Tech</span>
+                  <span>
+                    <FallingWords {...fw(0, 2600, 80)}>
+                      Purpose-Driven Tech
+                    </FallingWords>
+                  </span>
                 </div>
                 <div className="flt-trust-item">
                   <CheckCircle2 size={16} className="flt-trust-icon" />
-                  <span>Practical AI Adoption</span>
+                  <span>
+                    <FallingWords {...fw(0, 2750, 80)}>
+                      Practical AI Adoption
+                    </FallingWords>
+                  </span>
                 </div>
                 <div className="flt-trust-item">
                   <CheckCircle2 size={16} className="flt-trust-icon" />
-                  <span>Scalable Growth Architecture</span>
+                  <span>
+                    <FallingWords {...fw(0, 2900, 80)}>
+                      Scalable Growth Architecture
+                    </FallingWords>
+                  </span>
                 </div>
               </div>
             </ScrollReveal>
@@ -105,13 +251,13 @@ function Home() {
               <div className="flt-hero-visual-container">
                 <div className="flt-hero-glow-orb"></div>
 
-                <div className="flt-tech-mesh">
-                  {/* Connection Circuits SVG */}
-                  <svg className="flt-mesh-svg" viewBox="0 0 460 460" fill="none">
+                <div className="flt-tech-mesh" role="region" aria-label="Faith and Life Technology Ecosystem Orbit">
+                  {/* Static Ambient Orbit Rings */}
+                  <svg className="flt-mesh-rings-svg" viewBox="0 0 460 460" fill="none" aria-hidden="true">
                     <circle
                       cx="230"
                       cy="230"
-                      r="165"
+                      r="152"
                       stroke="#FFC107"
                       strokeWidth="1.5"
                       strokeDasharray="4 6"
@@ -120,120 +266,181 @@ function Home() {
                     <circle
                       cx="230"
                       cy="230"
-                      r="110"
+                      r="102"
                       stroke="#FF6B00"
                       strokeWidth="1.5"
                       strokeDasharray="6 6"
                       opacity="0.35"
                     />
-
-                    {/* Circuit lines from Center to Outer Nodes */}
-                    <line x1="230" y1="230" x2="230" y2="60" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="230" y1="230" x2="390" y2="165" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="230" y1="230" x2="350" y2="380" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="230" y1="230" x2="110" y2="380" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="230" y1="230" x2="70" y2="165" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-
-                    {/* Inter-node perimeter lines */}
-                    <line x1="230" y1="60" x2="390" y2="165" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                    <line x1="390" y1="165" x2="350" y2="380" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                    <line x1="350" y1="380" x2="110" y2="380" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                    <line x1="110" y1="380" x2="70" y2="165" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                    <line x1="70" y1="165" x2="230" y2="60" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
                   </svg>
 
-                  {/* Center Core Node */}
-                  <div className="flt-core-node">
+                  {/* Rotating Orbital Track: Circuit Lines + 5 Orbit Nodes */}
+                  <div className="flt-orbit-track">
+                    {/* Rotating Circuit Lines & Pentagon Perimeter */}
+                    <svg className="flt-mesh-lines-svg" viewBox="0 0 460 460" fill="none" aria-hidden="true">
+                      {/* Circuit lines from Center to Outer Nodes */}
+                      <line x1="230" y1="230" x2="230" y2="78" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="230" y1="230" x2="374.56" y2="183.03" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="230" y1="230" x2="319.34" y2="352.97" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="230" y1="230" x2="140.66" y2="352.97" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="230" y1="230" x2="85.44" y2="183.03" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+
+                      {/* Inter-node perimeter lines */}
+                      <line x1="230" y1="78" x2="374.56" y2="183.03" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="374.56" y1="183.03" x2="319.34" y2="352.97" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="319.34" y1="352.97" x2="140.66" y2="352.97" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="140.66" y1="352.97" x2="85.44" y2="183.03" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="85.44" y1="183.03" x2="230" y2="78" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                    </svg>
+
+                    {/* Node 1: People */}
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--1">
+                      <div
+                        className="flt-orbit-node"
+                        tabIndex={0}
+                        role="button"
+                        aria-label="People & Talent"
+                        title="People & Talent"
+                      >
+                        <span className="flt-orbit-icon"><Users size={16} /></span>
+                        <span>People</span>
+                      </div>
+                    </div>
+
+                    {/* Node 2: Business */}
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--2">
+                      <div
+                        className="flt-orbit-node"
+                        tabIndex={0}
+                        role="button"
+                        aria-label="Business Strategy"
+                        title="Business Strategy"
+                      >
+                        <span className="flt-orbit-icon"><Briefcase size={16} /></span>
+                        <span>Business</span>
+                      </div>
+                    </div>
+
+                    {/* Node 3: AI Solutions */}
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--3">
+                      <div
+                        className="flt-orbit-node"
+                        tabIndex={0}
+                        role="button"
+                        aria-label="AI Solutions"
+                        title="AI & Automation"
+                      >
+                        <span className="flt-orbit-icon"><Bot size={16} /></span>
+                        <span>AI Solutions</span>
+                      </div>
+                    </div>
+
+                    {/* Node 4: Digital Platforms */}
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--4">
+                      <div
+                        className="flt-orbit-node"
+                        tabIndex={0}
+                        role="button"
+                        aria-label="Digital Platforms"
+                        title="Digital Platforms"
+                      >
+                        <span className="flt-orbit-icon"><Globe size={16} /></span>
+                        <span>Digital Platforms</span>
+                      </div>
+                    </div>
+
+                    {/* Node 5: Innovation */}
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5">
+                      <div
+                        className="flt-orbit-node"
+                        tabIndex={0}
+                        role="button"
+                        aria-label="Continuous Innovation"
+                        title="Continuous Innovation"
+                      >
+                        <span className="flt-orbit-icon"><Lightbulb size={16} /></span>
+                        <span>Innovation</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Center Core Node (Fixed stationary) */}
+                  <div className="flt-core-node" aria-label="Faith & Life Core">
                     <Sparkles size={28} />
                     <span>FAITH &amp; LIFE</span>
                   </div>
-
-                  {/* Node 1: People */}
-                  <div className="flt-orbit-node flt-orbit-node--1" title="People & Talent">
-                    <span className="flt-orbit-icon"><Users size={16} /></span>
-                    <span>People</span>
-                  </div>
-
-                  {/* Node 2: Business */}
-                  <div className="flt-orbit-node flt-orbit-node--2" title="Business Strategy">
-                    <span className="flt-orbit-icon"><Briefcase size={16} /></span>
-                    <span>Business</span>
-                  </div>
-
-                  {/* Node 3: AI Solutions */}
-                  <div className="flt-orbit-node flt-orbit-node--3" title="AI & Automation">
-                    <span className="flt-orbit-icon"><Bot size={16} /></span>
-                    <span>AI Solutions</span>
-                  </div>
-
-                  {/* Node 4: Digital Platforms */}
-                  <div className="flt-orbit-node flt-orbit-node--4" title="Digital Platforms">
-                    <span className="flt-orbit-icon"><Globe size={16} /></span>
-                    <span>Digital Platforms</span>
-                  </div>
-
-                  {/* Node 5: Innovation */}
-                  <div className="flt-orbit-node flt-orbit-node--5" title="Continuous Innovation">
-                    <span className="flt-orbit-icon"><Lightbulb size={16} /></span>
-                    <span>Innovation</span>
-                  </div>
-                </div>
-
-                {/* Floating Glass Accent Badge */}
-                <div className="flt-hero-floating-badge">
-                  <span className="sparkle-icon"><Sparkles size={16} /></span>
-                  <span>Connecting Tech With Purpose</span>
                 </div>
               </div>
             </ScrollReveal>
           </div>
         </div>
       </section>
+    </div>
 
+    {/* Block 1: Introduction Section */}
+    <div className={getBlockClass(1)}>
       {/* Cinematic Transition */}
       <CinematicDivider type="glow-line" tag="DIGITAL TRANSFORMATION MATRIX" />
 
       {/* =====================================================================
           SECTION 2 – INTRODUCTION TO FAITHANDLIFETECH (Digital Blueprint Grid)
           ===================================================================== */}
-      <section className="flt-section flt-section--subtle" aria-label="Introduction to FaithAndLifeTech">
+      <section className="flt-section flt-section--subtle" aria-label="Introduction to Faithandlifetech">
         <DigitalBlueprintGrid variant="light" codeStamp="SYS.FLT // CORE.IDENTITY" />
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="flt-intro-grid">
             <ScrollReveal animation="fade-up" className="flt-intro-content">
               <div className="flt-badge">
                 <span className="flt-badge-dot"></span>
-                <span>About FaithAndLifeTech</span>
+                <span>
+                  <FallingWords {...fw(1, 100, 110)}>
+                    About Faithandlifetech
+                  </FallingWords>
+                </span>
               </div>
 
               <h2 className="flt-section-title">
-                Technology That Understands Business.{' '}
-                <span className="flt-text-gradient">Solutions That Empower People.</span>
+                <FallingWords {...fw(1, 350, 120)}>
+                  Technology That Understands Business.{' '}
+                  <span className="flt-text-gradient">Solutions That Empower People.</span>
+                </FallingWords>
               </h2>
 
               <p className="flt-intro-p">
-                Technology should do more than make things digital. It should{' '}
-                <strong>make businesses better, processes simpler and opportunities more accessible.</strong>
+                <FallingWords {...fw(1, 1100, 55)}>
+                  Technology should do more than make things digital. It should{' '}
+                  <strong>make businesses better, processes simpler and opportunities more accessible.</strong>
+                </FallingWords>
               </p>
 
               <p className="flt-intro-p">
-                FaithAndLifeTech is a business enablement and digital transformation partner
-                helping businesses and professionals embrace technology with confidence.
+                <FallingWords {...fw(1, 1600, 55)}>
+                  Faithandlifetech is a business enablement and digital transformation partner
+                  helping businesses and professionals embrace technology with confidence.
+                </FallingWords>
               </p>
 
               <p className="flt-intro-p">
-                From building a powerful digital presence to implementing AI-driven
-                solutions, automating business processes and strengthening digital capabilities,
-                we bring together the right expertise to help you move forward.
+                <FallingWords {...fw(1, 2100, 50)}>
+                  From building a powerful digital presence to implementing AI-driven
+                  solutions, automating business processes and strengthening digital capabilities,
+                  we bring together the right expertise to help you move forward.
+                </FallingWords>
               </p>
 
               <div className="flt-intro-highlight-quote">
-                &ldquo;We believe meaningful growth begins when technology meets purpose.&rdquo;
+                <FallingWords {...fw(1, 2600, 70)}>
+                  &ldquo;We believe meaningful growth begins when technology meets purpose.&rdquo;
+                </FallingWords>
               </div>
 
               <div style={{ marginTop: '8px' }}>
                 <Link to="/about-us" className="flt-btn-primary">
-                  <span>Discover Who We Are</span>
+                  <span>
+                    <FallingWords {...fw(1, 2800, 90)}>
+                      Discover Who We Are
+                    </FallingWords>
+                  </span>
                   <ArrowRight size={18} />
                 </Link>
               </div>
@@ -301,7 +508,10 @@ function Home() {
           </div>
         </div>
       </section>
+    </div>
 
+    {/* Block 2: Services Section */}
+    <div className={getBlockClass(2)}>
       {/* Cinematic Transition */}
       <CinematicDivider type="circuit-seam" tag="INTEGRATED SOLUTIONS" />
 
@@ -314,16 +524,24 @@ function Home() {
           <ScrollReveal animation="fade-up" className="flt-section-header">
             <div className="flt-badge">
               <span className="flt-badge-dot"></span>
-              <span>Our Service Portfolio</span>
+              <span>
+                <FallingWords {...fw(2, 100, 110)}>
+                  Our Service Portfolio
+                </FallingWords>
+              </span>
             </div>
             <h2 className="flt-section-title">
-              Everything You Need to Move Your{' '}
-              <span className="flt-text-gradient">Business Forward.</span>
+              <FallingWords {...fw(2, 350, 120)}>
+                Everything You Need to Move Your{' '}
+                <span className="flt-text-gradient">Business Forward.</span>
+              </FallingWords>
             </h2>
             <p className="flt-section-intro">
-              Every business has different goals and challenges. Our integrated service
-              portfolio brings together technology, creativity and business expertise to
-              help you achieve them.
+              <FallingWords {...fw(2, 1100, 55)}>
+                Every business has different goals and challenges. Our integrated service
+                portfolio brings together technology, creativity and business expertise to
+                help you achieve them.
+              </FallingWords>
             </p>
           </ScrollReveal>
 
@@ -508,7 +726,10 @@ function Home() {
           </div>
         </div>
       </section>
+    </div>
 
+    {/* Block 3: Who We Empower Section */}
+    <div className={getBlockClass(3)}>
       {/* Cinematic Transition */}
       <CinematicDivider type="glow-line" tag="AUDIENCE & INDUSTRY ARCHITECTURE" />
 
@@ -520,16 +741,24 @@ function Home() {
           <ScrollReveal animation="fade-up" className="flt-section-header">
             <div className="flt-badge">
               <span className="flt-badge-dot"></span>
-              <span>Audience &amp; Industry Alignment</span>
+              <span>
+                <FallingWords {...fw(3, 100, 110)}>
+                  Audience &amp; Industry Alignment
+                </FallingWords>
+              </span>
             </div>
             <h2 className="flt-section-title">
-              Solutions Designed Around{' '}
-              <span className="flt-text-gradient">Your Ambitions.</span>
+              <FallingWords {...fw(3, 350, 120)}>
+                Solutions Designed Around{' '}
+                <span className="flt-text-gradient">Your Ambitions.</span>
+              </FallingWords>
             </h2>
             <p className="flt-section-intro">
-              Whether you are starting with an idea, growing a business or managing an
-              established organisation, we understand that your technology needs evolve
-              with your journey.
+              <FallingWords {...fw(3, 1100, 55)}>
+                Whether you are starting with an idea, growing a business or managing an
+                established organisation, we understand that your technology needs evolve
+                with your journey.
+              </FallingWords>
             </p>
           </ScrollReveal>
 
@@ -674,30 +903,41 @@ function Home() {
           </div>
         </div>
       </section>
+    </div>
 
+    {/* Block 4: Why Faithandlifetech Section */}
+    <div className={getBlockClass(4)}>
       {/* Cinematic Transition */}
       <CinematicDivider type="light-to-dark" tag="STRATEGIC PRINCIPLES" />
 
       {/* =====================================================================
           SECTION 5 – WHY FAITHANDLIFETECH? (Digital Universe Dark Mode)
           ===================================================================== */}
-      <section className="flt-section flt-section--dark flt-why-section" aria-label="Why FaithAndLifeTech">
+      <section className="flt-section flt-section--dark flt-why-section" aria-label="Why Faithandlifetech">
         <DigitalUniverseBackground variant="dark" nodeCount={32} />
         <DigitalBlueprintGrid variant="dark" codeStamp="SYS.FLT // STRATEGY.WHY" />
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <ScrollReveal animation="fade-up" className="flt-section-header">
             <div className="flt-badge flt-badge--dark">
               <span className="flt-badge-dot"></span>
-              <span>Our Foundational Principles</span>
+              <span>
+                <FallingWords {...fw(4, 100, 110)}>
+                  Our Foundational Principles
+                </FallingWords>
+              </span>
             </div>
             <h2 className="flt-section-title">
-              Your Vision. Our Technology.{' '}
-              <span className="flt-text-gradient">Shared Progress.</span>
+              <FallingWords {...fw(4, 350, 120)}>
+                Your Vision. Our Technology.{' '}
+                <span className="flt-text-gradient">Shared Progress.</span>
+              </FallingWords>
             </h2>
             <p className="flt-section-intro">
-              Choosing the right technology partner is about more than selecting a
-              service. It is about finding someone who understands your goals and works
-              alongside you to achieve them.
+              <FallingWords {...fw(4, 1100, 55)}>
+                Choosing the right technology partner is about more than selecting a
+                service. It is about finding someone who understands your goals and works
+                alongside you to achieve them.
+              </FallingWords>
             </p>
           </ScrollReveal>
 
@@ -764,7 +1004,10 @@ function Home() {
           </div>
         </div>
       </section>
+    </div>
 
+    {/* Block 5: Our Approach Section */}
+    <div className={getBlockClass(5)}>
       {/* Cinematic Transition */}
       <CinematicDivider type="dark-to-light" tag="METHODOLOGY & APPROACH" />
 
@@ -776,15 +1019,23 @@ function Home() {
           <ScrollReveal animation="fade-up" className="flt-section-header">
             <div className="flt-badge">
               <span className="flt-badge-dot"></span>
-              <span>Our Structured Engagement Model</span>
+              <span>
+                <FallingWords {...fw(5, 100, 110)}>
+                  Our Structured Engagement Model
+                </FallingWords>
+              </span>
             </div>
             <h2 className="flt-section-title">
-              A Thoughtful, Structured Way to{' '}
-              <span className="flt-text-gradient">Bring Ideas to Life.</span>
+              <FallingWords {...fw(5, 350, 120)}>
+                A Thoughtful, Structured Way to{' '}
+                <span className="flt-text-gradient">Bring Ideas to Life.</span>
+              </FallingWords>
             </h2>
             <p className="flt-section-intro">
-              Successful technology solutions begin with understanding and end with
-              meaningful results. Here is how we work with you:
+              <FallingWords {...fw(5, 1100, 55)}>
+                Successful technology solutions begin with understanding and end with
+                meaningful results. Here is how we work with you:
+              </FallingWords>
             </p>
           </ScrollReveal>
 
@@ -871,7 +1122,10 @@ function Home() {
           </div>
         </div>
       </section>
+    </div>
 
+    {/* Block 6: Our Work Section */}
+    <div className={getBlockClass(6)}>
       {/* Cinematic Transition */}
       <CinematicDivider type="glow-line" tag="VERIFIED PROJECT SHOWCASE" />
 
@@ -884,19 +1138,29 @@ function Home() {
           <ScrollReveal animation="fade-up" className="flt-section-header">
             <div className="flt-badge">
               <span className="flt-badge-dot"></span>
-              <span>Portfolio &amp; Solutions</span>
+              <span>
+                <FallingWords {...fw(6, 100, 110)}>
+                  Portfolio &amp; Solutions
+                </FallingWords>
+              </span>
             </div>
             <h2 className="flt-section-title">
-              Ideas Into Action.{' '}
-              <span className="flt-text-gradient">Solutions Into Impact.</span>
+              <FallingWords {...fw(6, 350, 120)}>
+                Ideas Into Action.{' '}
+                <span className="flt-text-gradient">Solutions Into Impact.</span>
+              </FallingWords>
             </h2>
             <p className="flt-section-intro">
-              Every project represents an opportunity to solve a problem, simplify a
-              process or create something meaningful.
+              <FallingWords {...fw(6, 1100, 55)}>
+                Every project represents an opportunity to solve a problem, simplify a
+                process or create something meaningful.
+              </FallingWords>
             </p>
             <p className="flt-section-intro">
-              Explore selected projects, digital solutions, creative work and business
-              transformation initiatives delivered through FaithAndLifeTech.
+              <FallingWords {...fw(6, 1600, 55)}>
+                Explore selected projects, digital solutions, creative work and business
+                transformation initiatives delivered through Faithandlifetech.
+              </FallingWords>
             </p>
           </ScrollReveal>
 
@@ -989,7 +1253,10 @@ function Home() {
           </div>
         </div>
       </section>
+    </div>
 
+    {/* Block 7: Training & Consulting Highlight Section */}
+    <div className={getBlockClass(7)}>
       {/* Cinematic Transition */}
       <CinematicDivider type="circuit-seam" tag="KNOWLEDGE & CONSULTING" />
 
@@ -1002,28 +1269,42 @@ function Home() {
             <ScrollReveal animation="fade-up" className="flt-training-content">
               <div className="flt-badge">
                 <span className="flt-badge-dot"></span>
-                <span>Upskilling &amp; Strategic Advisory</span>
+                <span>
+                  <FallingWords {...fw(7, 100, 110)}>
+                    Upskilling &amp; Strategic Advisory
+                  </FallingWords>
+                </span>
               </div>
 
               <h2 className="flt-section-title">
-                Knowledge Creates Possibilities.{' '}
-                <span className="flt-text-gradient">Learning Creates Growth.</span>
+                <FallingWords {...fw(7, 350, 120)}>
+                  Knowledge Creates Possibilities.{' '}
+                  <span className="flt-text-gradient">Learning Creates Growth.</span>
+                </FallingWords>
               </h2>
 
               <p className="flt-intro-p">
-                We believe knowledge is a powerful foundation for personal and business
-                development.
+                <FallingWords {...fw(7, 1100, 55)}>
+                  We believe knowledge is a powerful foundation for personal and business
+                  development.
+                </FallingWords>
               </p>
 
               <p className="flt-intro-p">
-                Through training, workshops and business consulting, we help individuals
-                and organisations understand emerging technologies, improve capabilities
-                and prepare for a changing business environment.
+                <FallingWords {...fw(7, 1500, 50)}>
+                  Through training, workshops and business consulting, we help individuals
+                  and organisations understand emerging technologies, improve capabilities
+                  and prepare for a changing business environment.
+                </FallingWords>
               </p>
 
               <div style={{ marginTop: '12px' }}>
                 <Link to="/training-consulting" className="flt-btn-primary">
-                  <span>Explore Training &amp; Consulting</span>
+                  <span>
+                    <FallingWords {...fw(7, 2100, 90)}>
+                      Explore Training &amp; Consulting
+                    </FallingWords>
+                  </span>
                   <ArrowRight size={18} />
                 </Link>
               </div>
@@ -1069,7 +1350,10 @@ function Home() {
           </div>
         </div>
       </section>
+    </div>
 
+    {/* Block 8: Resources Highlight Section */}
+    <div className={getBlockClass(8)}>
       {/* Cinematic Transition */}
       <CinematicDivider type="glow-line" tag="EDITORIAL & INSIGHTS HUB" />
 
@@ -1082,16 +1366,24 @@ function Home() {
           <ScrollReveal animation="fade-up" className="flt-section-header">
             <div className="flt-badge">
               <span className="flt-badge-dot"></span>
-              <span>Knowledge Center</span>
+              <span>
+                <FallingWords {...fw(8, 100, 110)}>
+                  Knowledge Center
+                </FallingWords>
+              </span>
             </div>
             <h2 className="flt-section-title">
-              Learn. Explore.{' '}
-              <span className="flt-text-gradient">Innovate. Grow.</span>
+              <FallingWords {...fw(8, 350, 130)}>
+                Learn. Explore.{' '}
+                <span className="flt-text-gradient">Innovate. Grow.</span>
+              </FallingWords>
             </h2>
             <p className="flt-section-intro">
-              Technology and business are constantly evolving. Stay informed with practical
-              insights, technology updates, AI developments, business growth ideas and
-              learning resources.
+              <FallingWords {...fw(8, 1100, 55)}>
+                Technology and business are constantly evolving. Stay informed with practical
+                insights, technology updates, AI developments, business growth ideas and
+                learning resources.
+              </FallingWords>
             </p>
           </ScrollReveal>
 
@@ -1301,7 +1593,10 @@ function Home() {
           </div>
         </div>
       </section>
+    </div>
 
+    {/* Block 9: Final Call to Action Section */}
+    <div className={getBlockClass(9)}>
       {/* Cinematic Transition */}
       <CinematicDivider type="light-to-dark" tag="ACTION MATRIX" />
 
@@ -1316,46 +1611,66 @@ function Home() {
           <ScrollReveal animation="scale-up" className="flt-final-cta-box">
             <div className="flt-badge flt-badge--dark">
               <span className="flt-badge-dot"></span>
-              <span>Start Your Transformation</span>
+              <span>
+                <FallingWords {...fw(9, 100, 110)}>
+                  Start Your Transformation
+                </FallingWords>
+              </span>
             </div>
 
             <h2 className="flt-final-cta-title">
-              Your Next Chapter of{' '}
-              <span className="flt-text-gradient">Growth Starts Here.</span>
+              <FallingWords {...fw(9, 350, 120)}>
+                Your Next Chapter of{' '}
+                <span className="flt-text-gradient">Growth Starts Here.</span>
+              </FallingWords>
             </h2>
 
             <p className="flt-final-cta-desc">
-              Whether you are building something new, improving what already exists or
-              exploring the possibilities of technology, we would love to understand your
-              vision.
+              <FallingWords {...fw(9, 1100, 55)}>
+                Whether you are building something new, improving what already exists or
+                exploring the possibilities of technology, we would love to understand your
+                vision.
+              </FallingWords>
             </p>
 
             <p className="flt-final-cta-desc" style={{ marginTop: '-8px' }}>
-              Let's turn your business challenges into opportunities and your ideas into
-              meaningful progress.
+              <FallingWords {...fw(9, 1700, 55)}>
+                Let's turn your business challenges into opportunities and your ideas into
+                meaningful progress.
+              </FallingWords>
             </p>
 
             <div className="flt-final-cta-buttons">
               <Link to="/request-consultation" className="flt-btn-primary">
-                <span>Request a Consultation</span>
+                <span>
+                  <FallingWords {...fw(9, 2300, 90)}>
+                    Request a Consultation
+                  </FallingWords>
+                </span>
                 <ArrowRight size={18} />
               </Link>
               <Link to="/contact" className="flt-btn-secondary flt-btn-secondary--dark">
-                <span>Contact Our Team</span>
+                <span>
+                  <FallingWords {...fw(9, 2500, 90)}>
+                    Contact Our Team
+                  </FallingWords>
+                </span>
                 <MessageSquare size={18} />
               </Link>
             </div>
           </ScrollReveal>
         </div>
       </section>
-
-      {/* Interactive Detail Modal Popup */}
-      <CardDetailModal
-        isOpen={Boolean(modalCard)}
-        onClose={() => setModalCard(null)}
-        data={modalCard}
-      />
     </div>
+  </div>
+
+  {/* Interactive Detail Modal Popup */}
+  <CardDetailModal
+    isOpen={Boolean(modalCard)}
+    onClose={() => setModalCard(null)}
+    data={modalCard}
+  />
+</div>
   )
 }
 

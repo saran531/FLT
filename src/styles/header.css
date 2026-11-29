@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  background-color: rgba(255, 253, 248, 0.96);
+  background-color: rgba(255, 253, 248, 0.98);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
@@ -15,17 +15,51 @@
   height: 3px;
   width: 100%;
   background: var(--gradient-indicator);
+  position: relative;
+  z-index: 3;
+}
+
+/* Diagonal Orange Brand Panel on Left Side */
+.header-brand-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #FF6B00 0%, #FF7F00 55%, #FF9000 100%);
+  clip-path: polygon(0 0, 175px 0, 225px 100%, 0 100%);
+  clip-path: polygon(
+    0 0,
+    calc(max(0px, (100vw - 1420px) / 2) + clamp(16px, 2.2vw, 32px) + 145px) 0,
+    calc(max(0px, (100vw - 1420px) / 2) + clamp(16px, 2.2vw, 32px) + 195px) 100%,
+    0 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(4px 0 14px rgba(255, 107, 0, 0.32));
+  transition: clip-path 0.2s ease;
+}
+
+.header-brand-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
 }
 
 /* Three-section Flexbox Header Layout */
 .header-inner {
+  position: relative;
+  z-index: 2;
   max-width: 1420px;
   padding-inline: clamp(16px, 2.2vw, 32px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: clamp(20px, 2.2vw, 36px);
-  min-height: var(--header-height);
+  min-height: clamp(84px, 7vw, 106px);
 }
 
 /* 1. Left Section - Logo & Brand Name */
@@ -34,25 +68,43 @@
   align-items: center;
   flex: 0 0 auto;
   flex-shrink: 0;
+  position: relative;
+  z-index: 2;
 }
 
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  justify-content: center;
   flex-shrink: 0;
-  padding-block: 6px;
-  border-radius: var(--radius-sm);
-  transition: opacity var(--transition-fast);
+  background: transparent;
+  position: relative;
+  transition: opacity var(--transition-fast, 0.2s ease), transform var(--transition-fast, 0.2s ease);
 }
 
 .brand-logo:hover {
-  opacity: 0.9;
+  opacity: 0.96;
 }
 
 .brand-logo:focus-visible {
-  outline: 2px solid var(--color-primary-orange);
+  outline: 2px solid #FFFFFF;
   outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.header-logo-img {
+  height: 126px;
+  width: auto;
+  max-width: 320px;
+  margin-block: -10px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25));
+  transition: transform var(--transition-fast, 0.2s ease);
+}
+
+.brand-logo:hover .header-logo-img {
+  transform: scale(1.02);
 }
 
 .brand-mark {
@@ -212,7 +264,7 @@
 /* Dropdown Panel */
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 4px);
   left: 0;
   min-width: 280px;
   background-color: var(--color-white);
@@ -226,12 +278,15 @@
   transform: translateY(8px);
   transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
   z-index: 1050;
+  pointer-events: none;
 }
 
-.nav-item.dropdown-open .dropdown-menu {
+.nav-item.dropdown-open .dropdown-menu,
+.nav-item.has-dropdown:hover .dropdown-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+  pointer-events: auto;
 }
 
 /* Invisible hover bridge so moving mouse to dropdown stays open */
@@ -241,7 +296,8 @@
   left: 0;
   right: 0;
   top: 100%;
-  height: 12px;
+  height: 16px;
+  z-index: 1040;
 }
 
 .dropdown-link {
@@ -340,13 +396,15 @@
   transform: translateX(8px);
   transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
   z-index: 1060;
+  pointer-events: none;
 }
 
 .dropdown-item-wrap.submenu-open .nested-submenu,
-.dropdown-item-wrap:hover .nested-submenu {
+.dropdown-item-wrap.has-submenu:hover .nested-submenu {
   opacity: 1;
   visibility: visible;
   transform: translateX(0);
+  pointer-events: auto;
 }
 
 /* Hover bridge for nested submenu */
@@ -356,7 +414,8 @@
   top: 0;
   bottom: 0;
   left: 100%;
-  width: 14px;
+  width: 18px;
+  z-index: 1055;
 }
 
 .nested-submenu-link {
@@ -481,9 +540,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--color-border);
   background-color: var(--color-white);
+}
+
+.mobile-menu-header .brand-logo {
+  height: auto;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.mobile-menu-header .header-logo-img {
+  height: 48px;
+  width: auto;
+  max-width: 160px;
+  margin-block: 0;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.15));
 }
 
 .mobile-close-btn {
@@ -559,8 +633,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
   background-color: var(--color-white);
@@ -628,8 +704,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
   background-color: var(--color-white);
@@ -812,13 +890,19 @@
 
 /* Tablet & Mobile: switch center navigation to hamburger drawer */
 @media (max-width: 1179px) {
+  .header-brand-panel {
+    clip-path: polygon(0 0, 170px 0, 220px 100%, 0 100%);
+  }
+
   .header-inner {
     gap: 16px;
     padding-inline: clamp(16px, 3vw, 28px);
+    min-height: 94px;
   }
 
-  .brand-logo {
-    gap: 14px;
+  .header-logo-img {
+    height: 110px;
+    margin-block: -8px;
   }
 
   .desktop-nav {
@@ -835,16 +919,40 @@
 }
 
 @media (max-width: 680px) {
+  .header-brand-panel {
+    clip-path: polygon(0 0, 145px 0, 190px 100%, 0 100%);
+  }
+
+  .header-inner {
+    min-height: 86px;
+  }
+
   .header-actions .header-cta-consult,
   .header-actions .header-cta-whatsapp {
     display: none;
   }
 
-  .brand-logo {
-    gap: 12px;
+  .header-logo-img {
+    height: 100px;
+    margin-block: -7px;
   }
 
   .brand-name {
     font-size: 1.06rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-brand-panel {
+    clip-path: polygon(0 0, 135px 0, 175px 100%, 0 100%);
+  }
+
+  .header-inner {
+    min-height: 82px;
+  }
+
+  .header-logo-img {
+    height: 95px;
+    margin-block: -6px;
   }
 }

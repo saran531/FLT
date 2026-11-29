@@ -1,6 +1,8 @@
 import { Link, useLocation } from 'react-router-dom'
 import { Mail, Phone, MessageCircle, MapPin, Shield } from 'lucide-react'
 import { WHATSAPP_URL } from '../../data/navigation'
+import { COMPANY_OFFICES } from '../../data/companyInfo'
+import logoImg from '../../assets/logo/download.png'
 import '../../styles/footer.css'
 
 function Footer() {
@@ -56,7 +58,6 @@ function Footer() {
     { label: 'Terms & Conditions', path: '/terms-and-conditions' },
     { label: 'Cookie Policy', path: '/cookie-policy' },
     { label: 'Disclaimer', path: '/disclaimer' },
-    { label: 'Sitemap', path: '/sitemap' },
   ]
 
   return (
@@ -69,19 +70,18 @@ function Footer() {
               FOOTER COLUMN 1 – COMPANY
               ===================================================================== */}
           <div className="footer-company-col">
-            <Link to="/" className="footer-brand" aria-label="FaithAndLifeTech Home">
-              <span className="footer-brand-mark" aria-hidden="true">
-                FLT
-              </span>
-              <span className="footer-brand-name">
-                FaithAndLife<span>Tech</span>
-              </span>
+            <Link to="/" className="footer-brand" aria-label="Faithandlifetech Home">
+              <img
+                src={logoImg}
+                alt="Faithandlifetech"
+                className="footer-logo-img"
+              />
             </Link>
 
             <p className="footer-tagline">Empowering Businesses. Enriching Lives.</p>
 
             <p className="footer-description">
-              FaithAndLifeTech is a business enablement and digital transformation partner helping
+              Faithandlifetech is a business enablement and digital transformation partner helping
               startups, businesses, professionals and organisations grow through technology,
               innovation, creativity and knowledge.
             </p>
@@ -193,13 +193,95 @@ function Footer() {
 
               <li className="footer-contact-item">
                 <MapPin size={17} className="footer-contact-icon" aria-hidden="true" />
-                <span>Operating from India • Nationwide &amp; Global Services</span>
+                <span>Malaysia Headquarters &amp; India Office</span>
               </li>
             </ul>
 
             <div className="footer-verified-badge" aria-label="Verified corporate communications">
               <Shield size={13} color="#FF6B00" aria-hidden="true" />
               <span>Official Communication Channels</span>
+            </div>
+          </div>
+        </div>
+
+        {/* =====================================================================
+            FOOTER OFFICIAL OFFICE LOCATIONS (Separate Cards - Malaysia & India)
+            ===================================================================== */}
+        <div className="footer-offices-section" aria-label="Official Office Locations">
+          <div className="footer-offices-header">
+            <span className="footer-offices-badge">Global Presence</span>
+            <h3 className="footer-offices-title">Official Office Locations</h3>
+          </div>
+
+          <div className="footer-offices-grid">
+            {/* Card 1: Malaysia Headquarters */}
+            <div className="footer-office-card">
+              <div className="footer-office-card-header">
+                <div className="footer-office-icon-wrap" aria-hidden="true">
+                  <MapPin size={18} />
+                </div>
+                <div>
+                  <span className="footer-office-kicker">Headquarters</span>
+                  <h4 className="footer-office-name">{COMPANY_OFFICES.malaysia.label}</h4>
+                </div>
+              </div>
+              <div className="footer-office-structured">
+                <div className="footer-structured-line">
+                  <span className="footer-structured-label">Building No:</span>
+                  <span className="footer-structured-val">{COMPANY_OFFICES.malaysia.structured.buildingNo}</span>
+                </div>
+                <div className="footer-structured-line">
+                  <span className="footer-structured-label">Locality:</span>
+                  <span className="footer-structured-val">{COMPANY_OFFICES.malaysia.structured.locality}</span>
+                </div>
+                <div className="footer-structured-line">
+                  <span className="footer-structured-label">City / District:</span>
+                  <span className="footer-structured-val">{COMPANY_OFFICES.malaysia.structured.city}, {COMPANY_OFFICES.malaysia.structured.district}</span>
+                </div>
+                <div className="footer-structured-line">
+                  <span className="footer-structured-label">State &amp; PIN:</span>
+                  <span className="footer-structured-val">{COMPANY_OFFICES.malaysia.structured.state} – {COMPANY_OFFICES.malaysia.structured.pinCode}</span>
+                </div>
+                <div className="footer-structured-line">
+                  <span className="footer-structured-label">Country:</span>
+                  <span className="footer-structured-val">{COMPANY_OFFICES.malaysia.structured.country}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Card 2: India Office */}
+            <div className="footer-office-card">
+              <div className="footer-office-card-header">
+                <div className="footer-office-icon-wrap" aria-hidden="true">
+                  <MapPin size={18} />
+                </div>
+                <div>
+                  <span className="footer-office-kicker">Operations &amp; Delivery</span>
+                  <h4 className="footer-office-name">{COMPANY_OFFICES.india.label}</h4>
+                </div>
+              </div>
+              <div className="footer-office-structured">
+                <div className="footer-structured-line">
+                  <span className="footer-structured-label">Building No:</span>
+                  <span className="footer-structured-val">{COMPANY_OFFICES.india.structured.buildingNo}</span>
+                </div>
+                <div className="footer-structured-line">
+                  <span className="footer-structured-label">Locality:</span>
+                  <span className="footer-structured-val">{COMPANY_OFFICES.india.structured.locality}</span>
+                </div>
+                <div className="footer-structured-line">
+                  <span className="footer-structured-label">City / District:</span>
+                  <span className="footer-structured-val">{COMPANY_OFFICES.india.structured.city}, {COMPANY_OFFICES.india.structured.district}</span>
+                </div>
+                <div className="footer-structured-line">
+                  <span className="footer-structured-label">State &amp; PIN:</span>
+                  <span className="footer-structured-val">{COMPANY_OFFICES.india.structured.state} – {COMPANY_OFFICES.india.structured.pinCode}</span>
+                </div>
+                <div className="footer-structured-line">
+                  <span className="footer-structured-label">Country:</span>
+                  <span className="footer-structured-val">{COMPANY_OFFICES.india.structured.country}</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -234,7 +316,7 @@ function Footer() {
       <div className="footer-copyright-bar">
         <div className="container footer-copyright-inner">
           <p className="footer-copyright-text">
-            © 2026 <strong>FaithAndLifeTech</strong>. All Rights Reserved.
+            © 2026 <strong>Faithandlifetech</strong>. All Rights Reserved.
           </p>
 
           <p className="footer-copyright-tagline">

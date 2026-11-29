@@ -7,6 +7,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -17,7 +18,18 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+h1, h2, h3, h4, h5, h6, p, span, a, li {
+  overflow-wrap: break-word;
 }
 
 a {
@@ -61,7 +73,7 @@ p {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: clamp(16px, 3vw, 32px);
+  padding-inline: clamp(14px, 3vw, 32px);
 }
 
 /* Reusable Minimal Page Placeholder Layout */
@@ -211,5 +223,251 @@ p {
 .btn-secondary-yellow:focus-visible {
   outline: 2px solid var(--color-primary-orange);
   outline-offset: 2px;
+}
+
+/* ==========================================================================
+   GLOBAL HERO CIRCULAR ORBIT ANIMATION SYSTEM
+   Standardized 40s linear continuous rotation with counter-rotating node holders
+   and instant hover / focus pause interaction.
+   ========================================================================== */
+.flt-orbit-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  animation: flt-orbit-rotate 40s linear infinite;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.flt-orbit-node-holder {
+  position: absolute;
+  transform-origin: 50% 50%;
+  animation: flt-orbit-counter-rotate 40s linear infinite;
+  pointer-events: auto;
+  z-index: 4;
+  will-change: transform;
+}
+
+/* 5-Node Orbit Placement (72-degree equal angular intervals) */
+.flt-orbit-node-holder--5-1 { left: 50%; top: 16.82%; }
+.flt-orbit-node-holder--5-2 { left: 81.56%; top: 39.75%; }
+.flt-orbit-node-holder--5-3 { left: 69.50%; top: 76.85%; }
+.flt-orbit-node-holder--5-4 { left: 30.50%; top: 76.85%; }
+.flt-orbit-node-holder--5-5 { left: 18.44%; top: 39.75%; }
+
+/* 6-Node Orbit Placement (60-degree regular hexagon intervals) */
+.flt-orbit-node-holder--6-1 { left: 50%; top: 16.82%; }
+.flt-orbit-node-holder--6-2 { left: 78.74%; top: 33.41%; }
+.flt-orbit-node-holder--6-3 { left: 78.74%; top: 66.59%; }
+.flt-orbit-node-holder--6-4 { left: 21.26%; top: 66.59%; }
+.flt-orbit-node-holder--6-5 { left: 21.26%; top: 33.41%; }
+.flt-orbit-node-holder--6-6 { left: 50%; top: 83.18%; }
+
+@keyframes flt-orbit-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flt-orbit-counter-rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+/* Pause on hover of any hero visual box or focus within */
+.flt-hero-visual-container:hover .flt-orbit-track,
+.flt-hero-visual-container:hover .flt-orbit-node-holder,
+.flt-hero-visual-container:active .flt-orbit-track,
+.flt-hero-visual-container:active .flt-orbit-node-holder,
+.flt-hero-visual-container:focus-within .flt-orbit-track,
+.flt-hero-visual-container:focus-within .flt-orbit-node-holder,
+.flt-about-hero-visual-box:hover .flt-orbit-track,
+.flt-about-hero-visual-box:hover .flt-orbit-node-holder,
+.flt-about-hero-visual-box:active .flt-orbit-track,
+.flt-about-hero-visual-box:active .flt-orbit-node-holder,
+.flt-about-hero-visual-box:focus-within .flt-orbit-track,
+.flt-about-hero-visual-box:focus-within .flt-orbit-node-holder,
+.flt-services-hero-visual-box:hover .flt-orbit-track,
+.flt-services-hero-visual-box:hover .flt-orbit-node-holder,
+.flt-services-hero-visual-box:active .flt-orbit-track,
+.flt-services-hero-visual-box:active .flt-orbit-node-holder,
+.flt-services-hero-visual-box:focus-within .flt-orbit-track,
+.flt-services-hero-visual-box:focus-within .flt-orbit-node-holder,
+.flt-industries-hero-visual-box:hover .flt-orbit-track,
+.flt-industries-hero-visual-box:hover .flt-orbit-node-holder,
+.flt-industries-hero-visual-box:active .flt-orbit-track,
+.flt-industries-hero-visual-box:active .flt-orbit-node-holder,
+.flt-industries-hero-visual-box:focus-within .flt-orbit-track,
+.flt-industries-hero-visual-box:focus-within .flt-orbit-node-holder,
+.flt-ourwork-hero-visual-box:hover .flt-orbit-track,
+.flt-ourwork-hero-visual-box:hover .flt-orbit-node-holder,
+.flt-ourwork-hero-visual-box:active .flt-orbit-track,
+.flt-ourwork-hero-visual-box:active .flt-orbit-node-holder,
+.flt-ourwork-hero-visual-box:focus-within .flt-orbit-track,
+.flt-ourwork-hero-visual-box:focus-within .flt-orbit-node-holder,
+.flt-resources-hero-visual-box:hover .flt-orbit-track,
+.flt-resources-hero-visual-box:hover .flt-orbit-node-holder,
+.flt-resources-hero-visual-box:active .flt-orbit-track,
+.flt-resources-hero-visual-box:active .flt-orbit-node-holder,
+.flt-resources-hero-visual-box:focus-within .flt-orbit-track,
+.flt-resources-hero-visual-box:focus-within .flt-orbit-node-holder,
+.flt-training-hero-visual-box:hover .flt-orbit-track,
+.flt-training-hero-visual-box:hover .flt-orbit-node-holder,
+.flt-training-hero-visual-box:active .flt-orbit-track,
+.flt-training-hero-visual-box:active .flt-orbit-node-holder,
+.flt-training-hero-visual-box:focus-within .flt-orbit-track,
+.flt-training-hero-visual-box:focus-within .flt-orbit-node-holder {
+  animation-play-state: paused;
+}
+
+/* Shared Orbit Node Interactive State across pages */
+.flt-about-orbit-card,
+.flt-ind-canvas-node,
+.flt-res-canvas-node,
+.flt-services-canvas-node,
+.flt-ourwork-canvas-node,
+.flt-train-canvas-node {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease,
+              background-color 0.28s ease;
+}
+
+.flt-about-orbit-card:hover,
+.flt-about-orbit-card:focus-visible,
+.flt-ind-canvas-node:hover,
+.flt-ind-canvas-node:focus-visible,
+.flt-res-canvas-node:hover,
+.flt-res-canvas-node:focus-visible,
+.flt-services-canvas-node:hover,
+.flt-services-canvas-node:focus-visible,
+.flt-ourwork-canvas-node:hover,
+.flt-ourwork-canvas-node:focus-visible,
+.flt-train-canvas-node:hover,
+.flt-train-canvas-node:focus-visible {
+  transform: scale(1.08) !important;
+  border-color: var(--color-primary-orange, #FF6B00) !important;
+  background-color: #FFFDF8 !important;
+  box-shadow: 0 0 20px rgba(255, 107, 0, 0.38),
+              0 0 10px rgba(255, 193, 7, 0.28),
+              0 8px 24px rgba(21, 21, 21, 0.12) !important;
+  outline: none;
+}
+
+.flt-about-orbit-card:focus-visible,
+.flt-ind-canvas-node:focus-visible,
+.flt-res-canvas-node:focus-visible,
+.flt-services-canvas-node:focus-visible,
+.flt-ourwork-canvas-node:focus-visible,
+.flt-train-canvas-node:focus-visible {
+  outline: 2px solid var(--color-primary-orange, #FF6B00) !important;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flt-orbit-track,
+  .flt-orbit-node-holder {
+    animation: none !important;
+  }
+}
+
+/* Responsive scaling for orbit nodes on smaller devices */
+@media (max-width: 768px) {
+  .flt-about-orbit-card,
+  .flt-ind-canvas-node,
+  .flt-res-canvas-node,
+  .flt-services-canvas-node,
+  .flt-ourwork-canvas-node,
+  .flt-train-canvas-node {
+    padding: 6px 11px !important;
+    font-size: 0.74rem !important;
+    gap: 6px !important;
+  }
+
+  .flt-about-orbit-card svg,
+  .flt-ind-canvas-node svg,
+  .flt-res-canvas-node svg,
+  .flt-services-canvas-node svg,
+  .flt-ourwork-canvas-node svg,
+  .flt-train-canvas-node svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .flt-about-orbit-card,
+  .flt-ind-canvas-node,
+  .flt-res-canvas-node,
+  .flt-services-canvas-node,
+  .flt-ourwork-canvas-node,
+  .flt-train-canvas-node {
+    padding: 5px 9px !important;
+    font-size: 0.66rem !important;
+    gap: 5px !important;
+  }
+
+  .flt-about-orbit-card svg,
+  .flt-ind-canvas-node svg,
+  .flt-res-canvas-node svg,
+  .flt-services-canvas-node svg,
+  .flt-ourwork-canvas-node svg,
+  .flt-train-canvas-node svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .flt-about-hero-visual-box,
+  .flt-services-hero-visual-box,
+  .flt-industries-hero-visual-box,
+  .flt-resources-hero-visual-box,
+  .flt-training-hero-visual-box,
+  .flt-ourwork-hero-visual-box {
+    max-width: min(340px, 100%) !important;
+    padding: 10px !important;
+  }
+}
+
+@media (max-width: 375px) {
+  .flt-about-hero-visual-box,
+  .flt-services-hero-visual-box,
+  .flt-industries-hero-visual-box,
+  .flt-resources-hero-visual-box,
+  .flt-training-hero-visual-box,
+  .flt-ourwork-hero-visual-box {
+    max-width: 280px !important;
+    padding: 6px !important;
+  }
+
+  .flt-about-orbit-card,
+  .flt-ind-canvas-node,
+  .flt-res-canvas-node,
+  .flt-services-canvas-node,
+  .flt-ourwork-canvas-node,
+  .flt-train-canvas-node {
+    padding: 4px 7px !important;
+    font-size: 0.6rem !important;
+  }
 }
 

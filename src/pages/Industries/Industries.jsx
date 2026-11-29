@@ -57,7 +57,7 @@ function Industries() {
               </p>
 
               <p className="flt-industries-hero-body">
-                At FaithAndLifeTech, we bring together technology, creativity and knowledge
+                At Faithandlifetech, we bring together technology, creativity and knowledge
                 to support different stages of business and organisational growth.
               </p>
 
@@ -77,16 +77,18 @@ function Industries() {
               <div className="flt-industries-hero-visual-box">
                 <div className="flt-industries-hero-glow"></div>
 
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+                <div style={{ position: 'relative', width: '100%', height: '100%' }} role="region" aria-label="Industries Alignment Ecosystem Orbit">
+                  {/* Static Ambient Orbit Rings */}
                   <svg
                     viewBox="0 0 440 440"
                     fill="none"
-                    style={{ width: '100%', height: '100%', overflow: 'visible' }}
+                    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none', zIndex: 1 }}
+                    aria-hidden="true"
                   >
                     <circle
                       cx="220"
                       cy="220"
-                      r="160"
+                      r="146"
                       stroke="#FFC107"
                       strokeWidth="1.5"
                       strokeDasharray="4 6"
@@ -95,22 +97,75 @@ function Industries() {
                     <circle
                       cx="220"
                       cy="220"
-                      r="105"
+                      r="98"
                       stroke="#FF6B00"
                       strokeWidth="1.5"
                       strokeDasharray="6 6"
                       opacity="0.3"
                     />
-
-                    {/* Radial Connectors to 5 Nodes */}
-                    <line x1="220" y1="220" x2="220" y2="55" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="220" y1="220" x2="375" y2="160" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="220" y1="220" x2="335" y2="355" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="220" y1="220" x2="105" y2="355" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="220" y1="220" x2="65" y2="160" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
                   </svg>
 
-                  {/* Central Node */}
+                  {/* Rotating Orbital Track: Circuit Lines + 5 Orbit Nodes */}
+                  <div className="flt-orbit-track">
+                    <svg
+                      viewBox="0 0 440 440"
+                      fill="none"
+                      style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none' }}
+                      aria-hidden="true"
+                    >
+                      {/* Radial Connectors to 5 Nodes */}
+                      <line x1="220" y1="220" x2="220" y2="74" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="358.85" y2="174.88" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="305.82" y2="338.12" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="134.18" y2="338.12" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="81.15" y2="174.88" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+
+                      {/* Regular Pentagon Perimeter */}
+                      <line x1="220" y1="74" x2="358.85" y2="174.88" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="358.85" y1="174.88" x2="305.82" y2="338.12" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="305.82" y1="338.12" x2="134.18" y2="338.12" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="134.18" y1="338.12" x2="81.15" y2="174.88" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="81.15" y1="174.88" x2="220" y2="74" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                    </svg>
+
+                    {/* 5 Outer Industry Nodes */}
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-1">
+                      <div className="flt-ind-canvas-node" tabIndex={0} role="button" aria-label="Startups" title="Startups">
+                        <Rocket size={16} color="#FF6B00" />
+                        <span>Startups</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-2">
+                      <div className="flt-ind-canvas-node" tabIndex={0} role="button" aria-label="SMEs" title="SMEs">
+                        <Building2 size={16} color="#FF6B00" />
+                        <span>SMEs</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-3">
+                      <div className="flt-ind-canvas-node" tabIndex={0} role="button" aria-label="Professionals" title="Professionals">
+                        <UserCheck size={16} color="#FF6B00" />
+                        <span>Professionals</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-4">
+                      <div className="flt-ind-canvas-node" tabIndex={0} role="button" aria-label="Institutions" title="Institutions">
+                        <GraduationCap size={16} color="#FF6B00" />
+                        <span>Institutions</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-5">
+                      <div className="flt-ind-canvas-node" tabIndex={0} role="button" aria-label="Enterprises" title="Enterprises">
+                        <Building size={16} color="#FF6B00" />
+                        <span>Enterprises</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Central Node (Fixed stationary) */}
                   <div
                     style={{
                       position: 'absolute',
@@ -127,40 +182,16 @@ function Industries() {
                       justifyContent: 'center',
                       color: 'white',
                       boxShadow: '0 0 32px rgba(255, 107, 0, 0.45)',
-                      zIndex: 3,
+                      zIndex: 5,
                       textAlign: 'center',
+                      userSelect: 'none',
                     }}
+                    aria-label="Alignment Central Core"
                   >
                     <Sparkles size={26} />
                     <span style={{ fontSize: '0.74rem', fontWeight: 800, letterSpacing: '0.08em', marginTop: '4px' }}>
                       ALIGNMENT
                     </span>
-                  </div>
-
-                  {/* 5 Outer Industry Nodes */}
-                  <div className="flt-ind-canvas-node flt-ind-canvas-node--1">
-                    <Rocket size={16} color="#FF6B00" />
-                    <span>Startups</span>
-                  </div>
-
-                  <div className="flt-ind-canvas-node flt-ind-canvas-node--2">
-                    <Building2 size={16} color="#FF6B00" />
-                    <span>SMEs</span>
-                  </div>
-
-                  <div className="flt-ind-canvas-node flt-ind-canvas-node--3">
-                    <UserCheck size={16} color="#FF6B00" />
-                    <span>Professionals</span>
-                  </div>
-
-                  <div className="flt-ind-canvas-node flt-ind-canvas-node--4">
-                    <GraduationCap size={16} color="#FF6B00" />
-                    <span>Institutions</span>
-                  </div>
-
-                  <div className="flt-ind-canvas-node flt-ind-canvas-node--5">
-                    <Building size={16} color="#FF6B00" />
-                    <span>Enterprises</span>
                   </div>
                 </div>
               </div>

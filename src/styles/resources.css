@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FaithAndLifeTech - Resources Stylesheet (Main + Subpages)
+   Faithandlifetech - Resources Stylesheet (Main + Subpages)
    Theme: Orange (#FF6B00) + Golden Yellow (#FFC107) + Dark (#151515)
    ========================================================================== */
 
@@ -283,7 +283,7 @@
 
 .flt-res-cat-card-item {
   width: calc(33.333% - 22px);
-  min-width: 320px;
+  min-width: min(320px, 100%);
 }
 
 .flt-res-cat-card-item:nth-child(4),

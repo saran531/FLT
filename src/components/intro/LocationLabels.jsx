@@ -18,7 +18,7 @@ const STAGE_CONTENT = {
   },
   faithandlifetech: {
     kicker: 'Final Destination',
-    title: 'FAITHANDLIFETECH',
+    title: 'Faithandlifetech',
     coords: 'Empowering Businesses · Enriching Lives',
   },
 }

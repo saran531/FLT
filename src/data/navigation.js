@@ -151,7 +151,6 @@ export const FOOTER_LEGAL_LINKS = [
   { label: 'Terms & Conditions', path: '/terms-and-conditions' },
   { label: 'Cookie Policy', path: '/cookie-policy' },
   { label: 'Disclaimer', path: '/disclaimer' },
-  { label: 'Sitemap', path: '/sitemap' },
 ]
 
 export const WHATSAPP_URL = 'https://wa.me/917530064066'

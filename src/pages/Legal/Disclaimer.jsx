@@ -307,7 +307,7 @@ function Disclaimer() {
 
           <p className="flt-legal-intro">
             This Disclaimer clarifies the scope, purpose, and reasonable limitations of information,
-            technological capabilities, and advisory materials published on the FaithAndLifeTech
+            technological capabilities, and advisory materials published on the Faithandlifetech
             corporate website.
           </p>
 
@@ -352,7 +352,7 @@ function Disclaimer() {
             </div>
             <p className="flt-legal-text">
               All materials, case studies, technology descriptions, blog articles, and educational
-              insights published across the FaithAndLifeTech website are made available solely for
+              insights published across the Faithandlifetech website are made available solely for
               general informational and orientation purposes. They are intended to demonstrate our
               competencies and foster thoughtful discussions about technology adoption.
             </p>
@@ -392,14 +392,14 @@ function Disclaimer() {
               terms.
             </div>
             <p className="flt-legal-text">
-              FaithAndLifeTech integrates, configures, and references reputable third-party software,
+              Faithandlifetech integrates, configures, and references reputable third-party software,
               cloud platforms, APIs, AI foundational models, and developer libraries (such as Microsoft
               365, Google Workspace, cloud hosting providers, and open-source packages).
             </p>
             <p className="flt-legal-text">
               External platforms remain subject to their respective providers&apos; licensing terms,
               service level agreements (SLAs), uptime guarantees, usage limitations, and pricing
-              structures. FaithAndLifeTech cannot guarantee the perpetual availability, API stability,
+              structures. Faithandlifetech cannot guarantee the perpetual availability, API stability,
               or uninterrupted operation of third-party platforms beyond our reasonable operational
               control.
             </p>
@@ -414,7 +414,7 @@ function Disclaimer() {
               Principle: AI-generated outputs should be reviewed before business use.
             </div>
             <p className="flt-legal-text">
-              Where FaithAndLifeTech assists clients with Artificial Intelligence workflows, natural
+              Where Faithandlifetech assists clients with Artificial Intelligence workflows, natural
               language models, automated summarization, or computer vision assistants, clients
               acknowledge that machine learning systems operate on probabilistic algorithms.
             </p>
@@ -435,7 +435,7 @@ function Disclaimer() {
               Principle: No particular financial, commercial or operational result is guaranteed.
             </div>
             <p className="flt-legal-text">
-              While FaithAndLifeTech applies proven technical architectures, creative craftsmanship, and
+              While Faithandlifetech applies proven technical architectures, creative craftsmanship, and
               diligent execution, business growth is governed by macroeconomic trends, competitive
               dynamics, client operational execution, and consumer preferences.
             </p>
@@ -462,7 +462,7 @@ function Disclaimer() {
               Actual project deliverables, delivery milestones, acceptance procedures, technical
               specifications, and commercial commitments are defined exclusively within the applicable
               written Master Services Agreement, Statement of Work (SOW), or formal proposal executed
-              between FaithAndLifeTech and the client.
+              between Faithandlifetech and the client.
             </p>
           </section>
 
@@ -477,8 +477,15 @@ function Disclaimer() {
               <div className="flt-legal-contact-item">
                 <Shield size={20} className="flt-legal-contact-icon" />
                 <div>
-                  <div className="flt-legal-contact-label">Corporate Office</div>
-                  <div className="flt-legal-contact-val">FaithAndLifeTech</div>
+                  <div className="flt-legal-contact-label">Official Office Locations</div>
+                  <div className="flt-legal-contact-val" style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.88rem' }}>
+                    <div>
+                      <strong style={{ color: '#FF6B00' }}>Malaysia Headquarters:</strong> Level 5 Unit 01 Mont Kiara Bayu Condominium, Mont Kiara, 50480 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur, Malaysia
+                    </div>
+                    <div>
+                      <strong style={{ color: '#FF6B00' }}>India Office:</strong> 4691, Thendal Nagar, TNHB Colony, Madurai, Tamil Nadu 625011, India
+                    </div>
+                  </div>
                 </div>
               </div>
 

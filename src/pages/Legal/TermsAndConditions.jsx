@@ -297,7 +297,7 @@ function TermsAndConditions() {
 
           <p className="flt-legal-intro">
             These Terms &amp; Conditions set forth the operational principles and terms governing your
-            access to and use of the FaithAndLifeTech corporate website, digital resources, and online
+            access to and use of the Faithandlifetech corporate website, digital resources, and online
             enquiry interfaces.
           </p>
 
@@ -339,7 +339,7 @@ function TermsAndConditions() {
           <section id="section-01" className="flt-legal-section">
             <h2 className="flt-legal-heading">01. Introduction &amp; Acceptance of Terms</h2>
             <p className="flt-legal-text">
-              Welcome to the official website of FaithAndLifeTech (&quot;Company&quot;, &quot;we&quot;,
+              Welcome to the official website of Faithandlifetech (&quot;Company&quot;, &quot;we&quot;,
               &quot;us&quot;, or &quot;our&quot;). By browsing, viewing, or interacting with our web
               pages, enquiry forms, and published resources, you acknowledge that you have read and agree
               to abide by these Terms &amp; Conditions.
@@ -372,7 +372,7 @@ function TermsAndConditions() {
                 consultation enquiry forms.
               </li>
               <li>
-                Impersonate any person, business entity, or FaithAndLifeTech team member.
+                Impersonate any person, business entity, or Faithandlifetech team member.
               </li>
               <li>
                 Use website assets or contact information for unlawful activities, harassment, or
@@ -387,7 +387,7 @@ function TermsAndConditions() {
             <p className="flt-legal-text">
               All proprietary content featured on this website—including but not limited to brand
               trademarks, visual emblems, text, original graphics, framework designs, and software
-              code—is the property of FaithAndLifeTech or utilized under appropriate rights.
+              code—is the property of Faithandlifetech or utilized under appropriate rights.
             </p>
             <p className="flt-legal-text">
               Visitors may view, download, or bookmark publicly accessible pages for internal review or
@@ -402,7 +402,7 @@ function TermsAndConditions() {
           <section id="section-04" className="flt-legal-section">
             <h2 className="flt-legal-heading">04. Information Accuracy &amp; Disclaimers</h2>
             <p className="flt-legal-text">
-              FaithAndLifeTech takes diligent care to ensure that all information, service descriptions,
+              Faithandlifetech takes diligent care to ensure that all information, service descriptions,
               and educational insights published on this website are accurate and current. However,
               digital landscapes, AI toolsets, and technology specifications evolve rapidly.
             </p>
@@ -434,7 +434,7 @@ function TermsAndConditions() {
           <section id="section-06" className="flt-legal-section">
             <h2 className="flt-legal-heading">06. Commercial Engagement &amp; Payment Terms</h2>
             <p className="flt-legal-text">
-              When an organization contracts FaithAndLifeTech for service delivery, commercial terms—such
+              When an organization contracts Faithandlifetech for service delivery, commercial terms—such
               as project fees, payment schedules, milestones, acceptance criteria, and warranties—are
               explicitly set out in the relevant written contract or statement of work (SOW).
             </p>
@@ -453,7 +453,7 @@ function TermsAndConditions() {
               code repositories).
             </p>
             <p className="flt-legal-text">
-              FaithAndLifeTech does not control third-party infrastructure and is not responsible for the
+              Faithandlifetech does not control third-party infrastructure and is not responsible for the
               content, uptime, policies, or security practices of external service providers. Use of
               third-party platforms is subject to their respective terms and licensing agreements.
             </p>
@@ -463,7 +463,7 @@ function TermsAndConditions() {
           <section id="section-08" className="flt-legal-section">
             <h2 className="flt-legal-heading">08. Limitation of Liability</h2>
             <p className="flt-legal-text">
-              To the maximum extent permitted by applicable law, FaithAndLifeTech, its directors, team
+              To the maximum extent permitted by applicable law, Faithandlifetech, its directors, team
               members, and partners shall not be liable for any direct, indirect, incidental,
               consequential, or special damages arising out of your access to, use of, or inability to
               use this website or its informational resources.
@@ -511,14 +511,21 @@ function TermsAndConditions() {
             <h2 className="flt-legal-heading">11. Official Contact Information</h2>
             <p className="flt-legal-text">
               For questions concerning these Terms &amp; Conditions, website usage guidelines, or legal
-              inquiries, please reach out to FaithAndLifeTech:
+              inquiries, please reach out to Faithandlifetech:
             </p>
             <div className="flt-legal-contact-box">
               <div className="flt-legal-contact-item">
                 <Shield size={20} className="flt-legal-contact-icon" />
                 <div>
-                  <div className="flt-legal-contact-label">Corporate Office</div>
-                  <div className="flt-legal-contact-val">FaithAndLifeTech (India)</div>
+                  <div className="flt-legal-contact-label">Official Office Locations</div>
+                  <div className="flt-legal-contact-val" style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.88rem' }}>
+                    <div>
+                      <strong style={{ color: '#FF6B00' }}>Malaysia Headquarters:</strong> Level 5 Unit 01 Mont Kiara Bayu Condominium, Mont Kiara, 50480 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur, Malaysia
+                    </div>
+                    <div>
+                      <strong style={{ color: '#FF6B00' }}>India Office:</strong> 4691, Thendal Nagar, TNHB Colony, Madurai, Tamil Nadu 625011, India
+                    </div>
+                  </div>
                 </div>
               </div>
 

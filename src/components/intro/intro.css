@@ -779,4 +779,41 @@
   }
 }
 
+@media (max-width: 375px) {
+  .intro-top-hud {
+    left: 10px;
+    right: 10px;
+    top: 12px;
+  }
+
+  .intro-skip-btn {
+    padding: 6px 12px;
+    font-size: 0.76rem;
+  }
+
+  .intro-location-hud {
+    left: 10px;
+    bottom: 95px;
+    max-width: calc(100vw - 20px);
+  }
+
+  .intro-telemetry-panel {
+    left: 10px;
+    bottom: 10px;
+    padding: 5px 8px;
+    min-width: 125px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .earth-canvas-holder,
+  .intro-brand-card,
+  .intro-search-container,
+  .intro-search-glow,
+  .madurai-screen-pin {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 

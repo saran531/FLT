@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FaithAndLifeTech - Homepage Stylesheet
+   Faithandlifetech - Homepage Stylesheet
    Theme: Orange (#FF6B00) + Golden Yellow (#FFC107) + Dark (#151515)
    ========================================================================== */
 
@@ -9,6 +9,142 @@
   width: 100%;
   overflow-x: hidden;
   background-color: var(--color-light-bg);
+}
+
+/* ==========================================================================
+   FAITHANDLIFETECH – BOTTOM-TO-TOP BUILDING ASSEMBLY ENTRANCE ANIMATION
+   Architectural structure sequential assembly from Footer towards Header
+   ========================================================================== */
+.flt-home-assembly-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.flt-home-assembly-container--assembling {
+  min-height: calc(100vh - 160px);
+}
+
+.flt-assembly-block {
+  width: 100%;
+}
+
+.flt-assembly-block--hidden {
+  display: none !important;
+}
+
+.flt-assembly-block--entering {
+  display: block !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+.flt-assembly-block--top-anchor {
+  margin-top: auto !important;
+}
+
+/* ==========================================================================
+   FAITHANDLIFETECH – WORD-BY-WORD FALLING ASSEMBLY ANIMATION
+   Individual words fall vertically from above and settle into exact position
+   ========================================================================== */
+.flt-falling-word-wrap {
+  display: inline;
+}
+
+.flt-falling-word {
+  display: inline-block;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform-origin: center top;
+}
+
+.flt-falling-word--waiting {
+  opacity: 0;
+  transform: translateY(-85px);
+  pointer-events: none;
+}
+
+.flt-falling-word--active {
+  animation: flt-word-fall 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--word-delay, 0ms) both;
+}
+
+@keyframes flt-word-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-85px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+  85% {
+    transform: translateY(-1.5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  @keyframes flt-word-fall {
+    0% {
+      opacity: 0;
+      transform: translateY(-55px);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(3px);
+    }
+    85% {
+      transform: translateY(-1px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flt-falling-word--waiting,
+  .flt-falling-word--active {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  @keyframes flt-floor-settle {
+    0% {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    70% {
+      opacity: 1;
+      transform: translateY(-2.5px);
+    }
+    88% {
+      transform: translateY(1px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flt-assembly-block--hidden {
+    display: block !important;
+  }
+  .flt-assembly-block--entering,
+  .flt-assembly-block--entering * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Base Section Structure */
@@ -309,14 +445,115 @@
   position: relative;
   width: 100%;
   height: 100%;
+  touch-action: pan-y;
 }
 
-.flt-mesh-svg {
+/* Static Ambient Concentric Orbit Rings */
+.flt-mesh-rings-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
+  pointer-events: none;
+  z-index: 1;
 }
 
+/* Rotating Orbital Track - rotates smoothly around center (50% 50%) */
+.flt-orbit-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  animation: flt-orbit-rotate 40s linear infinite;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Rotating Circuit Lines & Pentagon Perimeter SVG */
+.flt-mesh-lines-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Individual node holders counter-rotate at -360deg to keep labels upright */
+.flt-orbit-node-holder {
+  position: absolute;
+  transform-origin: 50% 50%;
+  animation: flt-orbit-counter-rotate 40s linear infinite;
+  pointer-events: auto;
+  z-index: 4;
+  will-change: transform;
+}
+
+/* Precise 72-degree symmetrical positioning on radius R=152 (in 460 viewBox) */
+.flt-orbit-node-holder--1 {
+  left: 50%;
+  top: 16.96%;
+}
+
+.flt-orbit-node-holder--2 {
+  left: 81.43%;
+  top: 39.79%;
+}
+
+.flt-orbit-node-holder--3 {
+  left: 69.42%;
+  top: 76.73%;
+}
+
+.flt-orbit-node-holder--4 {
+  left: 30.58%;
+  top: 76.73%;
+}
+
+.flt-orbit-node-holder--5 {
+  left: 18.57%;
+  top: 39.79%;
+}
+
+/* Continuous smooth rotation around center */
+@keyframes flt-orbit-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Counter-rotation: cancels track rotation to keep each item perfectly upright */
+@keyframes flt-orbit-counter-rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+/* Hover & Focus Pause Interaction:
+   Immediately pauses rotation at current position without jumping or resetting.
+   Resumes smoothly on mouse leave or focus blur. */
+.flt-hero-visual-container:hover .flt-orbit-track,
+.flt-hero-visual-container:hover .flt-orbit-node-holder,
+.flt-hero-visual-container:active .flt-orbit-track,
+.flt-hero-visual-container:active .flt-orbit-node-holder,
+.flt-hero-visual-container:focus-within .flt-orbit-track,
+.flt-hero-visual-container:focus-within .flt-orbit-node-holder {
+  animation-play-state: paused;
+}
+
+/* Fixed Stationary Center Core Node */
 .flt-core-node {
   position: absolute;
   top: 50%;
@@ -332,8 +569,10 @@
   justify-content: center;
   color: var(--color-white);
   box-shadow: 0 0 35px rgba(255, 107, 0, 0.45);
-  z-index: 3;
+  z-index: 5;
   text-align: center;
+  pointer-events: auto;
+  user-select: none;
 }
 
 .flt-core-node span {
@@ -343,59 +582,72 @@
   text-transform: uppercase;
 }
 
+/* Orbit Node Pill */
 .flt-orbit-node {
-  position: absolute;
+  position: relative;
   background: var(--color-white);
   border: 1.5px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
   padding: 8px 14px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--color-primary-text);
   box-shadow: 0 6px 18px rgba(21, 21, 21, 0.08);
-  z-index: 4;
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease,
+              background-color 0.28s ease;
 }
 
-.flt-orbit-node:hover {
+/* Mouse Hover & Keyboard Focus Highlights:
+   Subtle orange/golden glow, gentle scale, crisp readability */
+.flt-orbit-node:hover,
+.flt-orbit-node:focus-visible {
+  transform: scale(1.08);
+  border-color: var(--color-primary-orange, #FF6B00);
+  background-color: #FFFDF8;
+  box-shadow: 0 0 20px rgba(255, 107, 0, 0.38),
+              0 0 10px rgba(255, 193, 7, 0.28),
+              0 8px 24px rgba(21, 21, 21, 0.12);
+  outline: none;
+}
+
+.flt-orbit-node:focus-visible {
+  outline: 2px solid var(--color-primary-orange, #FF6B00);
+  outline-offset: 3px;
+}
+
+.flt-orbit-node:active {
   transform: scale(1.05);
-  border-color: var(--color-primary-orange);
+  border-color: var(--color-secondary-orange, #FF8C00);
+  box-shadow: 0 0 22px rgba(255, 107, 0, 0.45);
 }
-
-.flt-orbit-node--1 { top: 8%; left: 50%; transform: translateX(-50%); }
-.flt-orbit-node--2 { top: 32%; right: 4%; }
-.flt-orbit-node--3 { bottom: 12%; right: 10%; }
-.flt-orbit-node--4 { bottom: 12%; left: 10%; }
-.flt-orbit-node--5 { top: 32%; left: 4%; }
 
 .flt-orbit-icon {
   color: var(--color-primary-orange);
   display: flex;
-}
-
-.flt-hero-floating-badge {
-  position: absolute;
-  bottom: -12px;
-  right: -12px;
-  background: var(--color-dark-bg);
-  color: var(--color-white);
-  padding: 10px 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
-  display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  z-index: 5;
+  justify-content: center;
+  transition: transform 0.28s ease;
 }
 
-.flt-hero-floating-badge span.sparkle-icon {
-  color: var(--color-golden-yellow);
+.flt-orbit-node:hover .flt-orbit-icon,
+.flt-orbit-node:focus-visible .flt-orbit-icon {
+  transform: scale(1.1);
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .flt-orbit-track,
+  .flt-orbit-node-holder {
+    animation: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -1276,6 +1528,32 @@
 @media (max-width: 768px) {
   .flt-hero-visual-container {
     max-width: 380px;
+    padding: 16px;
+  }
+
+  .flt-core-node {
+    width: 94px;
+    height: 94px;
+  }
+
+  .flt-core-node span {
+    font-size: 0.68rem;
+  }
+
+  .flt-core-node svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .flt-orbit-node {
+    padding: 6px 11px;
+    font-size: 0.74rem;
+    gap: 6px;
+  }
+
+  .flt-orbit-icon svg {
+    width: 14px;
+    height: 14px;
   }
 
   .flt-services-grid,
@@ -1328,6 +1606,61 @@
   .flt-btn-primary,
   .flt-btn-secondary {
     width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .flt-hero-visual-container {
+    max-width: min(330px, 100%);
+    padding: 10px;
+    border-radius: 20px;
+  }
+
+  .flt-core-node {
+    width: 80px;
+    height: 80px;
+  }
+
+  .flt-core-node span {
+    font-size: 0.58rem;
+    letter-spacing: 0.05em;
+  }
+
+  .flt-core-node svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .flt-orbit-node {
+    padding: 5px 9px;
+    font-size: 0.66rem;
+    gap: 5px;
+  }
+
+  .flt-orbit-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media (max-width: 375px) {
+  .flt-hero-visual-container {
+    max-width: 280px;
+    padding: 6px;
+  }
+
+  .flt-core-node {
+    width: 70px;
+    height: 70px;
+  }
+
+  .flt-core-node span {
+    font-size: 0.52rem;
+  }
+
+  .flt-orbit-node {
+    padding: 4px 7px;
+    font-size: 0.6rem;
   }
 }
 

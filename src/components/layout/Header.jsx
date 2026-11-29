@@ -4,6 +4,7 @@ import { Menu, MessageCircle, ArrowRight } from 'lucide-react'
 import Navigation from './Navigation'
 import MobileMenu from './MobileMenu'
 import { WHATSAPP_URL } from '../../data/navigation'
+import logoImg from '../../assets/logo/download.png'
 import '../../styles/header.css'
 
 function Header() {
@@ -23,17 +24,15 @@ function Header() {
   return (
     <>
       <header className="site-header">
+        <div className="header-brand-panel" aria-hidden="true" />
         <div className="container header-inner">
           <div className="header-left">
             <Link to="/" className="brand-logo" aria-label="Faithandlifetech Home">
-              <span className="brand-mark" aria-hidden="true">
-                FLT
-              </span>
-              <span className="brand-text-group">
-                <span className="brand-name">
-                  Faithandlife<span className="brand-name-accent">tech</span>
-                </span>
-              </span>
+              <img
+                src={logoImg}
+                alt="Faithandlifetech"
+                className="header-logo-img"
+              />
             </Link>
           </div>
 

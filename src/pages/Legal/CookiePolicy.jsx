@@ -293,7 +293,7 @@ function CookiePolicy() {
           </h1>
 
           <p className="flt-legal-intro">
-            This Cookie Policy explains what cookies and local storage tokens are, how FaithAndLifeTech
+            This Cookie Policy explains what cookies and local storage tokens are, how Faithandlifetech
             approaches web browser storage, and how visitors can manage their cookie preferences.
           </p>
 
@@ -354,7 +354,7 @@ function CookiePolicy() {
               function properly.
             </p>
             <p className="flt-legal-text">
-              On the FaithAndLifeTech website, essential cookies or runtime memory states may be used to:
+              On the Faithandlifetech website, essential cookies or runtime memory states may be used to:
             </p>
             <ul className="flt-legal-list">
               <li>Maintain client-side route navigation within our Single Page Application (SPA).</li>
@@ -376,7 +376,7 @@ function CookiePolicy() {
               operators optimize performance and content structure.
             </p>
             <div className="flt-legal-callout">
-              <strong>Current Deployment Status:</strong> FaithAndLifeTech does not currently deploy
+              <strong>Current Deployment Status:</strong> Faithandlifetech does not currently deploy
               third-party analytics tracking cookies (such as Google Analytics, Hotjar, or similar
               tracking engines). If analytics tooling is integrated in future updates to monitor system
               performance, this policy will be revised with transparent disclosure.
@@ -391,7 +391,7 @@ function CookiePolicy() {
               advertisements and measure campaign effectiveness.
             </p>
             <p className="flt-legal-text">
-              <strong>FaithAndLifeTech does not employ marketing or retargeting cookies.</strong> We do
+              <strong>Faithandlifetech does not employ marketing or retargeting cookies.</strong> We do
               not utilize Meta Pixels, LinkedIn Insight Tags, Google Ads conversion beacons, or any
               cross-site behavioral advertising identifiers on this corporate website.
             </p>
@@ -407,7 +407,7 @@ function CookiePolicy() {
             <p className="flt-legal-text">
               When you interact with external services or click outbound links to external domains, those
               third parties may set their own cookies according to their independent privacy and cookie
-              notices. FaithAndLifeTech does not exercise control over third-party cookie mechanisms.
+              notices. Faithandlifetech does not exercise control over third-party cookie mechanisms.
             </p>
           </section>
 
@@ -480,8 +480,15 @@ function CookiePolicy() {
               <div className="flt-legal-contact-item">
                 <Shield size={20} className="flt-legal-contact-icon" />
                 <div>
-                  <div className="flt-legal-contact-label">Company</div>
-                  <div className="flt-legal-contact-val">FaithAndLifeTech</div>
+                  <div className="flt-legal-contact-label">Official Office Locations</div>
+                  <div className="flt-legal-contact-val" style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.88rem' }}>
+                    <div>
+                      <strong style={{ color: '#FF6B00' }}>Malaysia Headquarters:</strong> Level 5 Unit 01 Mont Kiara Bayu Condominium, Mont Kiara, 50480 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur, Malaysia
+                    </div>
+                    <div>
+                      <strong style={{ color: '#FF6B00' }}>India Office:</strong> 4691, Thendal Nagar, TNHB Colony, Madurai, Tamil Nadu 625011, India
+                    </div>
+                  </div>
                 </div>
               </div>
 

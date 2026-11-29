@@ -299,7 +299,7 @@ function PrivacyPolicy() {
           </h1>
 
           <p className="flt-legal-intro">
-            FaithAndLifeTech respects the privacy of individuals and organisations that interact with
+            Faithandlifetech respects the privacy of individuals and organisations that interact with
             our digital presence. This policy outlines how information is collected, utilised, and
             protected across our website and communication channels.
           </p>
@@ -309,7 +309,7 @@ function PrivacyPolicy() {
               <strong>Status:</strong> Draft for Corporate Review &amp; Approval
             </span>
             <span className="flt-legal-meta-item">
-              <strong>Entity:</strong> FaithAndLifeTech{' '}
+              <strong>Entity:</strong> Faithandlifetech{' '}
               <span className="flt-legal-placeholder-tag">
                 [Legal Entity &amp; Corporate Registration – To Be Confirmed]
               </span>
@@ -344,7 +344,7 @@ function PrivacyPolicy() {
           <section id="section-01" className="flt-legal-section">
             <h2 className="flt-legal-heading">01. Introduction &amp; Provider Identity</h2>
             <p className="flt-legal-text">
-              This Privacy Policy applies to the official website of FaithAndLifeTech, accessible at{' '}
+              This Privacy Policy applies to the official website of Faithandlifetech, accessible at{' '}
               <a
                 href="https://www.faithandlifetech.com"
                 target="_blank"
@@ -357,7 +357,7 @@ function PrivacyPolicy() {
               business communication channels.
             </p>
             <p className="flt-legal-text">
-              FaithAndLifeTech acts as the technology and business enablement provider. The exact
+              Faithandlifetech acts as the technology and business enablement provider. The exact
               registered corporate identity, including formal registration jurisdiction and tax
               identifiers, is designated under{' '}
               <span className="flt-legal-placeholder-tag">
@@ -377,7 +377,7 @@ function PrivacyPolicy() {
           <section id="section-02" className="flt-legal-section">
             <h2 className="flt-legal-heading">02. Information We Collect</h2>
             <p className="flt-legal-text">
-              FaithAndLifeTech collects information voluntarily provided by visitors when submitting
+              Faithandlifetech collects information voluntarily provided by visitors when submitting
               inquiries or scoping business requirements. Specifically, we may collect:
             </p>
             <ul className="flt-legal-list">
@@ -489,7 +489,7 @@ function PrivacyPolicy() {
           <section id="section-06" className="flt-legal-section">
             <h2 className="flt-legal-heading">06. Third-Party Services &amp; Integrations</h2>
             <p className="flt-legal-text">
-              To deliver a secure and accessible digital experience, FaithAndLifeTech engages standard
+              To deliver a secure and accessible digital experience, Faithandlifetech engages standard
               cloud infrastructure, DNS, and hosting facilities. Any service providers handling data
               transmissions operate under contractual obligations respecting confidentiality and data
               protection.
@@ -560,8 +560,15 @@ function PrivacyPolicy() {
               <div className="flt-legal-contact-item">
                 <Shield size={20} className="flt-legal-contact-icon" />
                 <div>
-                  <div className="flt-legal-contact-label">Organisation</div>
-                  <div className="flt-legal-contact-val">FaithAndLifeTech</div>
+                  <div className="flt-legal-contact-label">Official Office Locations</div>
+                  <div className="flt-legal-contact-val" style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.88rem' }}>
+                    <div>
+                      <strong style={{ color: '#FF6B00' }}>Malaysia Headquarters:</strong> Level 5 Unit 01 Mont Kiara Bayu Condominium, Mont Kiara, 50480 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur, Malaysia
+                    </div>
+                    <div>
+                      <strong style={{ color: '#FF6B00' }}>India Office:</strong> 4691, Thendal Nagar, TNHB Colony, Madurai, Tamil Nadu 625011, India
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -598,7 +605,7 @@ function PrivacyPolicy() {
           <section id="section-10" className="flt-legal-section">
             <h2 className="flt-legal-heading">10. Policy Updates &amp; Revision History</h2>
             <p className="flt-legal-text">
-              FaithAndLifeTech may revise this Privacy Policy periodically to reflect technological
+              Faithandlifetech may revise this Privacy Policy periodically to reflect technological
               advancements, operational changes, or evolving regulatory standards. Updated versions will
               be posted directly on this page with an amended version stamp.
             </p>

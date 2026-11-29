@@ -63,7 +63,7 @@ function Services() {
 
               <p className="flt-services-hero-body">
                 From establishing your digital presence to adopting AI, improving visibility,
-                strengthening your brand and automating operations, FaithAndLifeTech brings
+                strengthening your brand and automating operations, Faithandlifetech brings
                 together the expertise and technology to support your journey.
               </p>
 
@@ -83,16 +83,18 @@ function Services() {
               <div className="flt-services-hero-visual-box">
                 <div className="flt-services-hero-glow"></div>
 
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+                <div style={{ position: 'relative', width: '100%', height: '100%' }} role="region" aria-label="Services Ecosystem Orbit">
+                  {/* Static Ambient Orbit Rings */}
                   <svg
                     viewBox="0 0 440 440"
                     fill="none"
-                    style={{ width: '100%', height: '100%', overflow: 'visible' }}
+                    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none', zIndex: 1 }}
+                    aria-hidden="true"
                   >
                     <circle
                       cx="220"
                       cy="220"
-                      r="160"
+                      r="146"
                       stroke="#FFC107"
                       strokeWidth="1.5"
                       strokeDasharray="4 6"
@@ -101,22 +103,84 @@ function Services() {
                     <circle
                       cx="220"
                       cy="220"
-                      r="105"
+                      r="98"
                       stroke="#FF6B00"
                       strokeWidth="1.5"
                       strokeDasharray="6 6"
                       opacity="0.3"
                     />
-                    {/* Interconnect rays */}
-                    <line x1="220" y1="220" x2="220" y2="55" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="220" y1="220" x2="375" y2="145" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="220" y1="220" x2="350" y2="340" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="220" y1="220" x2="220" y2="390" stroke="#FF6B00" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="220" y1="220" x2="90" y2="340" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="220" y1="220" x2="65" y2="145" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
                   </svg>
 
-                  {/* Central Node */}
+                  {/* Rotating Orbital Track: Circuit Lines + 6 Orbit Nodes */}
+                  <div className="flt-orbit-track">
+                    <svg
+                      viewBox="0 0 440 440"
+                      fill="none"
+                      style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none' }}
+                      aria-hidden="true"
+                    >
+                      {/* Interconnect rays */}
+                      <line x1="220" y1="220" x2="220" y2="74" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="346.44" y2="147" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="346.44" y2="293" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="220" y2="366" stroke="#FF6B00" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="93.56" y2="293" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="93.56" y2="147" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+
+                      {/* Regular Hexagon Perimeter */}
+                      <line x1="220" y1="74" x2="346.44" y2="147" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="346.44" y1="147" x2="346.44" y2="293" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="346.44" y1="293" x2="220" y2="366" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="220" y1="366" x2="93.56" y2="293" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="93.56" y1="293" x2="93.56" y2="147" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="93.56" y1="147" x2="220" y2="74" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                    </svg>
+
+                    {/* 6 Outer Service Nodes */}
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--6-1">
+                      <div className="flt-services-canvas-node" tabIndex={0} role="button" aria-label="Web & Apps" title="Web & Apps">
+                        <Code2 size={16} color="#FF6B00" />
+                        <span>Web &amp; Apps</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--6-2">
+                      <div className="flt-services-canvas-node" tabIndex={0} role="button" aria-label="AI Solutions" title="AI Solutions">
+                        <Bot size={16} color="#FF6B00" />
+                        <span>AI Solutions</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--6-3">
+                      <div className="flt-services-canvas-node" tabIndex={0} role="button" aria-label="Digital Marketing" title="Digital Marketing">
+                        <TrendingUp size={16} color="#FF6B00" />
+                        <span>Digital Marketing</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--6-4">
+                      <div className="flt-services-canvas-node" tabIndex={0} role="button" aria-label="Automation" title="Automation">
+                        <Cpu size={16} color="#FF6B00" />
+                        <span>Automation</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--6-5">
+                      <div className="flt-services-canvas-node" tabIndex={0} role="button" aria-label="Branding" title="Branding">
+                        <Palette size={16} color="#FF6B00" />
+                        <span>Branding</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--6-6">
+                      <div className="flt-services-canvas-node" tabIndex={0} role="button" aria-label="Cloud & Security" title="Cloud & Security">
+                        <ShieldCheck size={16} color="#FF6B00" />
+                        <span>Cloud &amp; Security</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Central Node (Fixed stationary) */}
                   <div
                     style={{
                       position: 'absolute',
@@ -133,45 +197,16 @@ function Services() {
                       justifyContent: 'center',
                       color: 'white',
                       boxShadow: '0 0 32px rgba(255, 107, 0, 0.45)',
-                      zIndex: 3,
+                      zIndex: 5,
                       textAlign: 'center',
+                      userSelect: 'none',
                     }}
+                    aria-label="Integrated Services Hub"
                   >
                     <Sparkles size={26} />
                     <span style={{ fontSize: '0.74rem', fontWeight: 800, letterSpacing: '0.08em', marginTop: '4px' }}>
                       INTEGRATED
                     </span>
-                  </div>
-
-                  {/* 6 Outer Service Nodes */}
-                  <div className="flt-services-canvas-node flt-services-canvas-node--1">
-                    <Code2 size={16} color="#FF6B00" />
-                    <span>Web &amp; Apps</span>
-                  </div>
-
-                  <div className="flt-services-canvas-node flt-services-canvas-node--2">
-                    <Bot size={16} color="#FF6B00" />
-                    <span>AI Solutions</span>
-                  </div>
-
-                  <div className="flt-services-canvas-node flt-services-canvas-node--3">
-                    <TrendingUp size={16} color="#FF6B00" />
-                    <span>Digital Marketing</span>
-                  </div>
-
-                  <div className="flt-services-canvas-node flt-services-canvas-node--4">
-                    <Cpu size={16} color="#FF6B00" />
-                    <span>Automation</span>
-                  </div>
-
-                  <div className="flt-services-canvas-node flt-services-canvas-node--5">
-                    <Palette size={16} color="#FF6B00" />
-                    <span>Branding</span>
-                  </div>
-
-                  <div className="flt-services-canvas-node flt-services-canvas-node--6">
-                    <ShieldCheck size={16} color="#FF6B00" />
-                    <span>Cloud &amp; Security</span>
                   </div>
                 </div>
               </div>

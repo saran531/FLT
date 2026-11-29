@@ -1,4 +1,4 @@
-import { useState, useId } from 'react'
+import { useState, useId, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   CheckCircle2,
@@ -21,15 +21,91 @@ import {
   Phone,
   Mail,
   Briefcase,
+  Loader2,
 } from 'lucide-react'
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground'
 import DigitalBlueprintGrid from '../../components/effects/DigitalBlueprintGrid'
 import TiltCard from '../../components/effects/TiltCard'
 import ScrollReveal from '../../components/effects/ScrollReveal'
 import CinematicDivider from '../../components/effects/CinematicDivider'
+import CountryPhoneInput from '../../components/common/CountryPhoneInput'
+
+// Filter Full Name: block all numbers, symbols, and emojis immediately
+function filterFullName(value) {
+  if (typeof value !== 'string') return ''
+  return value.replace(/[^\p{L}\p{M}\s'\-]/gu, '')
+}
+
+// Intercept disallowed keys on Full Name input (numbers, symbols, emojis)
+function handleNameKeyDown(e) {
+  if (
+    [
+      'Backspace',
+      'Tab',
+      'Enter',
+      'Escape',
+      'Delete',
+      'ArrowLeft',
+      'ArrowRight',
+      'ArrowUp',
+      'ArrowDown',
+      'Home',
+      'End',
+    ].includes(e.key)
+  ) {
+    return
+  }
+  if (e.ctrlKey || e.metaKey) {
+    return
+  }
+  if (/^[0-9]$/.test(e.key)) {
+    e.preventDefault()
+    return
+  }
+  if (e.key.length === 1 && !/^[\p{L}\p{M}\s'\-]$/u.test(e.key)) {
+    e.preventDefault()
+  }
+}
+
+// Validate Full Name: Alphabetic characters only, spaces, hyphens, apostrophes (min 2 characters)
+function validateFullName(name) {
+  if (!name || !name.trim()) {
+    return 'Please enter your full name.'
+  }
+  const trimmed = name.trim()
+  if (trimmed.length < 2) {
+    return 'Name must be at least 2 characters.'
+  }
+  const alphabetRegex = /^[\p{L}\p{M}]+(?:[ '\-][\p{L}\p{M}]+)*$/u
+  if (!alphabetRegex.test(trimmed)) {
+    return 'Name can only contain alphabetic letters, spaces, hyphens, and apostrophes.'
+  }
+  return null
+}
+
+// Validate Phone Number: Handles country code and exact 10 digits for India (+91)
+function validatePhone(phone) {
+  if (!phone || !phone.trim()) {
+    return 'Please enter your contact number.'
+  }
+  const trimmed = phone.trim()
+  if (trimmed.startsWith('+91')) {
+    const digits = trimmed.slice(3).replace(/\D/g, '')
+    if (digits.length !== 10) {
+      return 'Phone number must be exactly 10 digits for India (+91).'
+    }
+  } else {
+    const digits = trimmed.replace(/\D/g, '')
+    if (digits.length < 7 || digits.length > 15) {
+      return 'Please enter a valid international phone number (7 to 15 digits).'
+    }
+  }
+  return null
+}
 
 function RequestConsultation() {
   const formId = useId()
+  const dateInputRef = useRef(null)
 
   // Dynamic today string for min date (YYYY-MM-DD)
   const todayStr = new Date().toISOString().split('T')[0]
@@ -50,6 +126,7 @@ function RequestConsultation() {
     preferredContactMethod: 'Email',
     additionalInfo: '',
     privacyConsent: false,
+    hp_field: '',
   })
 
   // Validation, Touch & Submission States
@@ -61,7 +138,21 @@ function RequestConsultation() {
   // Handle Input Changes
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target
-    const val = type === 'checkbox' ? checked : value
+    let val = type === 'checkbox' ? checked : value
+
+    // Filter invalid characters immediately while typing or pasting full name
+    if (name === 'fullName' && typeof val === 'string') {
+      val = filterFullName(val)
+    }
+
+    // Enforce 250 characters limit on textareas
+    if (
+      ['currentChallenge', 'goalsOutcomes', 'additionalInfo'].includes(name) &&
+      typeof val === 'string' &&
+      val.length > 250
+    ) {
+      val = val.slice(0, 250)
+    }
 
     setFormData((prev) => ({
       ...prev,
@@ -90,11 +181,7 @@ function RequestConsultation() {
 
     switch (name) {
       case 'fullName':
-        if (!value || !value.trim()) {
-          error = 'Please enter your full name.'
-        } else if (value.trim().length < 2) {
-          error = 'Name must be at least 2 characters.'
-        }
+        error = validateFullName(value)
         break
 
       case 'businessName':
@@ -114,12 +201,7 @@ function RequestConsultation() {
       }
 
       case 'phone': {
-        const phoneRegex = /^[\d\s+\-().]{7,22}$/
-        if (!value || !value.trim()) {
-          error = 'Please enter your contact number.'
-        } else if (!phoneRegex.test(value.trim())) {
-          error = 'Please enter a valid phone number with country code (e.g. +91 98765 43210).'
-        }
+        error = validatePhone(value)
         break
       }
 
@@ -146,6 +228,8 @@ function RequestConsultation() {
           error = 'Please describe the current challenges your business is facing.'
         } else if (value.trim().length < 10) {
           error = 'Please provide at least 10 characters describing your challenge.'
+        } else if (value.length > 250) {
+          error = 'Challenge description must not exceed 250 characters.'
         }
         break
 
@@ -154,6 +238,8 @@ function RequestConsultation() {
           error = 'Please describe your goals and desired outcomes.'
         } else if (value.trim().length < 10) {
           error = 'Please provide at least 10 characters describing your goals.'
+        } else if (value.length > 250) {
+          error = 'Goals description must not exceed 250 characters.'
         }
         break
 
@@ -168,6 +254,12 @@ function RequestConsultation() {
       case 'preferredContactMethod':
         if (!value) {
           error = 'Please choose a preferred contact method.'
+        }
+        break
+
+      case 'additionalInfo':
+        if (value && value.length > 250) {
+          error = 'Additional information must not exceed 250 characters.'
         }
         break
 
@@ -195,11 +287,9 @@ function RequestConsultation() {
     let isValid = true
 
     // 01. Full Name
-    if (!formData.fullName || !formData.fullName.trim()) {
-      newErrors.fullName = 'Please enter your full name.'
-      isValid = false
-    } else if (formData.fullName.trim().length < 2) {
-      newErrors.fullName = 'Name must be at least 2 characters.'
+    const nameErr = validateFullName(formData.fullName)
+    if (nameErr) {
+      newErrors.fullName = nameErr
       isValid = false
     }
 
@@ -220,12 +310,9 @@ function RequestConsultation() {
     }
 
     // 05. Contact Number
-    const phoneRegex = /^[\d\s+\-().]{7,22}$/
-    if (!formData.phone || !formData.phone.trim()) {
-      newErrors.phone = 'Please enter your contact number.'
-      isValid = false
-    } else if (!phoneRegex.test(formData.phone.trim())) {
-      newErrors.phone = 'Please enter a valid phone number with country code.'
+    const phoneErr = validatePhone(formData.phone)
+    if (phoneErr) {
+      newErrors.phone = phoneErr
       isValid = false
     }
 
@@ -254,6 +341,9 @@ function RequestConsultation() {
     } else if (formData.currentChallenge.trim().length < 10) {
       newErrors.currentChallenge = 'Please provide at least 10 characters describing your challenge.'
       isValid = false
+    } else if (formData.currentChallenge.length > 250) {
+      newErrors.currentChallenge = 'Challenge description must not exceed 250 characters.'
+      isValid = false
     }
 
     // 10. Goals & Outcomes
@@ -262,6 +352,9 @@ function RequestConsultation() {
       isValid = false
     } else if (formData.goalsOutcomes.trim().length < 10) {
       newErrors.goalsOutcomes = 'Please provide at least 10 characters describing your goals.'
+      isValid = false
+    } else if (formData.goalsOutcomes.length > 250) {
+      newErrors.goalsOutcomes = 'Goals description must not exceed 250 characters.'
       isValid = false
     }
 
@@ -277,6 +370,12 @@ function RequestConsultation() {
     // 12. Preferred Contact Method
     if (!formData.preferredContactMethod) {
       newErrors.preferredContactMethod = 'Please choose a preferred contact method.'
+      isValid = false
+    }
+
+    // 13. Additional Info
+    if (formData.additionalInfo && formData.additionalInfo.length > 250) {
+      newErrors.additionalInfo = 'Additional information must not exceed 250 characters.'
       isValid = false
     }
 
@@ -309,10 +408,8 @@ function RequestConsultation() {
     return isValid
   }
 
-  // Handle Form Submission
-  // Note: Following strict rules, since no live backend submission API is currently configured in this codebase,
-  // we do not show a fake confirmation. We validate completely and provide an honest status modal/notice with direct email client handoff.
-  const handleSubmit = (e) => {
+  // Handle Form Submission via Vercel Serverless Function (/api/send-consultation)
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
     if (isSubmitting) return
@@ -328,42 +425,104 @@ function RequestConsultation() {
     }
 
     setIsSubmitting(true)
+    setSubmissionNotice(null)
 
-    // Simulate validation verification state without fake network call
-    setTimeout(() => {
-      setIsSubmitting(false)
+    try {
+      const response = await fetch('/api/send-consultation', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      })
 
+      const data = await response.json()
+
+      if (response.ok && data.success) {
+        setSubmissionNotice({
+          type: 'success',
+          title: 'Consultation Request Transmitted to Mail Server',
+          message:
+            data.message ||
+            'Email accepted by the sending mail server. Final recipient delivery has not been confirmed.',
+        })
+
+        // Clear the form fields only after successful delivery confirmation
+        setFormData({
+          fullName: '',
+          businessName: '',
+          designation: '',
+          email: '',
+          phone: '',
+          businessType: '',
+          industry: '',
+          serviceCategory: '',
+          currentChallenge: '',
+          goalsOutcomes: '',
+          preferredDate: '',
+          preferredContactMethod: 'Email',
+          additionalInfo: '',
+          privacyConsent: false,
+          hp_field: '',
+        })
+        setTouched({})
+        setErrors({})
+      } else {
+        // Display meaningful error while preserving user's entered data
+        const subject = encodeURIComponent(
+          `[Consultation Request] ${formData.serviceCategory} - ${formData.businessName}`
+        )
+        const body = encodeURIComponent(
+          `Dear Faithandlifetech Advisory Team,\n\n` +
+          `I would like to request a consultation with the following requirement details:\n\n` +
+          `• Full Name: ${formData.fullName}\n` +
+          `• Organisation: ${formData.businessName}\n` +
+          `• Designation: ${formData.designation || 'Not specified'}\n` +
+          `• Business Email: ${formData.email}\n` +
+          `• Contact Number: ${formData.phone}\n` +
+          `• Business Type: ${formData.businessType}\n` +
+          `• Industry: ${formData.industry}\n` +
+          `• Service Category: ${formData.serviceCategory}\n` +
+          `• Preferred Consultation Date: ${formData.preferredDate} (Subject to availability)\n` +
+          `• Preferred Contact Method: ${formData.preferredContactMethod}\n\n` +
+          `Current Business Challenge:\n${formData.currentChallenge}\n\n` +
+          `Goals & Desired Outcomes:\n${formData.goalsOutcomes}\n\n` +
+          `Additional Information:\n${formData.additionalInfo || 'None provided'}\n\n` +
+          `I confirm consent to the Faithandlifetech Privacy Policy.`
+        )
+
+        setSubmissionNotice({
+          type: 'error',
+          title: 'Delivery Status Notice',
+          message:
+            data.error ||
+            'Unable to transmit your consultation brief through the email gateway at this moment. Your entered details have been preserved. You can retry or send your brief directly using the options below.',
+          mailtoUrl: `mailto:reachus@faithandlifetech.com?subject=${subject}&body=${body}`,
+        })
+      }
+    } catch (err) {
+      console.error('Consultation submission error:', err)
       const subject = encodeURIComponent(
         `[Consultation Request] ${formData.serviceCategory} - ${formData.businessName}`
       )
-
       const body = encodeURIComponent(
-        `Dear FaithAndLifeTech Advisory Team,\n\n` +
-        `I would like to request a consultation with the following requirement details:\n\n` +
+        `Dear Faithandlifetech Advisory Team,\n\nI would like to request a consultation with the following requirement details:\n\n` +
         `• Full Name: ${formData.fullName}\n` +
         `• Organisation: ${formData.businessName}\n` +
-        `• Designation: ${formData.designation || 'Not specified'}\n` +
         `• Business Email: ${formData.email}\n` +
         `• Contact Number: ${formData.phone}\n` +
-        `• Business Type: ${formData.businessType}\n` +
-        `• Industry: ${formData.industry}\n` +
-        `• Service Category: ${formData.serviceCategory}\n` +
-        `• Preferred Consultation Date: ${formData.preferredDate} (Subject to availability)\n` +
-        `• Preferred Contact Method: ${formData.preferredContactMethod}\n\n` +
-        `Current Business Challenge:\n${formData.currentChallenge}\n\n` +
-        `Goals & Desired Outcomes:\n${formData.goalsOutcomes}\n\n` +
-        `Additional Information:\n${formData.additionalInfo || 'None provided'}\n\n` +
-        `I confirm consent to the FaithAndLifeTech Privacy Policy.`
+        `• Service Category: ${formData.serviceCategory}`
       )
-
       setSubmissionNotice({
-        type: 'ready',
-        title: 'Consultation Details Validated',
+        type: 'error',
+        title: 'Connection Issue',
         message:
-          'Your consultation request has been thoroughly validated on your device. The online booking gateway is currently undergoing system integration. To immediately transmit your consultation brief to our advisory desk without delay, please launch your email client with your pre-filled details or connect directly with our representatives.',
+          'A network error occurred while transmitting your consultation brief. Your entered details have been preserved. You can retry or send directly via email client.',
         mailtoUrl: `mailto:reachus@faithandlifetech.com?subject=${subject}&body=${body}`,
       })
-    }, 450)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   // 8 Consultation Topics Data
@@ -451,7 +610,7 @@ function RequestConsultation() {
       {/* Scoped CSS strictly constrained to RequestConsultation page */}
       <style>{`
         /* ==========================================================================
-           FaithAndLifeTech - Request Consultation Stylesheet
+           Faithandlifetech - Request Consultation Stylesheet
            Theme: Orange (#FF6B00) + Golden Yellow (#FFC107) + Dark (#151515)
            ========================================================================== */
 
@@ -961,6 +1120,21 @@ function RequestConsultation() {
           box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.16) !important;
         }
 
+        .flt-phone-input-wrap:focus-within .flt-phone-input-box {
+          border-color: #FF6B00 !important;
+          box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.16) !important;
+          background-color: #FFFDF8 !important;
+        }
+
+        .flt-phone-input-wrap--error .flt-phone-input-box {
+          border-color: #E53935 !important;
+          background-color: #FFFBFB !important;
+        }
+
+        .flt-phone-input-wrap--error:focus-within .flt-phone-input-box {
+          box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.16) !important;
+        }
+
         .flt-rc-error-msg {
           font-size: 0.82rem;
           color: #D32F2F;
@@ -1349,7 +1523,7 @@ function RequestConsultation() {
               </p>
 
               <p className="flt-rc-hero-body">
-                Request a consultation with FaithAndLifeTech to discuss your objectives, explore
+                Request a consultation with Faithandlifetech to discuss your objectives, explore
                 opportunities and identify technology and business solutions that may help you move
                 forward.
               </p>
@@ -1389,7 +1563,7 @@ function RequestConsultation() {
                         letterSpacing: '0.06em',
                       }}
                     >
-                      FaithAndLifeTech Advisory
+                      Faithandlifetech Advisory
                     </span>
                     <span
                       style={{
@@ -1478,7 +1652,7 @@ function RequestConsultation() {
                 What Can We <span className="flt-rc-gradient-text">Discuss?</span>
               </h2>
               <p className="flt-rc-section-desc">
-                Explore key areas of digital and business capability where FaithAndLifeTech provides
+                Explore key areas of digital and business capability where Faithandlifetech provides
                 practical guidance, architectural planning and technical implementation.
               </p>
             </div>
@@ -1571,6 +1745,26 @@ function RequestConsultation() {
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleChange}
+                    onKeyDown={handleNameKeyDown}
+                    onPaste={(e) => {
+                      e.preventDefault()
+                      const pasted = e.clipboardData?.getData('text') || ''
+                      const sanitized = filterFullName(pasted)
+                      const start = e.target.selectionStart ?? formData.fullName.length
+                      const end = e.target.selectionEnd ?? formData.fullName.length
+                      const nextVal = (
+                        formData.fullName.slice(0, start) +
+                        sanitized +
+                        formData.fullName.slice(end)
+                      )
+                      setFormData((prev) => ({ ...prev, fullName: nextVal }))
+                      if (touched.fullName) {
+                        setErrors((prev) => ({
+                          ...prev,
+                          fullName: validateFullName(nextVal),
+                        }))
+                      }
+                    }}
                     onBlur={handleBlur}
                     placeholder="Enter your full name"
                     className={`flt-rc-input ${touched.fullName && errors.fullName ? 'flt-rc-input--error' : ''
@@ -1667,22 +1861,26 @@ function RequestConsultation() {
                       Contact Number<span className="flt-rc-req-mark">*</span>
                     </span>
                   </label>
-                  <input
-                    type="tel"
+                  <CountryPhoneInput
                     id={`${formId}-phone`}
                     name="phone"
                     value={formData.phone}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    placeholder="+91 98765 43210"
-                    className={`flt-rc-input ${touched.phone && errors.phone ? 'flt-rc-input--error' : ''
-                      }`}
-                    aria-required="true"
-                    aria-invalid={touched.phone && Boolean(errors.phone)}
-                    aria-describedby={errors.phone ? `${formId}-phone-error` : undefined}
+                    onChange={(e) => {
+                      setFormData((prev) => ({ ...prev, phone: e.target.value }))
+                      if (errors.phone) {
+                        validateField('phone', e.target.value)
+                      }
+                    }}
+                    onBlur={() => {
+                      setTouched((prev) => ({ ...prev, phone: true }))
+                      validateField('phone', formData.phone)
+                    }}
+                    error={errors.phone}
+                    touched={touched.phone}
+                    ariaDescribedBy={errors.phone ? `${formId}-phone-error` : undefined}
                   />
                   {touched.phone && errors.phone && (
-                    <span id={`${formId}-phone-error`} className="flt-rc-error-msg">
+                    <span id={`${formId}-phone-error`} className="flt-rc-error-msg" style={{ marginTop: '5px' }}>
                       <AlertCircle size={14} /> {errors.phone}
                     </span>
                   )}
@@ -1818,6 +2016,7 @@ function RequestConsultation() {
                   <textarea
                     id={`${formId}-currentChallenge`}
                     name="currentChallenge"
+                    maxLength={250}
                     value={formData.currentChallenge}
                     onChange={handleChange}
                     onBlur={handleBlur}
@@ -1834,8 +2033,27 @@ function RequestConsultation() {
                       errors.currentChallenge ? `${formId}-currentChallenge-error` : undefined
                     }
                   ></textarea>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'flex-end',
+                      alignItems: 'center',
+                      marginTop: '6px',
+                      fontSize: '0.82rem',
+                    }}
+                  >
+                    <span
+                      style={{
+                        color: (formData.currentChallenge?.length || 0) >= 250 ? '#D32F2F' : '#777777',
+                        fontWeight: (formData.currentChallenge?.length || 0) >= 250 ? 700 : 500,
+                        fontVariantNumeric: 'tabular-nums',
+                      }}
+                    >
+                      {formData.currentChallenge?.length || 0} / 250 characters
+                    </span>
+                  </div>
                   {touched.currentChallenge && errors.currentChallenge && (
-                    <span id={`${formId}-currentChallenge-error`} className="flt-rc-error-msg">
+                    <span id={`${formId}-currentChallenge-error`} className="flt-rc-error-msg" style={{ marginTop: '4px' }}>
                       <AlertCircle size={14} /> {errors.currentChallenge}
                     </span>
                   )}
@@ -1851,6 +2069,7 @@ function RequestConsultation() {
                   <textarea
                     id={`${formId}-goalsOutcomes`}
                     name="goalsOutcomes"
+                    maxLength={250}
                     value={formData.goalsOutcomes}
                     onChange={handleChange}
                     onBlur={handleBlur}
@@ -1863,8 +2082,27 @@ function RequestConsultation() {
                       errors.goalsOutcomes ? `${formId}-goalsOutcomes-error` : undefined
                     }
                   ></textarea>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'flex-end',
+                      alignItems: 'center',
+                      marginTop: '6px',
+                      fontSize: '0.82rem',
+                    }}
+                  >
+                    <span
+                      style={{
+                        color: (formData.goalsOutcomes?.length || 0) >= 250 ? '#D32F2F' : '#777777',
+                        fontWeight: (formData.goalsOutcomes?.length || 0) >= 250 ? 700 : 500,
+                        fontVariantNumeric: 'tabular-nums',
+                      }}
+                    >
+                      {formData.goalsOutcomes?.length || 0} / 250 characters
+                    </span>
+                  </div>
                   {touched.goalsOutcomes && errors.goalsOutcomes && (
-                    <span id={`${formId}-goalsOutcomes-error`} className="flt-rc-error-msg">
+                    <span id={`${formId}-goalsOutcomes-error`} className="flt-rc-error-msg" style={{ marginTop: '4px' }}>
                       <AlertCircle size={14} /> {errors.goalsOutcomes}
                     </span>
                   )}
@@ -1877,8 +2115,18 @@ function RequestConsultation() {
                       Preferred Consultation Date<span className="flt-rc-req-mark">*</span>
                     </span>
                   </label>
-                  <div style={{ position: 'relative' }}>
+                  <div
+                    onClick={() => {
+                      try {
+                        dateInputRef.current?.showPicker?.()
+                      } catch {
+                        dateInputRef.current?.focus()
+                      }
+                    }}
+                    style={{ position: 'relative', cursor: 'pointer' }}
+                  >
                     <input
+                      ref={dateInputRef}
                       type="date"
                       id={`${formId}-preferredDate`}
                       name="preferredDate"
@@ -1886,8 +2134,14 @@ function RequestConsultation() {
                       value={formData.preferredDate}
                       onChange={handleChange}
                       onBlur={handleBlur}
+                      onClick={(e) => {
+                        try {
+                          e.target.showPicker?.()
+                        } catch {}
+                      }}
                       className={`flt-rc-input ${touched.preferredDate && errors.preferredDate ? 'flt-rc-input--error' : ''
                         }`}
+                      style={{ cursor: 'pointer', width: '100%' }}
                       aria-required="true"
                       aria-invalid={touched.preferredDate && Boolean(errors.preferredDate)}
                       aria-describedby={
@@ -1948,12 +2202,32 @@ function RequestConsultation() {
                   <textarea
                     id={`${formId}-additionalInfo`}
                     name="additionalInfo"
+                    maxLength={250}
                     value={formData.additionalInfo}
                     onChange={handleChange}
                     onBlur={handleBlur}
                     placeholder="Share any additional details that may help us understand your requirements."
                     className="flt-rc-textarea"
                   ></textarea>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'flex-end',
+                      alignItems: 'center',
+                      marginTop: '6px',
+                      fontSize: '0.82rem',
+                    }}
+                  >
+                    <span
+                      style={{
+                        color: (formData.additionalInfo?.length || 0) >= 250 ? '#D32F2F' : '#777777',
+                        fontWeight: (formData.additionalInfo?.length || 0) >= 250 ? 700 : 500,
+                        fontVariantNumeric: 'tabular-nums',
+                      }}
+                    >
+                      {formData.additionalInfo?.length || 0} / 250 characters
+                    </span>
+                  </div>
                 </div>
 
                 {/* 14. Privacy Consent */}
@@ -1974,7 +2248,7 @@ function RequestConsultation() {
                       <Link to="/privacy-policy" className="flt-rc-policy-link">
                         Privacy Policy
                       </Link>
-                      . I agree to FaithAndLifeTech processing my business and contact information in
+                      . I agree to Faithandlifetech processing my business and contact information in
                       accordance with official data protection guidelines.
                       <span className="flt-rc-req-mark">*</span>
                     </label>
@@ -1987,57 +2261,105 @@ function RequestConsultation() {
                 </div>
               </div>
 
+              {/* Honeypot field for bot spam prevention */}
+              <div style={{ display: 'none', position: 'absolute', left: '-9999px', opacity: 0 }} aria-hidden="true">
+                <input
+                  type="text"
+                  name="hp_field"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.hp_field || ''}
+                  onChange={handleChange}
+                />
+              </div>
+
               {/* Submit Area */}
               <div className="flt-rc-submit-area">
                 <button
                   type="submit"
                   disabled={isSubmitting}
                   className="flt-rc-submit-btn"
+                  style={{ opacity: isSubmitting ? 0.8 : 1, cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
                 >
                   <span>
-                    {isSubmitting ? 'Validating Consultation Details...' : 'Request My Consultation'}
+                    {isSubmitting ? 'Transmitting Consultation Request...' : 'Request My Consultation'}
                   </span>
-                  <Send size={18} />
+                  {isSubmitting ? (
+                    <Loader2 size={18} className="flt-spinner" />
+                  ) : (
+                    <Send size={18} />
+                  )}
                 </button>
               </div>
             </form>
 
-            {/* Post-Validation Informational Notice with Pre-filled Direct Transmission */}
+            {/* Email Notification Status Banner */}
             {submissionNotice && (
-              <div className="flt-rc-handoff-banner" role="alert">
+              <div
+                className={`flt-rc-handoff-banner ${submissionNotice.type}`}
+                role="alert"
+                style={{
+                  borderLeftColor: submissionNotice.type === 'success' ? '#2E7D32' : '#D32F2F',
+                  backgroundColor: submissionNotice.type === 'success' ? '#F1F8E9' : '#FFF5F5',
+                }}
+              >
                 <div className="flt-rc-handoff-title">
-                  <CheckCircle2 size={22} color="#FF6B00" />
-                  <span>{submissionNotice.title}</span>
+                  {submissionNotice.type === 'success' ? (
+                    <CheckCircle2 size={22} color="#2E7D32" />
+                  ) : (
+                    <AlertCircle size={22} color="#D32F2F" />
+                  )}
+                  <span style={{ color: submissionNotice.type === 'success' ? '#1B5E20' : '#B71C1C' }}>
+                    {submissionNotice.title}
+                  </span>
                 </div>
-                <p className="flt-rc-handoff-text">{submissionNotice.message}</p>
-                <div className="flt-rc-handoff-actions">
-                  <a
-                    href={submissionNotice.mailtoUrl}
-                    className="flt-rc-btn-primary"
-                  >
-                    <Mail size={16} />
-                    <span>Open Email Client with Pre-filled Brief</span>
-                  </a>
-                  <a href="tel:+917530064066" className="flt-rc-btn-secondary">
-                    <Phone size={16} />
-                    <span>Call Advisory Desk (+91 75300 64066)</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setSubmissionNotice(null)}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: '#888888',
-                      fontSize: '0.85rem',
-                      cursor: 'pointer',
-                      textDecoration: 'underline',
-                      marginLeft: 'auto',
-                    }}
-                  >
-                    Dismiss
-                  </button>
-                </div>
+                <p className="flt-rc-handoff-text" style={{ color: '#333333' }}>
+                  {submissionNotice.message}
+                </p>
+
+                {submissionNotice.type === 'error' && submissionNotice.mailtoUrl && (
+                  <div className="flt-rc-handoff-actions">
+                    <a
+                      href={submissionNotice.mailtoUrl}
+                      className="flt-rc-btn-primary"
+                    >
+                      <Mail size={16} />
+                      <span>Open Email Client with Pre-filled Brief</span>
+                    </a>
+                    <a href="tel:+917530064066" className="flt-rc-btn-secondary">
+                      <Phone size={16} />
+                      <span>Call Advisory Desk (+91 75300 64066)</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setSubmissionNotice(null)}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        color: '#888888',
+                        fontSize: '0.85rem',
+                        cursor: 'pointer',
+                        textDecoration: 'underline',
+                        marginLeft: 'auto',
+                      }}
+                    >
+                      Dismiss
+                    </button>
+                  </div>
+                )}
+
+                {submissionNotice.type === 'success' && (
+                  <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'flex-end' }}>
+                    <button
+                      type="button"
+                      onClick={() => setSubmissionNotice(null)}
+                      className="flt-rc-btn-secondary"
+                      style={{ fontSize: '0.85rem', padding: '6px 14px' }}
+                    >
+                      Close Notification
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>

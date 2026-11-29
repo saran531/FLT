@@ -13,12 +13,91 @@ import {
   AlertCircle,
   Shield,
   ExternalLink,
+  MessageCircle,
+  Loader2,
 } from 'lucide-react'
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground'
 import DigitalBlueprintGrid from '../../components/effects/DigitalBlueprintGrid'
 import TiltCard from '../../components/effects/TiltCard'
 import ScrollReveal from '../../components/effects/ScrollReveal'
 import CinematicDivider from '../../components/effects/CinematicDivider'
+import { COMPANY_OFFICES } from '../../data/companyInfo'
+import { WHATSAPP_URL } from '../../data/navigation'
+import OfficesMap from '../../components/contact/OfficesMap'
+import CountryPhoneInput from '../../components/common/CountryPhoneInput'
+
+// Filter Full Name: block all numbers, symbols, and emojis immediately
+function filterFullName(value) {
+  if (typeof value !== 'string') return ''
+  return value.replace(/[^\p{L}\p{M}\s'\-]/gu, '')
+}
+
+// Intercept disallowed keys on Full Name input (numbers, symbols, emojis)
+function handleNameKeyDown(e) {
+  if (
+    [
+      'Backspace',
+      'Tab',
+      'Enter',
+      'Escape',
+      'Delete',
+      'ArrowLeft',
+      'ArrowRight',
+      'ArrowUp',
+      'ArrowDown',
+      'Home',
+      'End',
+    ].includes(e.key)
+  ) {
+    return
+  }
+  if (e.ctrlKey || e.metaKey) {
+    return
+  }
+  if (/^[0-9]$/.test(e.key)) {
+    e.preventDefault()
+    return
+  }
+  if (e.key.length === 1 && !/^[\p{L}\p{M}\s'\-]$/u.test(e.key)) {
+    e.preventDefault()
+  }
+}
+
+// Validate Full Name: Alphabetic characters only, spaces, hyphens, apostrophes (min 2 characters)
+function validateFullName(name) {
+  if (!name || !name.trim()) {
+    return 'Please enter your full name.'
+  }
+  const trimmed = name.trim()
+  if (trimmed.length < 2) {
+    return 'Name must be at least 2 characters.'
+  }
+  const alphabetRegex = /^[\p{L}\p{M}]+(?:[ '\-][\p{L}\p{M}]+)*$/u
+  if (!alphabetRegex.test(trimmed)) {
+    return 'Name can only contain alphabetic letters, spaces, hyphens, and apostrophes.'
+  }
+  return null
+}
+
+// Validate Phone Number: Handles country code and exact 10 digits for India (+91)
+function validatePhone(phone) {
+  if (!phone || !phone.trim()) {
+    return 'Please enter your phone number.'
+  }
+  const trimmed = phone.trim()
+  if (trimmed.startsWith('+91')) {
+    const digits = trimmed.slice(3).replace(/\D/g, '')
+    if (digits.length !== 10) {
+      return 'Phone number must be exactly 10 digits for India (+91).'
+    }
+  } else {
+    const digits = trimmed.replace(/\D/g, '')
+    if (digits.length < 7 || digits.length > 15) {
+      return 'Please enter a valid international phone number (7 to 15 digits).'
+    }
+  }
+  return null
+}
 
 function Contact() {
   // Form State
@@ -32,19 +111,33 @@ function Contact() {
     requirementDescription: '',
     preferredContactMethod: 'Email',
     privacyConsent: false,
+    hp_field: '',
   })
 
   // Validation & Submission States
   const [errors, setErrors] = useState({})
   const [touched, setTouched] = useState({})
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [formNotice, setFormNotice] = useState(null)
 
   // Handle field change
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target
+    let finalValue = type === 'checkbox' ? checked : value
+
+    // Filter invalid characters immediately while typing or pasting full name
+    if (name === 'fullName' && typeof finalValue === 'string') {
+      finalValue = filterFullName(finalValue)
+    }
+
+    // Enforce 250 characters limit on requirementDescription
+    if (name === 'requirementDescription' && typeof finalValue === 'string' && finalValue.length > 250) {
+      finalValue = finalValue.slice(0, 250)
+    }
+
     setFormData((prev) => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value,
+      [name]: finalValue,
     }))
 
     // Clear error on change if touched
@@ -68,11 +161,7 @@ function Contact() {
     let error = null
 
     if (fieldName === 'fullName') {
-      if (!value || !value.trim()) {
-        error = 'Please enter your full name.'
-      } else if (value.trim().length < 2) {
-        error = 'Name must be at least 2 characters.'
-      }
+      error = validateFullName(value)
     }
 
     if (fieldName === 'email') {
@@ -85,12 +174,7 @@ function Contact() {
     }
 
     if (fieldName === 'phone') {
-      const phoneRegex = /^[\d\s+\-().]{7,20}$/
-      if (!value || !value.trim()) {
-        error = 'Please enter your phone number.'
-      } else if (!phoneRegex.test(value.trim())) {
-        error = 'Please enter a valid phone number with country code (e.g. +91 98765 43210).'
-      }
+      error = validatePhone(value)
     }
 
     if (fieldName === 'enquiryType') {
@@ -110,6 +194,8 @@ function Contact() {
         error = 'Please describe your requirement.'
       } else if (value.trim().length < 10) {
         error = 'Please provide at least 10 characters describing your requirement.'
+      } else if (value.length > 250) {
+        error = 'Requirement description must not exceed 250 characters.'
       }
     }
 
@@ -132,11 +218,9 @@ function Contact() {
     const newErrors = {}
     let isValid = true
 
-    if (!formData.fullName || !formData.fullName.trim()) {
-      newErrors.fullName = 'Please enter your full name.'
-      isValid = false
-    } else if (formData.fullName.trim().length < 2) {
-      newErrors.fullName = 'Name must be at least 2 characters.'
+    const nameErr = validateFullName(formData.fullName)
+    if (nameErr) {
+      newErrors.fullName = nameErr
       isValid = false
     }
 
@@ -149,12 +233,9 @@ function Contact() {
       isValid = false
     }
 
-    const phoneRegex = /^[\d\s+\-().]{7,20}$/
-    if (!formData.phone || !formData.phone.trim()) {
-      newErrors.phone = 'Please enter your phone number.'
-      isValid = false
-    } else if (!phoneRegex.test(formData.phone.trim())) {
-      newErrors.phone = 'Please enter a valid phone number.'
+    const phoneErr = validatePhone(formData.phone)
+    if (phoneErr) {
+      newErrors.phone = phoneErr
       isValid = false
     }
 
@@ -173,6 +254,9 @@ function Contact() {
       isValid = false
     } else if (formData.requirementDescription.trim().length < 10) {
       newErrors.requirementDescription = 'Please provide at least 10 characters.'
+      isValid = false
+    } else if (formData.requirementDescription.length > 250) {
+      newErrors.requirementDescription = 'Requirement description must not exceed 250 characters.'
       isValid = false
     }
 
@@ -197,33 +281,13 @@ function Contact() {
     return isValid
   }
 
-  // Handle Form Submission
-  // Note: Following project rules, since no live backend submission API is currently configured in this codebase,
-  // we do not show a fake success message. We validate completely and provide an honest status modal/notice with direct email client handoff.
-  const handleSubmit = (e) => {
+  // Handle Form Submission via Vercel Serverless Function (/api/send-contact)
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
-    if (validateAll()) {
-      setFormNotice({
-        type: 'info',
-        title: 'Form Validated – Ready to Transmit',
-        message:
-          'Our online backend submission gateway is currently in integration phase. Your enquiry details have been validated successfully on your device. To ensure your request reaches us immediately without delay, you can launch your email client with your pre-filled enquiry or connect directly with our team.',
-        mailSubject: encodeURIComponent(`[Enquiry: ${formData.enquiryType}] - ${formData.fullName}`),
-        mailBody: encodeURIComponent(
-          `Dear FaithAndLifeTech Team,\n\nI would like to submit an enquiry with the following details:\n\n` +
-            `• Full Name: ${formData.fullName}\n` +
-            `• Organisation: ${formData.businessName || 'N/A'}\n` +
-            `• Email: ${formData.email}\n` +
-            `• Phone: ${formData.phone}\n` +
-            `• Type of Enquiry: ${formData.enquiryType}\n` +
-            `• Service Interested In: ${formData.serviceInterested}\n` +
-            `• Preferred Contact Method: ${formData.preferredContactMethod}\n\n` +
-            `Requirement Details:\n${formData.requirementDescription}\n\n` +
-            `I have consented to the FaithAndLifeTech Privacy Policy.`
-        ),
-      })
-    } else {
+    if (isSubmitting) return
+
+    if (!validateAll()) {
       // Focus on first error element if possible
       const firstErrorKey = Object.keys(errors)[0]
       if (firstErrorKey) {
@@ -232,6 +296,98 @@ function Contact() {
           element.focus()
         }
       }
+      return
+    }
+
+    setIsSubmitting(true)
+    setFormNotice(null)
+
+    try {
+      const response = await fetch('/api/send-contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      })
+
+      const data = await response.json()
+
+      if (response.ok && data.success) {
+        setFormNotice({
+          type: 'success',
+          title: 'Enquiry Transmitted to Mail Server',
+          message:
+            data.message ||
+            'Email accepted by the sending mail server. Final recipient delivery has not been confirmed.',
+        })
+
+        // Clear the form only after successful delivery confirmation
+        setFormData({
+          fullName: '',
+          businessName: '',
+          email: '',
+          phone: '',
+          enquiryType: '',
+          serviceInterested: '',
+          requirementDescription: '',
+          preferredContactMethod: 'Email',
+          privacyConsent: false,
+          hp_field: '',
+        })
+        setTouched({})
+        setErrors({})
+      } else {
+        // Display meaningful error while preserving user's entered data
+        const mailSubject = encodeURIComponent(`[Enquiry: ${formData.enquiryType}] - ${formData.fullName}`)
+        const mailBody = encodeURIComponent(
+          `Dear Faithandlifetech Team,\n\nI would like to submit an enquiry with the following details:\n\n` +
+            `• Full Name: ${formData.fullName}\n` +
+            `• Organisation: ${formData.businessName || 'N/A'}\n` +
+            `• Email: ${formData.email}\n` +
+            `• Phone: ${formData.phone}\n` +
+            `• Type of Enquiry: ${formData.enquiryType}\n` +
+            `• Service Interested In: ${formData.serviceInterested}\n` +
+            `• Preferred Contact Method: ${formData.preferredContactMethod}\n\n` +
+            `Requirement Details:\n${formData.requirementDescription}\n\n` +
+            `I have consented to the Faithandlifetech Privacy Policy.`
+        )
+
+        setFormNotice({
+          type: 'error',
+          title: 'Delivery Status Notice',
+          message:
+            data.error ||
+            'Unable to transmit your enquiry through the email gateway at this time. Your entered information has been safely preserved. You can retry or send your enquiry directly via email client.',
+          mailSubject,
+          mailBody,
+        })
+      }
+    } catch (err) {
+      console.error('Contact form submission error:', err)
+      const mailSubject = encodeURIComponent(`[Enquiry: ${formData.enquiryType}] - ${formData.fullName}`)
+      const mailBody = encodeURIComponent(
+        `Dear Faithandlifetech Team,\n\nI would like to submit an enquiry with the following details:\n\n` +
+          `• Full Name: ${formData.fullName}\n` +
+          `• Organisation: ${formData.businessName || 'N/A'}\n` +
+          `• Email: ${formData.email}\n` +
+          `• Phone: ${formData.phone}\n` +
+          `• Type of Enquiry: ${formData.enquiryType}\n` +
+          `• Service Interested In: ${formData.serviceInterested}\n` +
+          `• Preferred Contact Method: ${formData.preferredContactMethod}\n\n` +
+          `Requirement Details:\n${formData.requirementDescription}`
+      )
+
+      setFormNotice({
+        type: 'error',
+        title: 'Connection Issue',
+        message:
+          'A network error occurred while attempting to send your enquiry. Your entered information has been preserved. Please check your connection and retry, or use the direct email link below.',
+        mailSubject,
+        mailBody,
+      })
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -240,7 +396,7 @@ function Contact() {
       {/* Embedded Component Styles strictly scoped to Contact page */}
       <style>{`
         /* ==========================================================================
-           FaithAndLifeTech - Contact Page Stylesheet
+           Faithandlifetech - Contact Page Stylesheet
            Theme: Orange (#FF6B00) + Golden Yellow (#FFC107) + Dark (#151515)
            ========================================================================== */
 
@@ -652,6 +808,545 @@ function Contact() {
           gap: 14px;
           font-size: 0.9rem;
           color: #666666;
+          line-height: 1.6;
+        }
+
+        /* Official Office Locations Grid (Malaysia & India) */
+        .flt-contact-offices-wrap {
+          margin-top: clamp(40px, 5vw, 60px);
+          padding-top: clamp(32px, 4vw, 48px);
+          border-top: 1px dashed #E5D7C3;
+        }
+
+        .flt-contact-offices-header {
+          text-align: center;
+          max-width: 680px;
+          margin-inline: auto;
+          margin-bottom: clamp(24px, 3.5vw, 36px);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .flt-contact-offices-title {
+          font-size: clamp(1.5rem, 2.4vw, 2rem);
+          font-weight: 850;
+          color: #222222;
+          letter-spacing: -0.02em;
+          margin: 0;
+        }
+
+        .flt-contact-offices-subtitle {
+          font-size: 0.95rem;
+          color: #666666;
+          line-height: 1.6;
+          margin: 0;
+        }
+
+        .flt-contact-offices-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 26px;
+        }
+
+        @media (max-width: 860px) {
+          .flt-contact-offices-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .flt-contact-office-card {
+          background: #FFFFFF;
+          border: 1px solid #EFE5D5;
+          border-top: 4px solid #FF6B00;
+          border-radius: 14px;
+          padding: clamp(22px, 3vw, 30px);
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          box-shadow: 0 4px 18px rgba(21, 21, 21, 0.05);
+          height: 100%;
+          transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+        }
+
+        .flt-contact-office-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 14px 32px rgba(255, 107, 0, 0.12);
+          border-color: #FF8C00;
+        }
+
+        .flt-office-card-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          width: 100%;
+        }
+
+        .flt-office-badge {
+          display: inline-flex;
+          align-items: center;
+          padding: 4px 12px;
+          border-radius: 9999px;
+          background: rgba(255, 107, 0, 0.1);
+          border: 1px solid rgba(255, 107, 0, 0.25);
+          color: #8C4700;
+          font-size: 0.75rem;
+          font-weight: 750;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+        }
+
+        .flt-office-heading {
+          font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+          font-weight: 850;
+          color: #222222;
+          margin: 0;
+          letter-spacing: -0.015em;
+        }
+
+        .flt-office-body {
+          flex: 1;
+        }
+
+        .flt-office-full-address {
+          font-size: 0.95rem;
+          color: #444444;
+          line-height: 1.7;
+          margin: 0;
+        }
+
+        .flt-structured-address-list {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          font-size: 0.9rem;
+        }
+
+        .flt-structured-row {
+          display: flex;
+          align-items: baseline;
+          gap: 10px;
+          padding-bottom: 6px;
+          border-bottom: 1px dashed #F0E8DC;
+        }
+
+        .flt-structured-row:last-child {
+          border-bottom: none;
+          padding-bottom: 0;
+        }
+
+        .flt-structured-key {
+          font-weight: 700;
+          color: #8C4700;
+          min-width: 110px;
+          flex-shrink: 0;
+          font-size: 0.85rem;
+        }
+
+        .flt-structured-val {
+          color: #222222;
+          font-weight: 550;
+        }
+
+        .flt-office-full-note {
+          margin-top: 14px;
+          padding: 10px 14px;
+          border-radius: 8px;
+          background: #FFFDF8;
+          border: 1px solid #EFE5D5;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .flt-full-note-label {
+          font-size: 0.74rem;
+          font-weight: 700;
+          color: #8C4700;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
+
+        .flt-full-note-text {
+          font-size: 0.86rem;
+          color: #555555;
+          line-height: 1.5;
+          margin: 0;
+        }
+
+        .flt-office-footer-bar {
+          margin-top: auto;
+          padding-top: 14px;
+          border-top: 1px solid #F2ECE1;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+
+        .flt-office-footer-tag {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 0.82rem;
+          font-weight: 700;
+          color: #FF6B00;
+        }
+
+        .flt-office-maps-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          font-size: 0.82rem;
+          font-weight: 700;
+          color: #8C4700;
+          text-decoration: none;
+          padding: 4px 10px;
+          border-radius: 6px;
+          background: #FFF9EC;
+          border: 1px solid #FFE5B4;
+          transition: all 0.2s ease;
+        }
+
+        .flt-office-maps-link:hover {
+          color: #FF6B00;
+          border-color: #FF6B00;
+          background: #FFEED1;
+        }
+
+        /* ==========================================================================
+           INTERACTIVE MAP SECTION
+           ========================================================================== */
+        .flt-contact-map-section {
+          margin-top: clamp(40px, 5vw, 60px);
+          padding-top: clamp(32px, 4vw, 48px);
+          border-top: 1px dashed #E5D7C3;
+        }
+
+        .flt-contact-map-header {
+          text-align: center;
+          max-width: 760px;
+          margin-inline: auto;
+          margin-bottom: clamp(24px, 3.5vw, 36px);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .flt-contact-map-title {
+          font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+          font-weight: 850;
+          color: #222222;
+          letter-spacing: -0.025em;
+          margin: 0;
+        }
+
+        .flt-contact-map-desc {
+          font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+          color: #666666;
+          line-height: 1.65;
+          margin: 0;
+        }
+
+        /* Map Container */
+        .flt-offices-map-container {
+          background: #FFFFFF;
+          border: 1px solid #EFE5D5;
+          border-radius: 16px;
+          padding: clamp(16px, 2.5vw, 24px);
+          box-shadow: 0 6px 24px rgba(21, 21, 21, 0.05);
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .flt-map-top-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        .flt-map-filter-group {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .flt-map-pill-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 8px 16px;
+          border-radius: 9999px;
+          border: 1px solid #EFE5D5;
+          background: #FFFDF8;
+          color: #555555;
+          font-size: 0.85rem;
+          font-weight: 650;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+
+        .flt-map-pill-btn:hover {
+          border-color: #FF8C00;
+          color: #FF6B00;
+          background: #FFF9EC;
+        }
+
+        .flt-map-pill-btn.active {
+          background: #FF6B00;
+          color: #FFFFFF;
+          border-color: #FF6B00;
+          box-shadow: 0 2px 8px rgba(255, 107, 0, 0.35);
+        }
+
+        .flt-pill-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+        }
+
+        .flt-map-quick-zoom {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        }
+
+        .flt-map-zoom-btn {
+          width: 34px;
+          height: 34px;
+          border-radius: 8px;
+          border: 1px solid #E5D7C3;
+          background: #FFFFFF;
+          color: #444444;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+
+        .flt-map-zoom-btn:hover {
+          border-color: #FF6B00;
+          color: #FF6B00;
+          background: #FFF9EC;
+        }
+
+        .flt-map-canvas-wrap {
+          position: relative;
+          width: 100%;
+          height: clamp(380px, 45vw, 520px);
+          border-radius: 12px;
+          overflow: hidden;
+          border: 1px solid #E8DFCF;
+          background: #F8F6F0;
+        }
+
+        .flt-map-canvas {
+          width: 100%;
+          height: 100%;
+          z-index: 1;
+        }
+
+        .flt-map-loading-overlay,
+        .flt-map-error-overlay {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          background: rgba(255, 253, 248, 0.92);
+          z-index: 10;
+          gap: 12px;
+          padding: 24px;
+          text-align: center;
+          color: #666666;
+          font-size: 0.92rem;
+        }
+
+        .flt-map-loading-spinner {
+          width: 36px;
+          height: 36px;
+          border: 3px solid rgba(255, 107, 0, 0.2);
+          border-top-color: #FF6B00;
+          border-radius: 50%;
+          animation: fltSpin 0.8s linear infinite;
+        }
+
+        @keyframes fltSpin {
+          to { transform: rotate(360deg); }
+        }
+
+        .flt-map-offices-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+          .flt-map-offices-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .flt-map-office-card {
+          background: #FFFDF8;
+          border: 1px solid #EFE5D5;
+          border-radius: 12px;
+          padding: 18px 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          cursor: pointer;
+          transition: all 0.22s ease;
+        }
+
+        .flt-map-office-card:hover {
+          border-color: #FF8C00;
+          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(255, 107, 0, 0.08);
+        }
+
+        .flt-map-office-card.selected {
+          border-color: #FF6B00;
+          background: #FFFFFF;
+          box-shadow: 0 6px 20px rgba(255, 107, 0, 0.12);
+        }
+
+        .flt-map-card-header {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .flt-map-card-icon-wrap {
+          width: 38px;
+          height: 38px;
+          border-radius: 10px;
+          background: linear-gradient(135deg, rgba(255, 107, 0, 0.12) 0%, rgba(255, 193, 7, 0.2) 100%);
+          border: 1px solid rgba(255, 107, 0, 0.25);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #FF6B00;
+          flex-shrink: 0;
+        }
+
+        .flt-map-card-kicker {
+          font-size: 0.72rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: #8C4700;
+        }
+
+        .flt-map-card-title {
+          font-size: 1.05rem;
+          font-weight: 850;
+          color: #222222;
+          margin: 0;
+          letter-spacing: -0.015em;
+        }
+
+        .flt-map-badge-country {
+          padding: 3px 8px;
+          border-radius: 6px;
+          background: rgba(255, 107, 0, 0.08);
+          border: 1px solid rgba(255, 107, 0, 0.2);
+          color: #FF6B00;
+          font-size: 0.75rem;
+          font-weight: 700;
+        }
+
+        .flt-map-card-address {
+          font-size: 0.88rem;
+          color: #555555;
+          line-height: 1.5;
+          margin: 0;
+        }
+
+        .flt-map-card-meta {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 0.78rem;
+          color: #777777;
+        }
+
+        .flt-map-card-actions {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-top: auto;
+          padding-top: 10px;
+          border-top: 1px solid #F0E6D8;
+        }
+
+        .flt-map-btn-focus {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 6px 12px;
+          border-radius: 6px;
+          background: #FFF4E5;
+          color: #8C4700;
+          border: 1px solid #FFE0B2;
+          font-size: 0.8rem;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+
+        .flt-map-btn-focus:hover {
+          background: #FFE5C4;
+          color: #FF6B00;
+        }
+
+        .flt-map-btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 6px 12px;
+          border-radius: 6px;
+          background: #FF6B00;
+          color: #FFFFFF;
+          text-decoration: none;
+          font-size: 0.8rem;
+          font-weight: 700;
+          transition: background-color 0.2s ease;
+        }
+
+        .flt-map-btn-primary:hover {
+          background: #FF8C00;
+        }
+
+        .flt-map-btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 6px 12px;
+          border-radius: 6px;
+          background: #FFFFFF;
+          color: #555555;
+          border: 1px solid #E0D5C5;
+          text-decoration: none;
+          font-size: 0.8rem;
+          font-weight: 600;
+          transition: all 0.2s ease;
+        }
+
+        .flt-map-btn-secondary:hover {
+          border-color: #FF6B00;
+          color: #FF6B00;
         }
 
         /* ==========================================================================
@@ -765,6 +1460,21 @@ function Contact() {
         .flt-contact-input--error:focus,
         .flt-contact-select--error:focus,
         .flt-contact-textarea--error:focus {
+          box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.16) !important;
+        }
+
+        .flt-phone-input-wrap:focus-within .flt-phone-input-box {
+          border-color: #FF6B00 !important;
+          box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.16) !important;
+          background-color: #FFFDF8 !important;
+        }
+
+        .flt-phone-input-wrap--error .flt-phone-input-box {
+          border-color: #E53935 !important;
+          background-color: #FFFBFB !important;
+        }
+
+        .flt-phone-input-wrap--error:focus-within .flt-phone-input-box {
           box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.16) !important;
         }
 
@@ -1110,7 +1820,7 @@ function Contact() {
                   {/* Top Badge */}
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: 2 }}>
                     <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#8C4700', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                      FaithAndLifeTech Connect
+                      Faithandlifetech Connect
                     </span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', color: '#FF6B00', fontWeight: 700 }}>
                       <Sparkles size={14} /> Open For Enquiries
@@ -1172,7 +1882,7 @@ function Contact() {
             <div className="flt-contact-section-header">
               <div className="flt-contact-badge">
                 <span className="flt-contact-badge-dot"></span>
-                <span>FaithAndLifeTech Official Channels</span>
+                <span>Faithandlifetech Official Channels</span>
               </div>
               <h2 className="flt-contact-section-title">
                 Let&apos;s <span className="flt-contact-gradient-text">Connect.</span>
@@ -1245,8 +1955,42 @@ function Contact() {
               </div>
             </TiltCard>
 
-            {/* Website Card */}
+            {/* WhatsApp Card */}
             <TiltCard delay={100}>
+              <div className="flt-contact-card" style={{ height: '100%' }}>
+                <div className="flt-contact-card-icon-wrap" aria-hidden="true">
+                  <MessageCircle size={24} />
+                </div>
+                <div className="flt-contact-card-label">WhatsApp</div>
+                <div className="flt-contact-card-value">
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flt-contact-policy-link"
+                    aria-label="Chat on WhatsApp +91 75300 64066 (opens in new tab)"
+                  >
+                    +91 75300 64066
+                  </a>
+                </div>
+                <div className="flt-contact-card-desc">
+                  Chat directly with our advisory desk for rapid project coordination.
+                </div>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flt-contact-card-action"
+                  aria-label="Message on WhatsApp +91 75300 64066"
+                >
+                  <span>Chat on WhatsApp</span>
+                  <ExternalLink size={14} />
+                </a>
+              </div>
+            </TiltCard>
+
+            {/* Website Card */}
+            <TiltCard delay={150}>
               <div className="flt-contact-card" style={{ height: '100%' }}>
                 <div className="flt-contact-card-icon-wrap" aria-hidden="true">
                   <Globe size={24} />
@@ -1278,31 +2022,199 @@ function Contact() {
                 </a>
               </div>
             </TiltCard>
+          </div>
 
-            {/* Location Card */}
-            <TiltCard delay={150}>
-              <div className="flt-contact-card" style={{ height: '100%' }}>
-                <div className="flt-contact-card-icon-wrap" aria-hidden="true">
-                  <MapPin size={24} />
-                </div>
-                <div className="flt-contact-card-label">Location</div>
-                <div className="flt-contact-card-value">India</div>
-                <div className="flt-contact-card-desc">
-                  Delivering technology, AI enablement, and digital consulting nationwide and globally.
-                </div>
-                <div className="flt-contact-card-action" style={{ color: '#8C4700' }}>
-                  <span>Nationwide &amp; Global</span>
-                </div>
+          {/* =====================================================================
+              OFFICIAL OFFICE LOCATIONS (Separate Cards - Malaysia & India)
+              ===================================================================== */}
+          <div className="flt-contact-offices-wrap" aria-label="Official Office Locations">
+            <div className="flt-contact-offices-header">
+              <div className="flt-contact-badge" style={{ marginBottom: 0 }}>
+                <span className="flt-contact-badge-dot"></span>
+                <span>Corporate Presence</span>
               </div>
-            </TiltCard>
+              <h3 className="flt-contact-offices-title">
+                Official Office <span className="flt-contact-gradient-text">Locations</span>
+              </h3>
+              <p className="flt-contact-offices-subtitle">
+                Faithandlifetech operates through official registered offices in Malaysia and India, serving enterprises and organisations worldwide.
+              </p>
+            </div>
+
+            <div className="flt-contact-offices-grid">
+              {/* Malaysia Headquarters Card */}
+              <TiltCard>
+                <div className="flt-contact-office-card">
+                  <div className="flt-office-card-top">
+                    <div className="flt-contact-card-icon-wrap" aria-hidden="true">
+                      <MapPin size={24} />
+                    </div>
+                    <div className="flt-office-badge">
+                      <span>Headquarters</span>
+                    </div>
+                  </div>
+
+                  <div className="flt-contact-card-label">Corporate Headquarters</div>
+                  <h4 className="flt-office-heading">{COMPANY_OFFICES.malaysia.label}</h4>
+
+                  <div className="flt-office-body">
+                    <div className="flt-structured-address-list">
+                      <div className="flt-structured-row">
+                        <span className="flt-structured-key">Building No:</span>
+                        <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.buildingNo}</span>
+                      </div>
+                      <div className="flt-structured-row">
+                        <span className="flt-structured-key">Locality:</span>
+                        <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.locality}</span>
+                      </div>
+                      <div className="flt-structured-row">
+                        <span className="flt-structured-key">City:</span>
+                        <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.city}</span>
+                      </div>
+                      <div className="flt-structured-row">
+                        <span className="flt-structured-key">District:</span>
+                        <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.district}</span>
+                      </div>
+                      <div className="flt-structured-row">
+                        <span className="flt-structured-key">State:</span>
+                        <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.state}</span>
+                      </div>
+                      <div className="flt-structured-row">
+                        <span className="flt-structured-key">PIN Code:</span>
+                        <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.pinCode}</span>
+                      </div>
+                      <div className="flt-structured-row">
+                        <span className="flt-structured-key">Country:</span>
+                        <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.country}</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-office-full-note">
+                      <span className="flt-full-note-label">Full Address:</span>
+                      <p className="flt-full-note-text">{COMPANY_OFFICES.malaysia.fullAddress}</p>
+                    </div>
+                  </div>
+
+                  <div className="flt-office-footer-bar">
+                    <div className="flt-office-footer-tag">
+                      <MapPin size={14} />
+                      <span>Kuala Lumpur, Malaysia</span>
+                    </div>
+                    <a
+                      href={COMPANY_OFFICES.malaysia.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flt-office-maps-link"
+                      aria-label="Open Malaysia Headquarters in Google Maps (opens in new tab)"
+                    >
+                      <span>Google Maps</span>
+                      <ExternalLink size={13} />
+                    </a>
+                  </div>
+                </div>
+              </TiltCard>
+
+              {/* India Office Card (Structured format) */}
+              <TiltCard delay={50}>
+                <div className="flt-contact-office-card">
+                  <div className="flt-office-card-top">
+                    <div className="flt-contact-card-icon-wrap" aria-hidden="true">
+                      <MapPin size={24} />
+                    </div>
+                    <div className="flt-office-badge">
+                      <span>Operations &amp; Delivery</span>
+                    </div>
+                  </div>
+
+                  <div className="flt-contact-card-label">Regional Office</div>
+                  <h4 className="flt-office-heading">{COMPANY_OFFICES.india.label}</h4>
+
+                  <div className="flt-office-body">
+                    <div className="flt-structured-address-list">
+                      <div className="flt-structured-row">
+                        <span className="flt-structured-key">Building No:</span>
+                        <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.buildingNo}</span>
+                      </div>
+                      <div className="flt-structured-row">
+                        <span className="flt-structured-key">Locality:</span>
+                        <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.locality}</span>
+                      </div>
+                      <div className="flt-structured-row">
+                        <span className="flt-structured-key">City:</span>
+                        <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.city}</span>
+                      </div>
+                      <div className="flt-structured-row">
+                        <span className="flt-structured-key">District:</span>
+                        <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.district}</span>
+                      </div>
+                      <div className="flt-structured-row">
+                        <span className="flt-structured-key">State:</span>
+                        <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.state}</span>
+                      </div>
+                      <div className="flt-structured-row">
+                        <span className="flt-structured-key">PIN Code:</span>
+                        <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.pinCode}</span>
+                      </div>
+                      <div className="flt-structured-row">
+                        <span className="flt-structured-key">Country:</span>
+                        <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.country}</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-office-full-note">
+                      <span className="flt-full-note-label">Full Address:</span>
+                      <p className="flt-full-note-text">{COMPANY_OFFICES.india.fullAddress}</p>
+                    </div>
+                  </div>
+
+                  <div className="flt-office-footer-bar">
+                    <div className="flt-office-footer-tag">
+                      <MapPin size={14} />
+                      <span>Madurai, Tamil Nadu, India</span>
+                    </div>
+                    <a
+                      href={COMPANY_OFFICES.india.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flt-office-maps-link"
+                      aria-label="Open India Office in Google Maps (opens in new tab)"
+                    >
+                      <span>Google Maps</span>
+                      <ExternalLink size={13} />
+                    </a>
+                  </div>
+                </div>
+              </TiltCard>
+            </div>
+          </div>
+
+          {/* =====================================================================
+              FIND OUR OFFICES – INTERACTIVE MAP SECTION
+              ===================================================================== */}
+          <div className="flt-contact-map-section" aria-label="Find Our Offices Interactive Map">
+            <div className="flt-contact-map-header">
+              <div className="flt-contact-badge" style={{ marginBottom: 0 }}>
+                <span className="flt-contact-badge-dot"></span>
+                <span>Interactive Global Map</span>
+              </div>
+              <h3 className="flt-contact-map-title">
+                Find Our <span className="flt-contact-gradient-text">Offices</span>
+              </h3>
+              <p className="flt-contact-map-desc">
+                Connect with Faithandlifetech at our Malaysia Headquarters and India Office. Explore both locations on the map.
+              </p>
+            </div>
+
+            <OfficesMap />
           </div>
 
           {/* Business Transparency & Verified Location Instruction Compliance */}
           <div className="flt-contact-location-meta">
             <Shield size={20} color="#FF6B00" style={{ flexShrink: 0 }} />
             <div>
-              <strong>FaithAndLifeTech Corporate Operations:</strong> Operating from India, serving
-              clients across regions through digital consultation and technology delivery. Public
+              <strong>Faithandlifetech Corporate Operations:</strong> Operating through our
+              Malaysia Headquarters (Kuala Lumpur) and India Office (Madurai, Tamil Nadu), delivering
+              technology, AI enablement, and digital consulting solutions to clients worldwide. Public
               business address and service-area appointments are coordinated upon verified enquiry.
             </div>
           </div>
@@ -1368,6 +2280,20 @@ function Contact() {
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleChange}
+                    onKeyDown={handleNameKeyDown}
+                    onPaste={(e) => {
+                      e.preventDefault()
+                      const pasted = e.clipboardData?.getData('text') || ''
+                      const clean = filterFullName(pasted)
+                      const target = e.target
+                      const start = target ? target.selectionStart || 0 : 0
+                      const end = target ? target.selectionEnd || 0 : 0
+                      const current = formData.fullName || ''
+                      const combined = current.slice(0, start) + clean + current.slice(end)
+                      const finalVal = filterFullName(combined)
+                      setFormData((prev) => ({ ...prev, fullName: finalVal }))
+                      if (errors.fullName) validateField('fullName', finalVal)
+                    }}
                     onBlur={handleBlur}
                     placeholder="Enter your full name"
                     className={`flt-contact-input ${
@@ -1438,23 +2364,26 @@ function Contact() {
                       Phone Number<span className="flt-contact-required-mark">*</span>
                     </span>
                   </label>
-                  <input
-                    type="tel"
+                  <CountryPhoneInput
                     id="phone"
                     name="phone"
                     value={formData.phone}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    placeholder="+91 98765 43210"
-                    className={`flt-contact-input ${
-                      touched.phone && errors.phone ? 'flt-contact-input--error' : ''
-                    }`}
-                    aria-required="true"
-                    aria-invalid={touched.phone && Boolean(errors.phone)}
-                    aria-describedby={errors.phone ? 'phone-error' : undefined}
+                    onChange={(e) => {
+                      setFormData((prev) => ({ ...prev, phone: e.target.value }))
+                      if (errors.phone) {
+                        validateField('phone', e.target.value)
+                      }
+                    }}
+                    onBlur={() => {
+                      setTouched((prev) => ({ ...prev, phone: true }))
+                      validateField('phone', formData.phone)
+                    }}
+                    error={errors.phone}
+                    touched={touched.phone}
+                    ariaDescribedBy={errors.phone ? 'phone-error' : undefined}
                   />
                   {touched.phone && errors.phone && (
-                    <span id="phone-error" className="flt-contact-error-msg">
+                    <span id="phone-error" className="flt-contact-error-msg" style={{ marginTop: '5px' }}>
                       <AlertCircle size={14} /> {errors.phone}
                     </span>
                   )}
@@ -1554,6 +2483,7 @@ function Contact() {
                   <textarea
                     id="requirementDescription"
                     name="requirementDescription"
+                    maxLength={250}
                     value={formData.requirementDescription}
                     onChange={handleChange}
                     onBlur={handleBlur}
@@ -1571,8 +2501,27 @@ function Contact() {
                       errors.requirementDescription ? 'requirementDescription-error' : undefined
                     }
                   ></textarea>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'flex-end',
+                      alignItems: 'center',
+                      marginTop: '6px',
+                      fontSize: '0.82rem',
+                    }}
+                  >
+                    <span
+                      style={{
+                        color: (formData.requirementDescription?.length || 0) >= 250 ? '#D32F2F' : '#777777',
+                        fontWeight: (formData.requirementDescription?.length || 0) >= 250 ? 700 : 500,
+                        fontVariantNumeric: 'tabular-nums',
+                      }}
+                    >
+                      {formData.requirementDescription?.length || 0} / 250 characters
+                    </span>
+                  </div>
                   {touched.requirementDescription && errors.requirementDescription && (
-                    <span id="requirementDescription-error" className="flt-contact-error-msg">
+                    <span id="requirementDescription-error" className="flt-contact-error-msg" style={{ marginTop: '4px' }}>
                       <AlertCircle size={14} /> {errors.requirementDescription}
                     </span>
                   )}
@@ -1624,7 +2573,7 @@ function Contact() {
                       <Link to="/privacy-policy" className="flt-contact-policy-link">
                         Privacy Policy
                       </Link>
-                      . I agree to FaithAndLifeTech processing my enquiry information in accordance
+                      . I agree to Faithandlifetech processing my enquiry information in accordance
                       with official data protection guidelines.<span className="flt-contact-required-mark">*</span>
                     </label>
                   </div>
@@ -1636,51 +2585,103 @@ function Contact() {
                 </div>
               </div>
 
+              {/* Honeypot field for bot spam prevention */}
+              <div style={{ display: 'none', position: 'absolute', left: '-9999px', opacity: 0 }} aria-hidden="true">
+                <input
+                  type="text"
+                  name="hp_field"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.hp_field || ''}
+                  onChange={handleChange}
+                />
+              </div>
+
               {/* Submit Area */}
               <div className="flt-contact-submit-area">
-                <button type="submit" className="flt-contact-submit-btn">
-                  <span>Send Enquiry</span>
-                  <Send size={18} />
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="flt-contact-submit-btn"
+                  style={{ opacity: isSubmitting ? 0.8 : 1, cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
+                >
+                  <span>{isSubmitting ? 'Transmitting Enquiry...' : 'Send Enquiry'}</span>
+                  {isSubmitting ? (
+                    <Loader2 size={18} className="flt-spinner" />
+                  ) : (
+                    <Send size={18} />
+                  )}
                 </button>
               </div>
             </form>
 
-            {/* Honest Handoff Information Banner shown upon validation */}
+            {/* Email Notification Status Banner */}
             {formNotice && (
-              <div className="flt-contact-handoff-banner" role="alert">
+              <div
+                className={`flt-contact-handoff-banner ${formNotice.type}`}
+                role="alert"
+                style={{
+                  borderLeftColor: formNotice.type === 'success' ? '#2E7D32' : '#D32F2F',
+                  backgroundColor: formNotice.type === 'success' ? '#F1F8E9' : '#FFF5F5',
+                }}
+              >
                 <div className="flt-contact-handoff-title">
-                  <CheckCircle2 size={22} color="#FF6B00" />
-                  <span>{formNotice.title}</span>
+                  {formNotice.type === 'success' ? (
+                    <CheckCircle2 size={22} color="#2E7D32" />
+                  ) : (
+                    <AlertCircle size={22} color="#D32F2F" />
+                  )}
+                  <span style={{ color: formNotice.type === 'success' ? '#1B5E20' : '#B71C1C' }}>
+                    {formNotice.title}
+                  </span>
                 </div>
-                <p className="flt-contact-handoff-text">{formNotice.message}</p>
-                <div className="flt-contact-handoff-actions">
-                  <a
-                    href={`mailto:reachus@faithandlifetech.com?subject=${formNotice.mailSubject}&body=${formNotice.mailBody}`}
-                    className="flt-contact-btn-primary"
-                  >
-                    <Mail size={16} />
-                    <span>Open Email Client with Pre-filled Enquiry</span>
-                  </a>
-                  <a href="tel:+917530064066" className="flt-contact-btn-secondary">
-                    <Phone size={16} />
-                    <span>Call +91 75300 64066</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setFormNotice(null)}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: '#888888',
-                      fontSize: '0.85rem',
-                      cursor: 'pointer',
-                      textDecoration: 'underline',
-                      marginLeft: 'auto',
-                    }}
-                  >
-                    Dismiss
-                  </button>
-                </div>
+                <p className="flt-contact-handoff-text" style={{ color: '#333333' }}>
+                  {formNotice.message}
+                </p>
+
+                {formNotice.type === 'error' && formNotice.mailSubject && (
+                  <div className="flt-contact-handoff-actions">
+                    <a
+                      href={`mailto:reachus@faithandlifetech.com?subject=${formNotice.mailSubject}&body=${formNotice.mailBody}`}
+                      className="flt-contact-btn-primary"
+                    >
+                      <Mail size={16} />
+                      <span>Open Email Client with Pre-filled Enquiry</span>
+                    </a>
+                    <a href="tel:+917530064066" className="flt-contact-btn-secondary">
+                      <Phone size={16} />
+                      <span>Call +91 75300 64066</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setFormNotice(null)}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        color: '#888888',
+                        fontSize: '0.85rem',
+                        cursor: 'pointer',
+                        textDecoration: 'underline',
+                        marginLeft: 'auto',
+                      }}
+                    >
+                      Dismiss
+                    </button>
+                  </div>
+                )}
+
+                {formNotice.type === 'success' && (
+                  <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'flex-end' }}>
+                    <button
+                      type="button"
+                      onClick={() => setFormNotice(null)}
+                      className="flt-contact-btn-secondary"
+                      style={{ fontSize: '0.85rem', padding: '6px 14px' }}
+                    >
+                      Close Notification
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -1699,7 +2700,7 @@ function Contact() {
           <ScrollReveal animation="scale-up" className="flt-contact-closing-card">
             <div className="flt-contact-badge flt-contact-closing-badge">
               <span className="flt-contact-badge-dot"></span>
-              <span>FaithAndLifeTech Partnership</span>
+              <span>Faithandlifetech Partnership</span>
             </div>
 
             <h2 className="flt-contact-closing-quote">

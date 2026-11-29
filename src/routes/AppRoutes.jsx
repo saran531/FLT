@@ -50,7 +50,6 @@ import PrivacyPolicy from '../pages/Legal/PrivacyPolicy'
 import TermsAndConditions from '../pages/Legal/TermsAndConditions'
 import CookiePolicy from '../pages/Legal/CookiePolicy'
 import Disclaimer from '../pages/Legal/Disclaimer'
-import Sitemap from '../pages/Legal/Sitemap'
 import NotFound from '../pages/NotFound'
 
 function AppRoutes() {
@@ -127,7 +126,6 @@ function AppRoutes() {
         <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
         <Route path="/cookie-policy" element={<CookiePolicy />} />
         <Route path="/disclaimer" element={<Disclaimer />} />
-        <Route path="/sitemap" element={<Sitemap />} />
 
         {/* 404 Catch-all */}
         <Route path="*" element={<NotFound />} />

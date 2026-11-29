@@ -40,7 +40,7 @@ function AboutUs() {
             <ScrollReveal animation="fade-up" className="flt-about-hero-content">
               <div className="flt-about-badge">
                 <span className="flt-about-badge-dot"></span>
-                <span>About FaithAndLifeTech</span>
+                <span>About Faithandlifetech</span>
               </div>
 
               <h1 className="flt-about-hero-headline">
@@ -55,7 +55,7 @@ function AboutUs() {
               </p>
 
               <p className="flt-about-hero-body">
-                FaithAndLifeTech was established with a purpose: to make technology,
+                Faithandlifetech was established with a purpose: to make technology,
                 innovation and business knowledge accessible and meaningful for those who
                 aspire to grow.
               </p>
@@ -81,17 +81,18 @@ function AboutUs() {
               <div className="flt-about-hero-visual-box">
                 <div className="flt-about-hero-glow"></div>
 
-                <div className="flt-about-hero-orbit-canvas">
-                  {/* SVG Connectivity Lines */}
+                <div className="flt-about-hero-orbit-canvas" role="region" aria-label="About Us Capabilities Ecosystem Orbit">
+                  {/* Static Ambient Orbit Rings */}
                   <svg
                     viewBox="0 0 440 440"
                     fill="none"
-                    style={{ width: '100%', height: '100%', overflow: 'visible' }}
+                    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none', zIndex: 1 }}
+                    aria-hidden="true"
                   >
                     <circle
                       cx="220"
                       cy="220"
-                      r="160"
+                      r="146"
                       stroke="#FFC107"
                       strokeWidth="1.5"
                       strokeDasharray="4 6"
@@ -100,51 +101,78 @@ function AboutUs() {
                     <circle
                       cx="220"
                       cy="220"
-                      r="105"
+                      r="98"
                       stroke="#FF6B00"
                       strokeWidth="1.5"
                       strokeDasharray="6 6"
                       opacity="0.35"
                     />
-
-                    {/* Radial Connectors */}
-                    <line x1="220" y1="220" x2="220" y2="55" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="220" y1="220" x2="375" y2="155" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="220" y1="220" x2="335" y2="365" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="220" y1="220" x2="105" y2="365" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
-                    <line x1="220" y1="220" x2="65" y2="155" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
                   </svg>
 
-                  {/* Center Node */}
-                  <div className="flt-about-center-badge">
+                  {/* Rotating Orbital Track: Circuit Lines + 5 Orbit Nodes */}
+                  <div className="flt-orbit-track">
+                    <svg
+                      viewBox="0 0 440 440"
+                      fill="none"
+                      style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none' }}
+                      aria-hidden="true"
+                    >
+                      {/* Radial Connectors */}
+                      <line x1="220" y1="220" x2="220" y2="74" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="358.85" y2="174.88" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="305.82" y2="338.12" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="134.18" y2="338.12" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
+                      <line x1="220" y1="220" x2="81.15" y2="174.88" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
+
+                      {/* Inter-node perimeter lines */}
+                      <line x1="220" y1="74" x2="358.85" y2="174.88" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="358.85" y1="174.88" x2="305.82" y2="338.12" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="305.82" y1="338.12" x2="134.18" y2="338.12" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="134.18" y1="338.12" x2="81.15" y2="174.88" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                      <line x1="81.15" y1="174.88" x2="220" y2="74" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                    </svg>
+
+                    {/* Orbiting Capability Nodes */}
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-1">
+                      <div className="flt-about-orbit-card" tabIndex={0} role="button" aria-label="Connected People" title="Connected People">
+                        <Users size={16} color="#FF6B00" />
+                        <span>Connected People</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-2">
+                      <div className="flt-about-orbit-card" tabIndex={0} role="button" aria-label="Business Growth" title="Business Growth">
+                        <TrendingUp size={16} color="#FF6B00" />
+                        <span>Business Growth</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-3">
+                      <div className="flt-about-orbit-card" tabIndex={0} role="button" aria-label="AI & Innovation" title="AI & Innovation">
+                        <Bot size={16} color="#FF6B00" />
+                        <span>AI &amp; Innovation</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-4">
+                      <div className="flt-about-orbit-card" tabIndex={0} role="button" aria-label="Digital Systems" title="Digital Systems">
+                        <Cpu size={16} color="#FF6B00" />
+                        <span>Digital Systems</span>
+                      </div>
+                    </div>
+
+                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-5">
+                      <div className="flt-about-orbit-card" tabIndex={0} role="button" aria-label="Knowledge Hub" title="Knowledge Hub">
+                        <BookOpen size={16} color="#FF6B00" />
+                        <span>Knowledge Hub</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Center Node (Fixed stationary) */}
+                  <div className="flt-about-center-badge" style={{ zIndex: 5 }} aria-label="Faith & Life Core">
                     <Sparkles size={28} />
                     <span>FAITH &amp; LIFE</span>
-                  </div>
-
-                  {/* Orbiting Capability Nodes */}
-                  <div className="flt-about-orbit-card flt-about-orbit-card--1">
-                    <Users size={16} color="#FF6B00" />
-                    <span>Connected People</span>
-                  </div>
-
-                  <div className="flt-about-orbit-card flt-about-orbit-card--2">
-                    <TrendingUp size={16} color="#FF6B00" />
-                    <span>Business Growth</span>
-                  </div>
-
-                  <div className="flt-about-orbit-card flt-about-orbit-card--3">
-                    <Bot size={16} color="#FF6B00" />
-                    <span>AI &amp; Innovation</span>
-                  </div>
-
-                  <div className="flt-about-orbit-card flt-about-orbit-card--4">
-                    <Cpu size={16} color="#FF6B00" />
-                    <span>Digital Systems</span>
-                  </div>
-
-                  <div className="flt-about-orbit-card flt-about-orbit-card--5">
-                    <BookOpen size={16} color="#FF6B00" />
-                    <span>Knowledge Hub</span>
                   </div>
                 </div>
               </div>
@@ -291,7 +319,7 @@ function AboutUs() {
               </h2>
 
               <p className="flt-who-p">
-                FaithAndLifeTech is a business enablement and digital transformation company
+                Faithandlifetech is a business enablement and digital transformation company
                 focused on helping startups, SMEs, professionals, educational institutions and
                 organisations embrace technology and achieve their business objectives.
               </p>
@@ -391,7 +419,7 @@ function AboutUs() {
               </p>
 
               <p className="flt-story-p">
-                FaithAndLifeTech is built around the belief that technology should not be
+                Faithandlifetech is built around the belief that technology should not be
                 limited to large organisations or those with extensive resources. Businesses
                 of different sizes, professionals and emerging entrepreneurs should also have
                 the opportunity to benefit from digital innovation.
@@ -760,7 +788,7 @@ function AboutUs() {
                   <span className="flt-founder-initials">JRG</span>
                 </div>
                 <h3 className="flt-founder-name">JFM R. Gokulnath</h3>
-                <div className="flt-founder-designation">Founder – FaithAndLifeTech</div>
+                <div className="flt-founder-designation">Founder – Faithandlifetech</div>
               </div>
             </TiltCard>
 
@@ -784,7 +812,7 @@ function AboutUs() {
               </p>
 
               <p className="flt-founder-p">
-                As the Founder of FaithAndLifeTech, he is committed to helping businesses and
+                As the Founder of Faithandlifetech, he is committed to helping businesses and
                 individuals leverage technology, knowledge and innovation to create meaningful
                 opportunities.
               </p>
@@ -798,7 +826,7 @@ function AboutUs() {
 
                 <div className="flt-founder-highlight-item">
                   <Check size={18} className="flt-founder-check-icon" />
-                  <span>Founder of FaithAndLifeTech and MyIncome.Care.</span>
+                  <span>Founder of Faithandlifetech and MyIncome.Care.</span>
                 </div>
 
                 <div className="flt-founder-highlight-item">
