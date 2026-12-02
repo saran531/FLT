@@ -193,7 +193,7 @@ function Footer() {
 
               <li className="footer-contact-item">
                 <MapPin size={17} className="footer-contact-icon" aria-hidden="true" />
-                <span>Malaysia Headquarters &amp; India Office</span>
+                <span>{COMPANY_OFFICES.india.label}</span>
               </li>
             </ul>
 
@@ -205,51 +205,16 @@ function Footer() {
         </div>
 
         {/* =====================================================================
-            FOOTER OFFICIAL OFFICE LOCATIONS (Separate Cards - Malaysia & India)
+            FOOTER OFFICIAL OFFICE LOCATION (India Office)
             ===================================================================== */}
-        <div className="footer-offices-section" aria-label="Official Office Locations">
+        <div className="footer-offices-section" aria-label="Official Office Location">
           <div className="footer-offices-header">
             <span className="footer-offices-badge">Global Presence</span>
-            <h3 className="footer-offices-title">Official Office Locations</h3>
+            <h3 className="footer-offices-title">Official Office Location</h3>
           </div>
 
           <div className="footer-offices-grid">
-            {/* Card 1: Malaysia Headquarters */}
-            <div className="footer-office-card">
-              <div className="footer-office-card-header">
-                <div className="footer-office-icon-wrap" aria-hidden="true">
-                  <MapPin size={18} />
-                </div>
-                <div>
-                  <span className="footer-office-kicker">Headquarters</span>
-                  <h4 className="footer-office-name">{COMPANY_OFFICES.malaysia.label}</h4>
-                </div>
-              </div>
-              <div className="footer-office-structured">
-                <div className="footer-structured-line">
-                  <span className="footer-structured-label">Building No:</span>
-                  <span className="footer-structured-val">{COMPANY_OFFICES.malaysia.structured.buildingNo}</span>
-                </div>
-                <div className="footer-structured-line">
-                  <span className="footer-structured-label">Locality:</span>
-                  <span className="footer-structured-val">{COMPANY_OFFICES.malaysia.structured.locality}</span>
-                </div>
-                <div className="footer-structured-line">
-                  <span className="footer-structured-label">City / District:</span>
-                  <span className="footer-structured-val">{COMPANY_OFFICES.malaysia.structured.city}, {COMPANY_OFFICES.malaysia.structured.district}</span>
-                </div>
-                <div className="footer-structured-line">
-                  <span className="footer-structured-label">State &amp; PIN:</span>
-                  <span className="footer-structured-val">{COMPANY_OFFICES.malaysia.structured.state} – {COMPANY_OFFICES.malaysia.structured.pinCode}</span>
-                </div>
-                <div className="footer-structured-line">
-                  <span className="footer-structured-label">Country:</span>
-                  <span className="footer-structured-val">{COMPANY_OFFICES.malaysia.structured.country}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 2: India Office */}
+            {/* India Office */}
             <div className="footer-office-card">
               <div className="footer-office-card-header">
                 <div className="footer-office-icon-wrap" aria-hidden="true">

@@ -24,7 +24,6 @@ function Header() {
   return (
     <>
       <header className="site-header">
-        <div className="header-brand-panel" aria-hidden="true" />
         <div className="container header-inner">
           <div className="header-left">
             <Link to="/" className="brand-logo" aria-label="Faithandlifetech Home">

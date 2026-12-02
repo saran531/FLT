@@ -1,0 +1,363 @@
+/* ==========================================================================
+   Faithandlifetech - About Page Photorealistic Wall & Sequential Reveal CSS
+   Isolated exclusively to the About Us route.
+   ========================================================================== */
+
+.flt-about-hero {
+  min-height: clamp(540px, calc(100svh - 106px), 760px);
+}
+
+.flt-about-hero--wall-active .flt-about-hero-headline {
+  position: relative;
+  z-index: 28;
+}
+
+.flt-about-hero-support-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+.flt-about-hero-support-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flt-about-hero-visual-hidden {
+  opacity: 0;
+  transform: scale(0.96) translateY(16px);
+  pointer-events: none;
+}
+
+.flt-about-hero-visual-revealed {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.flt-about-below-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flt-about-below-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.45s ease;
+}
+
+/* Unified 3D Wall Stage Overlay inside Hero (never covers Header or Footer) */
+.flt-wall-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  background-color: #EDE6DA;
+  isolation: isolate;
+  will-change: opacity;
+  animation: flt-wall-stage-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.flt-wall-stage.is-fading-out {
+  pointer-events: none;
+  animation: flt-stage-dissolve 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes flt-wall-stage-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes flt-stage-dissolve {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.flt-wall-viewport-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, calc(100svh - 106px), 760px);
+  min-height: 460px;
+}
+
+.flt-worker-3d-host {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+/* Projected 3D Wall Opening Anchor for Emerging Hero Letters */
+.flt-wall-breach-origin {
+  position: absolute;
+  left: var(--impact-x, 51%);
+  top: var(--impact-y, 48%);
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Subtle editorial cream backdrop over Hero text zone while letters land */
+.flt-wall-text-readability-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 52% 62% at 28% 42%,
+    rgba(255, 253, 248, 0.72) 0%,
+    rgba(255, 253, 248, 0.28) 55%,
+    transparent 100%
+  );
+  transition: opacity 0.6s ease;
+}
+
+.flt-wall-text-readability-veil.is-active {
+  opacity: 1;
+}
+
+/* Subtle Skip Intro Control */
+.flt-wall-skip-btn {
+  position: absolute;
+  top: 18px;
+  right: clamp(14px, 2.5vw, 28px);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill, 9999px);
+  background: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  color: #2E251B;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(21, 21, 21, 0.08);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.flt-wall-skip-btn:hover {
+  background: #FF6B00;
+  color: #FFFFFF;
+  border-color: #FF6B00;
+  transform: translateY(-1px);
+}
+
+.flt-wall-skip-btn:focus-visible {
+  outline: 2px solid #FF6B00;
+  outline-offset: 2px;
+}
+
+/* WebGL Fallback Wall Backdrop */
+.flt-wall-fallback-bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(165deg, #FAF6EE 0%, #EFE7DA 52%, #E3D8C6 100%);
+  overflow: hidden;
+}
+
+.flt-worker-svg-wrap {
+  position: absolute;
+  bottom: 13%;
+  left: 50%;
+  width: clamp(118px, 16vw, 168px);
+  height: auto;
+  transform: translateX(-280%);
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flt-worker-svg-shadow {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 68%;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(25, 18, 10, 0.32) 0%, transparent 74%);
+}
+
+.flt-worker-svg-figure {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.flt-worker-svg--enter,
+.flt-worker-svg--punch1,
+.flt-worker-svg--pause {
+  transform: translateX(-118%);
+}
+
+.flt-worker-svg--punch2,
+.flt-worker-svg--emerging {
+  transform: translateX(-168%);
+}
+
+.flt-svg-arm-front {
+  transform-origin: 110px 102px;
+}
+
+.flt-worker-svg--punch1 .flt-svg-arm-front {
+  animation: flt-svg-strike-1 0.55s ease-in-out;
+}
+
+.flt-worker-svg--punch2 .flt-svg-arm-front {
+  animation: flt-svg-strike-2 0.72s ease-in-out;
+}
+
+@keyframes flt-svg-strike-1 {
+  0% { transform: rotate(0deg); }
+  40% { transform: rotate(-68deg); }
+  58% { transform: rotate(22deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes flt-svg-strike-2 {
+  0% { transform: rotate(0deg); }
+  42% { transform: rotate(-88deg); }
+  56% { transform: rotate(28deg); }
+  100% { transform: rotate(-6deg); }
+}
+
+/* ==========================================================================
+   Measured Individual-Letter Heading Assembly
+   ========================================================================== */
+.flt-cw-wrapper {
+  position: relative;
+}
+
+.flt-cw-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.flt-cw-char {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+.flt-cw-heading.is-assembled .flt-cw-char {
+  opacity: 1;
+}
+
+.flt-cw-tone--gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Clean Architectural Warm-Light Aperture Point (no zigzag lines) */
+.flt-section-aperture-origin {
+  width: 56px;
+  height: 3px;
+  border-radius: 9999px;
+  margin-bottom: 10px;
+  margin-inline: auto;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 140, 0, 0.85) 50%, transparent 100%);
+  box-shadow: 0 0 12px rgba(255, 193, 7, 0.45);
+  opacity: 0;
+  transform: scaleX(0.2);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flt-who-content .flt-section-aperture-origin,
+.flt-philo-content .flt-section-aperture-origin,
+.flt-commit-content .flt-section-aperture-origin {
+  margin-inline: 0;
+}
+
+.flt-section-aperture-origin.is-active {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* Sequential Section Supporting Content Reveal (runs strictly after heading) */
+.flt-sec-support {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flt-sec-support.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.flt-sec-support--delay-1 {
+  transition-delay: 0.08s;
+}
+
+.flt-sec-support--delay-2 {
+  transition-delay: 0.16s;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .flt-wall-viewport-frame {
+    height: clamp(440px, calc(100svh - 94px), 660px);
+    min-height: 440px;
+  }
+}
+
+@media (max-width: 768px) {
+  .flt-wall-viewport-frame {
+    height: clamp(410px, calc(100svh - 86px), 580px);
+    min-height: 410px;
+  }
+
+  .flt-wall-text-readability-veil {
+    background: radial-gradient(
+      ellipse 88% 58% at 50% 34%,
+      rgba(255, 253, 248, 0.82) 0%,
+      rgba(255, 253, 248, 0.35) 60%,
+      transparent 100%
+    );
+  }
+}
+
+@media (max-width: 480px) {
+  .flt-wall-viewport-frame {
+    height: clamp(380px, calc(100svh - 82px), 520px);
+    min-height: 380px;
+  }
+
+  .flt-wall-skip-btn {
+    top: 12px;
+    right: 12px;
+    padding: 6px 11px;
+    font-size: 0.72rem;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .flt-wall-stage {
+    animation: none !important;
+  }
+
+  .flt-cw-char,
+  .flt-sec-support,
+  .flt-about-hero-support-hidden,
+  .flt-about-hero-visual-hidden,
+  .flt-about-below-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+}
