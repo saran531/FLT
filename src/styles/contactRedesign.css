@@ -1,0 +1,1553 @@
+/* ==========================================================================
+   Faithandlifetech - Contact Page UI Redesign Stylesheet
+   Reference: Dark Obsidian (#101010 / #151515) + Warm Brown (#24130D) +
+              Orange (#FF6B00 / #FF8C00) + Golden Yellow (#FFC107 / #FFF3C4)
+   Strictly scoped to .flt-contact-page and existing OfficesMap/Phone wrappers.
+   ========================================================================== */
+
+.flt-contact-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: #101010;
+  color: #FFFFFF;
+  font-family: var(--font-sans, inherit);
+}
+
+.flt-contact-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 44px;
+}
+
+@media (max-width: 992px) {
+  .flt-contact-container {
+    padding-inline: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .flt-contact-container {
+    padding-inline: 18px;
+  }
+}
+
+/* Shared Luminous Wave SVG Overlays */
+.flt-contact-wave-svg {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 360px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+.flt-contact-wave-svg--hero {
+  bottom: -40px;
+  height: 320px;
+}
+
+.flt-contact-wave-svg--mid {
+  top: 28%;
+  height: 440px;
+  opacity: 0.72;
+}
+
+.flt-contact-wave-svg--form {
+  top: 60px;
+  height: 420px;
+  opacity: 0.85;
+}
+
+/* Typography & Eyebrow Badges */
+.flt-contact-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px;
+  border-radius: 9999px;
+  background: rgba(36, 19, 13, 0.88);
+  border: 1px solid rgba(255, 193, 7, 0.45);
+  color: #FFF3C4;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  width: fit-content;
+  box-shadow: 0 0 18px rgba(255, 107, 0, 0.16);
+}
+
+.flt-contact-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 65%, #FFA000 100%);
+  box-shadow: 0 0 8px rgba(255, 193, 7, 0.85);
+}
+
+/* Flanked Horizontal Line Header Eyebrow matching Image 2 */
+.flt-contact-flanked-badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+}
+
+.flt-contact-flanked-line {
+  width: 48px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(255, 193, 7, 0), rgba(255, 193, 7, 0.85));
+  flex-shrink: 0;
+}
+
+.flt-contact-flanked-line--right {
+  background: linear-gradient(90deg, rgba(255, 193, 7, 0.85), rgba(255, 193, 7, 0));
+}
+
+@media (max-width: 520px) {
+  .flt-contact-flanked-line {
+    width: 22px;
+  }
+}
+
+.flt-contact-highlight-orange {
+  color: #FFC107;
+  font-weight: 700;
+}
+
+.flt-contact-gradient-text {
+  background: linear-gradient(135deg, #FFF3C4 0%, #FFC107 42%, #FF8C00 80%, #FF6B00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline;
+}
+
+/* ==========================================================================
+   SECTION 01 – CONTACT HERO
+   ========================================================================== */
+.flt-contact-hero {
+  position: relative;
+  padding-block: clamp(54px, 7vw, 94px) clamp(64px, 8vw, 104px);
+  background:
+    radial-gradient(circle at 82% 28%, rgba(255, 120, 0, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 14% 72%, rgba(255, 107, 0, 0.16) 0%, transparent 45%),
+    linear-gradient(160deg, #101010 0%, #1C1009 55%, #120B08 100%);
+  border-bottom: 1px solid rgba(255, 140, 0, 0.22);
+  overflow: hidden;
+}
+
+.flt-contact-hero-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.98fr;
+  align-items: center;
+  gap: clamp(32px, 4.5vw, 60px);
+}
+
+@media (max-width: 960px) {
+  .flt-contact-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+
+.flt-contact-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.flt-contact-hero-headline {
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 850;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.flt-contact-hero-lead {
+  font-size: clamp(1.06rem, 1.3vw, 1.2rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.flt-contact-hero-body {
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  color: #E5E5E5;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.flt-contact-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.flt-contact-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 28px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 65%, #FFA000 100%);
+  color: #150C06;
+  font-size: 0.96rem;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 26px rgba(255, 107, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.flt-contact-btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 32px rgba(255, 140, 0, 0.56);
+  color: #150C06;
+}
+
+.flt-contact-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  background: rgba(24, 15, 10, 0.85);
+  color: #FFFFFF;
+  font-size: 0.94rem;
+  font-weight: 700;
+  border: 1.5px solid rgba(255, 193, 7, 0.42);
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition: all 0.22s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.flt-contact-btn-secondary:hover {
+  background-color: rgba(45, 24, 12, 0.95);
+  border-color: #FFC107;
+  color: #FFC107;
+  transform: translateY(-2px);
+}
+
+/* Right Column: Floating Light Card */
+
+.flt-contact-hero-visual-card {
+  position: relative;
+  width: 100%;
+  min-height: 390px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF9EE 100%);
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 140, 0, 0.65);
+  box-shadow:
+    0 0 42px rgba(255, 107, 0, 0.32),
+    0 20px 52px rgba(0, 0, 0, 0.55);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.flt-contact-hero-visual-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 224, 145, 0.55) 0%, transparent 66%);
+  pointer-events: none;
+}
+
+.flt-contact-hero-card-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 140, 0, 0.16);
+}
+
+.flt-contact-hero-card-brand {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #8C4700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.flt-contact-hero-card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: #FF6B00;
+  font-weight: 750;
+}
+
+.flt-contact-hero-node-center {
+  position: relative;
+  margin: 18px auto;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 58%, #FFC107 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow:
+    0 0 0 8px rgba(255, 193, 7, 0.18),
+    0 12px 32px rgba(255, 107, 0, 0.48);
+  z-index: 2;
+  text-align: center;
+  animation: fltContactFloat 4s ease-in-out infinite;
+}
+
+@keyframes fltContactFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.flt-contact-hero-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 480px) {
+  .flt-contact-hero-pills {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flt-contact-hero-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #FFFFFF;
+  border: 1px solid #F0DFC2;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #222222;
+  box-shadow: 0 4px 12px rgba(21, 21, 21, 0.05);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.flt-contact-hero-pill:hover {
+  transform: translateY(-2px);
+  border-color: #FF6B00;
+}
+
+.flt-contact-pill-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #FFF3C4 0%, #FFE09A 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FF6B00;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SECTION 02 – LET'S CONNECT, OFFICIAL OFFICES & FIND OUR OFFICES MAP
+   ========================================================================== */
+.flt-contact-info-section {
+  position: relative;
+  padding-block: clamp(58px, 7vw, 94px);
+  background:
+    radial-gradient(circle at 50% 6%, rgba(255, 120, 0, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 86% 45%, rgba(255, 107, 0, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 14% 72%, rgba(255, 140, 0, 0.12) 0%, transparent 42%),
+    linear-gradient(180deg, #131110 0%, #1B100A 52%, #131110 100%);
+  border-bottom: 1px solid rgba(255, 140, 0, 0.2);
+  overflow: hidden;
+}
+
+.flt-contact-section-header {
+  text-align: center;
+  max-width: 780px;
+  margin-inline: auto;
+  margin-bottom: clamp(34px, 4.5vw, 52px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.flt-contact-section-title {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 850;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.flt-contact-section-desc {
+  font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+  color: #E5E5E5;
+  line-height: 1.68;
+  margin: 0;
+}
+
+/* 4-Column Dark Glowing Contact Channel Cards */
+.flt-contact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1080px) {
+  .flt-contact-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .flt-contact-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flt-contact-card {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255, 140, 0, 0.16) 0%, transparent 55%),
+    linear-gradient(160deg, rgba(44, 22, 11, 0.94) 0%, rgba(20, 12, 8, 0.98) 100%);
+  border: 1px solid rgba(255, 140, 0, 0.45);
+  border-radius: 16px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 193, 7, 0.15);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.flt-contact-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 14px 36px rgba(255, 107, 0, 0.28),
+    inset 0 1px 0 rgba(255, 193, 7, 0.35);
+  border-color: #FFC107;
+}
+
+.flt-contact-card-icon-wrap {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.24) 0%, rgba(255, 193, 7, 0.18) 100%);
+  border: 1px solid rgba(255, 193, 7, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFC107;
+  box-shadow: 0 0 16px rgba(255, 140, 0, 0.25);
+}
+
+.flt-contact-card-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+}
+
+.flt-contact-card-value {
+  font-size: 1rem;
+  font-weight: 750;
+  color: #FFC107;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.flt-contact-card-link {
+  color: #FFC107;
+  font-weight: 750;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.flt-contact-card-link:hover {
+  color: #FFF3C4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.flt-contact-card-desc {
+  font-size: 0.87rem;
+  color: #E5E5E5;
+  line-height: 1.55;
+}
+
+.flt-contact-card-action {
+  margin-top: auto;
+  padding-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 750;
+  color: #FF8C00;
+  transition: color 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+}
+
+.flt-contact-card-action:hover {
+  color: #FFC107;
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   OFFICIAL OFFICE LOCATIONS (Light Cream Glowing Cards on Dark Stage)
+   ========================================================================== */
+.flt-contact-offices-wrap {
+  margin-top: clamp(48px, 6vw, 76px);
+  padding-top: clamp(38px, 5vw, 56px);
+  border-top: 1px solid rgba(255, 140, 0, 0.22);
+}
+
+.flt-contact-offices-header {
+  text-align: center;
+  max-width: 700px;
+  margin-inline: auto;
+  margin-bottom: clamp(28px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.flt-contact-offices-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 850;
+  color: #FFFFFF;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.flt-contact-offices-subtitle {
+  font-size: 0.98rem;
+  color: #E5E5E5;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.flt-contact-offices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+@media (max-width: 860px) {
+  .flt-contact-offices-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flt-contact-office-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF9EE 100%);
+  border: 1.5px solid rgba(255, 140, 0, 0.72);
+  border-top: 5px solid #FF6B00;
+  border-radius: 18px;
+  padding: clamp(22px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow:
+    0 0 34px rgba(255, 107, 0, 0.24),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+  height: 100%;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.flt-contact-office-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 42px rgba(255, 140, 0, 0.36),
+    0 22px 46px rgba(0, 0, 0, 0.55);
+  border-color: #FFC107;
+}
+
+.flt-office-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.flt-contact-office-card .flt-contact-card-icon-wrap {
+  background: linear-gradient(135deg, #FF6B00 0%, #FFC107 100%);
+  border-color: rgba(255, 107, 0, 0.35);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.3);
+}
+
+.flt-office-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FFC107 0%, #FF8C00 100%);
+  color: #1A0E06;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 10px rgba(255, 140, 0, 0.28);
+}
+
+.flt-office-card-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #B45309;
+}
+
+.flt-office-heading {
+  font-size: clamp(1.25rem, 1.7vw, 1.48rem);
+  font-weight: 850;
+  color: #1A1A1A;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.flt-office-body {
+  flex: 1;
+}
+
+.flt-structured-address-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.flt-structured-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #EADBC4;
+}
+
+.flt-structured-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.flt-structured-key {
+  font-weight: 750;
+  color: #9C4E00;
+  min-width: 110px;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+}
+
+.flt-structured-val {
+  color: #1F1F1F;
+  font-weight: 600;
+}
+
+.flt-office-full-note {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #FFF6E3;
+  border: 1px solid #FAD58D;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.flt-full-note-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #9C4E00;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.flt-full-note-text {
+  font-size: 0.86rem;
+  color: #3D3228;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.flt-office-footer-bar {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #EFE1CB;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.flt-office-footer-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 750;
+  color: #FF6B00;
+}
+
+.flt-office-maps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 750;
+  color: #8C4700;
+  text-decoration: none;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  background: #FFF3C4;
+  border: 1px solid #FFC107;
+  transition: all 0.2s ease;
+}
+
+.flt-office-maps-link:hover {
+  color: #FFFFFF;
+  border-color: #FF6B00;
+  background: linear-gradient(135deg, #FF6B00, #FF8C00);
+}
+
+/* ==========================================================================
+   FIND OUR OFFICES – INTERACTIVE MAP SECTION & OUTER CONTAINER
+   Preserves all OfficesMap.jsx internal class names without touching OfficesMap.jsx
+   ========================================================================== */
+.flt-contact-map-section {
+  margin-top: clamp(48px, 6vw, 76px);
+  padding-top: clamp(38px, 5vw, 56px);
+  border-top: 1px solid rgba(255, 140, 0, 0.22);
+}
+
+.flt-contact-map-header {
+  text-align: center;
+  max-width: 760px;
+  margin-inline: auto;
+  margin-bottom: clamp(26px, 3.8vw, 38px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.flt-contact-map-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 850;
+  color: #FFFFFF;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.flt-contact-map-desc {
+  font-size: clamp(0.96rem, 1.2vw, 1.06rem);
+  color: #E5E5E5;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.flt-offices-map-container {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF2 100%);
+  border: 1.5px solid rgba(255, 140, 0, 0.78);
+  border-radius: 20px;
+  padding: clamp(16px, 2.5vw, 26px);
+  box-shadow:
+    0 0 42px rgba(255, 107, 0, 0.28),
+    0 20px 52px rgba(0, 0, 0, 0.52);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #222222;
+}
+
+.flt-map-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.flt-map-filter-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.flt-map-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid #EBDAC0;
+  background: #FFF9EE;
+  color: #555555;
+  font-size: 0.85rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.flt-map-pill-btn:hover {
+  border-color: #FF8C00;
+  color: #FF6B00;
+  background: #FFF3C4;
+}
+
+.flt-map-pill-btn.active {
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%);
+  color: #FFFFFF;
+  border-color: #FF6B00;
+  box-shadow: 0 3px 10px rgba(255, 107, 0, 0.35);
+}
+
+.flt-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.flt-map-quick-zoom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flt-map-zoom-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #E5D7C3;
+  background: #FFFFFF;
+  color: #444444;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.flt-map-zoom-btn:hover {
+  border-color: #FF6B00;
+  color: #FF6B00;
+  background: #FFF9EC;
+}
+
+.flt-map-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 45vw, 520px);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #E8DFCF;
+  background: #F8F6F0;
+}
+
+.flt-map-canvas {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.flt-map-loading-overlay,
+.flt-map-error-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 253, 248, 0.94);
+  z-index: 10;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  color: #666666;
+  font-size: 0.92rem;
+}
+
+.flt-map-loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(255, 107, 0, 0.2);
+  border-top-color: #FF6B00;
+  border-radius: 50%;
+  animation: fltSpin 0.8s linear infinite;
+}
+
+@keyframes fltSpin {
+  to { transform: rotate(360deg); }
+}
+
+.flt-map-offices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .flt-map-offices-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flt-map-office-card {
+  background: #FFFDF8;
+  border: 1px solid #EFE5D5;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.flt-map-office-card:hover {
+  border-color: #FF8C00;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 107, 0, 0.12);
+}
+
+.flt-map-office-card.selected {
+  border-color: #FF6B00;
+  background: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(255, 107, 0, 0.16);
+}
+
+.flt-map-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flt-map-card-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.14) 0%, rgba(255, 193, 7, 0.24) 100%);
+  border: 1px solid rgba(255, 107, 0, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FF6B00;
+  flex-shrink: 0;
+}
+
+.flt-map-card-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8C4700;
+}
+
+.flt-map-card-title {
+  font-size: 1.05rem;
+  font-weight: 850;
+  color: #222222;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.flt-map-badge-country {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 107, 0, 0.1);
+  border: 1px solid rgba(255, 107, 0, 0.25);
+  color: #FF6B00;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.flt-map-card-address {
+  font-size: 0.88rem;
+  color: #555555;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.flt-map-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #777777;
+}
+
+.flt-map-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #F0E6D8;
+}
+
+.flt-map-btn-focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #FFF4E5;
+  color: #8C4700;
+  border: 1px solid #FFE0B2;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.flt-map-btn-focus:hover {
+  background: #FFE5C4;
+  color: #FF6B00;
+}
+
+.flt-map-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #FF6B00;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.flt-map-btn-primary:hover {
+  background: #FF8C00;
+}
+
+.flt-map-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #555555;
+  border: 1px solid #E0D5C5;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.flt-map-btn-secondary:hover {
+  border-color: #FF6B00;
+  color: #FF6B00;
+}
+
+/* Corporate Operations Transparency Notice Bar */
+.flt-contact-location-meta {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #FFFDF8 0%, #FFF6E3 100%);
+  border: 1.5px solid rgba(255, 193, 7, 0.72);
+  box-shadow: 0 0 24px rgba(255, 107, 0, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.9rem;
+  color: #3E2A16;
+  line-height: 1.6;
+}
+
+.flt-contact-location-meta strong {
+  color: #8C4700;
+}
+
+/* ==========================================================================
+   SECTION 03 – CONTACT FORM (Dark Luminous Stage + Light Cream Form Card)
+   ========================================================================== */
+.flt-contact-form-section {
+  position: relative;
+  padding-block: clamp(64px, 8vw, 104px);
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 120, 0, 0.18) 0%, transparent 55%),
+    radial-gradient(circle at 10% 80%, rgba(255, 107, 0, 0.14) 0%, transparent 45%),
+    linear-gradient(180deg, #101010 0%, #1C0F08 55%, #120D0A 100%);
+  border-bottom: 1px solid rgba(255, 140, 0, 0.22);
+  overflow: hidden;
+}
+
+.flt-contact-form-wrapper {
+  max-width: 900px;
+  margin-inline: auto;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 140, 0, 0.76);
+  box-shadow:
+    0 0 46px rgba(255, 107, 0, 0.28),
+    0 24px 60px rgba(0, 0, 0, 0.58);
+  padding: clamp(26px, 4.5vw, 52px);
+  color: #222222;
+}
+
+.flt-contact-notice-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: #FFF8E7;
+  border: 1px solid #FFC107;
+  color: #6B3800;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.flt-contact-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+@media (max-width: 768px) {
+  .flt-contact-form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+.flt-contact-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flt-contact-form-group--full {
+  grid-column: 1 / -1;
+}
+
+.flt-contact-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1F1F1F;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flt-contact-required-mark {
+  color: #FF6B00;
+  margin-left: 3px;
+}
+
+.flt-contact-optional-text {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #777777;
+}
+
+.flt-contact-input,
+.flt-contact-select,
+.flt-contact-textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 9px;
+  background-color: #FFFFFF;
+  border: 1.5px solid #DED6C7;
+  color: #222222;
+  font-family: inherit;
+  font-size: 0.96rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.flt-contact-input:focus,
+.flt-contact-select:focus,
+.flt-contact-textarea:focus {
+  border-color: #FF6B00;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.16);
+  background-color: #FFFDF8;
+}
+
+.flt-contact-input--error,
+.flt-contact-select--error,
+.flt-contact-textarea--error {
+  border-color: #E53935 !important;
+  background-color: #FFFBFB;
+}
+
+.flt-contact-input--error:focus,
+.flt-contact-select--error:focus,
+.flt-contact-textarea--error:focus {
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.16) !important;
+}
+
+.flt-phone-input-wrap:focus-within .flt-phone-input-box {
+  border-color: #FF6B00 !important;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.16) !important;
+  background-color: #FFFDF8 !important;
+}
+
+.flt-phone-input-wrap--error .flt-phone-input-box {
+  border-color: #E53935 !important;
+  background-color: #FFFBFB !important;
+}
+
+.flt-phone-input-wrap--error:focus-within .flt-phone-input-box {
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.16) !important;
+}
+
+.flt-contact-error-msg {
+  font-size: 0.82rem;
+  color: #D32F2F;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.flt-contact-textarea {
+  resize: vertical;
+  min-height: 124px;
+  line-height: 1.6;
+}
+
+/* Preferred Contact Method Radio Group */
+.flt-contact-radio-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 520px) {
+  .flt-contact-radio-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flt-contact-radio-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid #DED6C7;
+  border-radius: 9px;
+  background: #FFFFFF;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #333333;
+  transition: all 0.2s ease;
+}
+
+.flt-contact-radio-card:hover {
+  border-color: #FF8C00;
+  background: #FFFDF8;
+}
+
+.flt-contact-radio-card--active {
+  border-color: #FF6B00;
+  background: #FFF7E4;
+  color: #8C4700;
+  font-weight: 750;
+}
+
+.flt-contact-radio-card input {
+  accent-color: #FF6B00;
+  width: 16px;
+  height: 16px;
+}
+
+/* Privacy Policy Consent Checkbox */
+.flt-contact-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.flt-contact-checkbox-row input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: #FF6B00;
+  margin-top: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.flt-contact-checkbox-label {
+  font-size: 0.89rem;
+  color: #4A4A4A;
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.flt-contact-policy-link {
+  color: #FF6B00;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.flt-contact-policy-link:hover {
+  color: #FF8C00;
+}
+
+/* Submit Button Area */
+.flt-contact-submit-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.flt-contact-submit-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 32px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 65%, #FFA000 100%);
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(255, 107, 0, 0.36);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.flt-contact-submit-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 34px rgba(255, 107, 0, 0.46);
+}
+
+.flt-contact-submit-btn:focus-visible {
+  outline: 3px solid #FF6B00;
+  outline-offset: 2px;
+}
+
+/* Handoff Notice Box on Submit */
+.flt-contact-handoff-banner {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 12px;
+  background: #FFF9EC;
+  border: 1.5px solid #FFC107;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fltContactFadeIn 0.3s ease;
+}
+
+@keyframes fltContactFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.flt-contact-handoff-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #8C4700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flt-contact-handoff-text {
+  font-size: 0.92rem;
+  color: #333333;
+  line-height: 1.65;
+}
+
+.flt-contact-handoff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ==========================================================================
+   SECTION 04 – CLOSING CTA (Dark Left + Warm Sunset & Explorer Right)
+   ========================================================================== */
+.flt-contact-closing-section {
+  position: relative;
+  padding-block: clamp(68px, 8.5vw, 108px);
+  background: #120E0C;
+  color: #FFFFFF;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 140, 0, 0.28);
+}
+
+.flt-contact-closing-sunset-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flt-contact-closing-card {
+  text-align: left;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .flt-contact-closing-card {
+    text-align: center;
+    align-items: center;
+    max-width: 100%;
+  }
+  .flt-contact-closing-sunset-svg {
+    opacity: 0.5;
+  }
+}
+
+.flt-contact-closing-badge {
+  background-color: rgba(255, 193, 7, 0.14);
+  border: 1px solid rgba(255, 193, 7, 0.45);
+  color: #FFC107;
+}
+
+.flt-contact-closing-quote {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.flt-contact-closing-invitation {
+  font-size: clamp(1.12rem, 1.65vw, 1.45rem);
+  font-weight: 600;
+  color: #FFE5A3;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.flt-contact-closing-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .flt-contact-closing-cta-row {
+    justify-content: center;
+  }
+}
+
+.flt-contact-closing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 30px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 65%, #FFA000 100%);
+  color: #150C06;
+  font-size: 0.98rem;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 26px rgba(255, 107, 0, 0.44);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  text-decoration: none;
+}
+
+.flt-contact-closing-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 32px rgba(255, 140, 0, 0.56);
+  color: #150C06;
+}
+
+.flt-contact-closing-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 9999px;
+  background: rgba(20, 13, 9, 0.82);
+  color: #FFFFFF;
+  font-size: 0.96rem;
+  font-weight: 700;
+  border: 1.5px solid rgba(255, 193, 7, 0.42);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.flt-contact-closing-ghost:hover {
+  background: rgba(45, 24, 12, 0.95);
+  border-color: #FFC107;
+  color: #FFC107;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flt-contact-hero-node-center {
+    animation: none;
+  }
+  .flt-contact-card,
+  .flt-contact-office-card,
+  .flt-contact-btn-primary,
+  .flt-contact-btn-secondary,
+  .flt-contact-submit-btn,
+  .flt-contact-closing-btn {
+    transition: none !important;
+  }
+}

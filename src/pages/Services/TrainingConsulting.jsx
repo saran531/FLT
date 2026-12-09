@@ -1,1118 +1,561 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
-  Sparkles,
   ArrowRight,
-  BookOpen,
+  GraduationCap,
+  Briefcase,
+  Store,
+  School,
+  Users,
+  Globe,
+  Compass,
+  Layers,
   Cpu,
   Laptop,
-  Briefcase,
   Megaphone,
   Zap,
   Lightbulb,
-  CheckCircle2,
-  Users,
-  UserCheck,
-  Store,
-  School,
-  Globe,
-  Compass,
-  Target,
-  Layers,
-  Presentation,
   Rocket,
-  Building2,
   TrendingUp,
-  Check,
-} from 'lucide-react'
-import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground'
-import DigitalBlueprintGrid from '../../components/effects/DigitalBlueprintGrid'
-import TiltCard from '../../components/effects/TiltCard'
-import ScrollReveal from '../../components/effects/ScrollReveal'
-import CinematicDivider from '../../components/effects/CinematicDivider'
-import CardDetailModal from '../../components/effects/CardDetailModal'
-import '../../styles/training.css'
+} from 'lucide-react';
+import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
+import TiltCard from '../../components/effects/TiltCard';
+import ScrollReveal from '../../components/effects/ScrollReveal';
+import CardDetailModal from '../../components/effects/CardDetailModal';
 
-// Section 2: Professional & Technology Training Areas
-const trainingAreas = [
+// Section A & D & F Hero / Classroom / CTA Artwork
+import tcHeroImg from '../../assets/services/tc-hero-learning.webp';
+import tcClassroomImg from '../../assets/services/tc-classroom-experiences.webp';
+import tcFinalCtaImg from '../../assets/services/tc-final-cta-learning.webp';
+
+// Section B: 6 Digital Skills Illustrations (reused + 1 generated globe)
+import skillAiImg from '../../assets/services/services-card-ai.webp';
+import skillProductivityImg from '../../assets/services/ce-card-m365.webp';
+import skillBusinessTechImg from '../../assets/services/ai-card-tools.webp';
+import skillMarketingImg from '../../assets/services/services-card-branding.webp';
+import skillAutomationImg from '../../assets/services/services-card-automation.webp';
+import skillGlobeImg from '../../assets/services/tc-emerging-tech-globe.webp';
+
+// Section C: 7 Business Consulting Icons (reused + 1 generated process tree)
+import consultProcessImg from '../../assets/services/tc-consult-process-analysis.webp';
+import consultTransformImg from '../../assets/resources/business-technology-trends.webp';
+import consultAutomationImg from '../../assets/services/ba-outcome-effort.webp';
+import consultSopImg from '../../assets/resources/growth-systems-sops.webp';
+import consultAdoptionImg from '../../assets/services/wd-card-webapp.webp';
+import consultVisibilityImg from '../../assets/services/dm-card-seo.webp';
+import consultProductivityImg from '../../assets/resources/business-growth.webp';
+
+// Section E: 5 Learning Approach Stage Visuals (reused crisp 3D assets)
+import stepAudienceImg from '../../assets/services/ce-outcome-collaboration.webp';
+import stepObjectivesImg from '../../assets/services/services-process-plan.webp';
+import stepContentImg from '../../assets/services/ba-outcome-consistency.webp';
+import stepDeliverImg from '../../assets/services/br-outcome-presentation.webp';
+import stepFeedbackImg from '../../assets/resources/resources-faqs.webp';
+
+import '../../styles/trainingConsulting.css';
+
+const TRAINING_AREAS = [
   {
     num: '01',
-    title: 'Artificial Intelligence Awareness & Application',
-    desc: 'Artificial Intelligence awareness and application.',
+    title: 'Artificial Intelligence awareness and application.',
+    modalTitle: 'Artificial Intelligence Awareness & Application',
+    tag: 'Emerging Tech',
+    image: skillAiImg,
+    imageAlt: '3D glowing AI processor microchip with golden circuits',
     icon: Cpu,
-    tag: 'Emerging Tech'
   },
   {
     num: '02',
-    title: 'Digital Productivity Tools',
-    desc: 'Digital productivity tools.',
+    title: 'Digital productivity tools.',
+    modalTitle: 'Digital Productivity Tools',
+    tag: 'Productivity',
+    image: skillProductivityImg,
+    imageAlt: 'Open laptop displaying productivity apps and golden gear',
     icon: Laptop,
-    tag: 'Productivity'
   },
   {
     num: '03',
-    title: 'Business Technology Awareness',
-    desc: 'Business technology awareness.',
+    title: 'Business technology awareness.',
+    modalTitle: 'Business Technology Awareness',
+    tag: 'Strategy',
+    image: skillBusinessTechImg,
+    imageAlt: 'Business technology dashboard on laptop with golden gear and checkmark',
     icon: Briefcase,
-    tag: 'Strategy'
   },
   {
     num: '04',
-    title: 'Digital Marketing Fundamentals',
-    desc: 'Digital marketing fundamentals.',
+    title: 'Digital marketing fundamentals.',
+    modalTitle: 'Digital Marketing Fundamentals',
+    tag: 'Marketing',
+    image: skillMarketingImg,
+    imageAlt: '3D megaphone with target dashboard and analytics laptop',
     icon: Megaphone,
-    tag: 'Marketing'
   },
   {
     num: '05',
-    title: 'Business Process Automation',
-    desc: 'Business process automation.',
+    title: 'Business process automation.',
+    modalTitle: 'Business Process Automation',
+    tag: 'Automation',
+    image: skillAutomationImg,
+    imageAlt: 'Golden automation gear connected to workflow process nodes',
     icon: Zap,
-    tag: 'Automation'
   },
   {
     num: '06',
-    title: 'Emerging Technology Awareness',
-    desc: 'Emerging technology awareness.',
+    title: 'Emerging technology awareness.',
+    modalTitle: 'Emerging Technology Awareness',
+    tag: 'Innovation',
+    image: skillGlobeImg,
+    imageAlt: 'Glowing 3D digital wireframe globe above an illuminated platform',
     icon: Lightbulb,
-    tag: 'Innovation'
-  }
-]
+  },
+];
 
-// Section 3: Business Consulting Areas
-const consultingAreas = [
-  'Business process analysis.',
-  'Digital transformation guidance.',
-  'Business automation consulting.',
-  'SOP development.',
-  'Technology adoption consulting.',
-  'Digital business visibility.',
-  'Productivity improvement.'
-]
-
-// Section 4: Workshops & Institutional Programmes - Audiences
-const audienceGroups = [
-  {
-    title: 'Students & Emerging Entrepreneurs',
-    desc: 'Students and emerging entrepreneurs.',
-    icon: Users
-  },
-  {
-    title: 'Working Professionals',
-    desc: 'Working professionals.',
-    icon: UserCheck
-  },
-  {
-    title: 'Business Owners',
-    desc: 'Business owners.',
-    icon: Store
-  },
-  {
-    title: 'Educational Institutions',
-    desc: 'Educational institutions.',
-    icon: School
-  },
-  {
-    title: 'Corporate Teams',
-    desc: 'Corporate teams.',
-    icon: Users
-  },
-  {
-    title: 'Community & Professional Organisations',
-    desc: 'Community and professional organisations.',
-    icon: Globe
-  }
-]
-
-// Section 5: Our Learning Approach - 5 Stages
-const learningStages = [
-  {
-    step: '01',
-    title: 'Understand the Audience',
-    desc: 'Understand the audience and learning needs.',
-    icon: Compass
-  },
-  {
-    step: '02',
-    title: 'Define Learning Objectives',
-    desc: 'Define the learning objectives.',
-    icon: Target
-  },
-  {
-    step: '03',
-    title: 'Design Relevant Content',
-    desc: 'Design relevant content and activities.',
-    icon: Layers
-  },
-  {
-    step: '04',
-    title: 'Deliver Interactive Learning',
-    desc: 'Deliver interactive learning experiences.',
-    icon: Presentation
-  },
-  {
-    step: '05',
-    title: 'Encourage Practical Application',
-    desc: 'Encourage practical application and feedback.',
-    icon: Rocket
-  }
-]
-
-// Section 9: Consulting Practice Service Areas
-const consultingPracticeAreas = [
+const CONSULTING_PRACTICE_AREAS = [
   {
     num: '01',
-    title: 'Business Process Analysis',
+    title: 'Business process analysis.',
+    modalTitle: 'Business Process Analysis',
     desc: 'Comprehensive analysis of existing operational workflows to uncover inefficiencies, reduce process friction, and identify high-impact improvement opportunities.',
     icon: Compass,
+    image: consultProcessImg,
+    imageAlt: 'Golden hierarchical business process diagram',
   },
   {
     num: '02',
-    title: 'Digital Transformation Guidance',
+    title: 'Digital transformation guidance.',
+    modalTitle: 'Digital Transformation Guidance',
     desc: 'Strategic direction and modern digital roadmaps to help businesses navigate technology modernization with minimal operational disruption.',
     icon: Rocket,
+    image: consultTransformImg,
+    imageAlt: 'Laptop displaying upward digital transformation analytics chart',
   },
   {
     num: '03',
-    title: 'Business Automation Consulting',
+    title: 'Business automation consulting.',
+    modalTitle: 'Business Automation Consulting',
     desc: 'Targeted assessment of repetitive tasks to design and deploy automated digital processes that enhance organizational throughput.',
     icon: Zap,
+    image: consultAutomationImg,
+    imageAlt: 'Glowing golden automation gear icon',
+    isCircle: true,
   },
   {
     num: '04',
-    title: 'SOP Development',
+    title: 'SOP development.',
+    modalTitle: 'SOP Development',
     desc: 'Developing structured, repeatable standard operating procedures that ensure operational consistency, smooth delegation, and team alignment.',
     icon: Layers,
+    image: consultSopImg,
+    imageAlt: 'Standard Operating Procedure document with folders and workflow',
   },
   {
     num: '05',
-    title: 'Technology Adoption Consulting',
+    title: 'Technology adoption consulting.',
+    modalTitle: 'Technology Adoption Consulting',
     desc: 'Hands-on guidance for introducing, testing, and adopting new software platforms, ensuring smooth team transition and full technology utilization.',
     icon: Cpu,
+    image: consultAdoptionImg,
+    imageAlt: 'Modern laptop and technology platform dashboards',
   },
   {
     num: '06',
-    title: 'Digital Business Visibility',
+    title: 'Digital business visibility.',
+    modalTitle: 'Digital Business Visibility',
     desc: 'Strategic consulting on establishing, improving, and sustaining a clear and credible digital presence across key customer channels.',
     icon: Globe,
+    image: consultVisibilityImg,
+    imageAlt: 'Analytics laptop dashboard with magnifying glass search indicator',
   },
   {
     num: '07',
-    title: 'Productivity Improvement',
+    title: 'Productivity improvement.',
+    modalTitle: 'Productivity Improvement',
     desc: 'Practical operational frameworks, tool recommendations, and feedback mechanisms designed to elevate everyday team and enterprise productivity.',
     icon: TrendingUp,
+    image: consultProductivityImg,
+    imageAlt: 'Ascending 3D golden bar chart with upward growth arrow',
   },
-]
+];
 
-function TrainingConsulting() {
-  const [modalCard, setModalCard] = useState(null)
+const AUDIENCE_GROUPS = [
+  { label: 'Students and emerging entrepreneurs.', Icon: GraduationCap },
+  { label: 'Working professionals.', Icon: Briefcase },
+  { label: 'Business owners.', Icon: Store },
+  { label: 'Educational institutions.', Icon: School },
+  { label: 'Corporate teams.', Icon: Users },
+  { label: 'Community and professional organisations.', Icon: Globe },
+];
+
+const LEARNING_STAGES = [
+  {
+    step: '01',
+    desc: 'Understand the audience and learning needs.',
+    image: stepAudienceImg,
+    imageAlt: 'Audience and learner group icon',
+    isCircle: true,
+  },
+  {
+    step: '02',
+    desc: 'Define the learning objectives.',
+    image: stepObjectivesImg,
+    imageAlt: 'Clipboard checklist for learning objectives',
+  },
+  {
+    step: '03',
+    desc: 'Design relevant content and activities.',
+    image: stepContentImg,
+    imageAlt: 'Layered learning materials icon',
+    isCircle: true,
+  },
+  {
+    step: '04',
+    desc: 'Deliver interactive learning experiences.',
+    image: stepDeliverImg,
+    imageAlt: 'Interactive presentation display screen',
+    isCircle: true,
+  },
+  {
+    step: '05',
+    desc: 'Encourage practical application and feedback.',
+    image: stepFeedbackImg,
+    imageAlt: 'Two-way feedback speech bubbles',
+  },
+];
+
+export default function TrainingConsulting() {
+  const [modalCard, setModalCard] = useState(null);
+
+  const openTrainingModal = (area) => {
+    setModalCard({
+      title: area.modalTitle,
+      number: `AREA ${area.num}`,
+      tag: area.tag,
+      icon: area.icon,
+      headline: 'Capability Enablement & Applied Learning',
+      description: `${area.title}\n\nOur interactive training modules equip participants with hands-on exercises, industry-proven methodologies, and production-grade tools designed for immediate operational application.`,
+      itemsLabel: 'Core Curriculum & Modules',
+      items: [
+        'Foundational concepts and principles',
+        'Tool identification and setup',
+        'Hands-on practical walkthroughs',
+        'Workflow integration strategies',
+        'Post-training support & documentation',
+      ],
+      businessOutcomes:
+        'Elevated workforce competencies, reduced technical hesitancy, and immediate productivity gains.',
+      cta: 'Enquire About This Training',
+      route: '/request-consultation',
+    });
+  };
+
+  const openConsultingModal = (item) => {
+    setModalCard({
+      title: item.modalTitle,
+      number: `CONSULTING ${item.num}`,
+      tag: 'Advisory Practice',
+      icon: item.icon,
+      headline: 'Strategic Consulting & Operational Excellence',
+      description: `${item.desc}\n\nOur consulting engagement starts with a thorough diagnostic review of your present operations, followed by a prioritized roadmap and hands-on guidance to achieve sustainable execution.`,
+      itemsLabel: 'Key Engagement Deliverables',
+      items: [
+        'Current-state diagnostic assessment',
+        'Operational workflow mapping',
+        'Tool and vendor recommendation',
+        'SOP and documentation framework',
+        'Milestone reviews & implementation tracking',
+      ],
+      businessOutcomes:
+        'Operational clarity, eliminated bottlenecks, and scalable business foundations.',
+      cta: 'Schedule a Consulting Session',
+      route: '/request-consultation',
+    });
+  };
+
   return (
-    <div className="flt-training-page">
-      {/* ======================================================================
-          SECTION 01: HERO BANNER (Digital Universe Experience)
-          ====================================================================== */}
-      <section className="flt-training-hero" aria-labelledby="training-hero-heading" style={{ position: 'relative', overflow: 'hidden' }}>
-        <DigitalUniverseBackground variant="hero" nodeCount={36} />
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div className="flt-training-hero-grid">
-            {/* Left: Content */}
-            <ScrollReveal animation="fade-up" className="flt-training-hero-content">
-              <div className="flt-train-badge">
-                <Sparkles size={14} className="flt-train-badge-icon" aria-hidden="true" />
-                <span>Knowledge &amp; Consulting</span>
-              </div>
+    <div className="flt-tc-page">
+      <DigitalUniverseBackground variant="hero" nodeCount={44} className="flt-tc-universe-bg" />
 
-              <h1 id="training-hero-heading" className="flt-training-hero-headline">
-                Knowledge Empowers People. <br />
-                <span className="flt-train-gradient-text">Skills Transform Possibilities.</span>
-              </h1>
+      {/* Continuous Ambient Lighting Layers */}
+      <div className="flt-tc-glow flt-tc-glow--top" aria-hidden="true" />
+      <div className="flt-tc-glow flt-tc-glow--mid" aria-hidden="true" />
+      <div className="flt-tc-glow flt-tc-glow--bottom" aria-hidden="true" />
 
-              <p className="flt-training-hero-lead">
-                The future belongs to those who continue to learn, adapt and innovate.
-              </p>
+      {/* =================================================================
+          SECTION 1: HERO
+          ================================================================= */}
+      <section className="flt-tc-hero">
+        <div className="flt-tc-container flt-tc-hero-grid">
+          <ScrollReveal animation="fade-up" className="flt-tc-hero-copy">
+            <div className="flt-tc-eyebrow">
+              <span className="flt-tc-eyebrow-bar" aria-hidden="true" />
+              <span>TRAINING &amp; CONSULTING</span>
+            </div>
 
-              <p className="flt-training-hero-body">
+            <h1 className="flt-tc-hero-title">
+              Knowledge Empowers
+              <br />
+              People. Skills Transform
+              <br />
+              <span className="flt-tc-gold-text">Possibilities.</span>
+            </h1>
+
+            <div className="flt-tc-hero-desc">
+              <p>The future belongs to those who continue to learn, adapt and innovate.</p>
+              <p>
                 At Faithandlifetech, we believe that technology adoption begins with knowledge.
                 Through training, workshops and business consulting, we help individuals and
                 organisations strengthen their capabilities and prepare for emerging opportunities.
               </p>
-
-              <div className="flt-training-hero-actions">
-                <Link to="/request-consultation" className="flt-train-btn-primary">
-                  <span>Enquire About Training</span>
-                  <ArrowRight size={17} aria-hidden="true" />
-                </Link>
-                <a href="#business-consulting" className="flt-train-btn-secondary">
-                  <span>Explore Consulting</span>
-                </a>
-              </div>
-            </ScrollReveal>
-
-            {/* Right: Visual Composition */}
-            <ScrollReveal animation="scale-up" delay={150} className="flt-training-hero-visual-wrapper" aria-hidden="true">
-              <div className="flt-training-hero-visual-box">
-                <div className="flt-training-hero-glow" />
-
-                <div style={{ position: 'relative', width: '100%', height: '100%' }} role="region" aria-label="Training and Consulting Ecosystem Orbit">
-                  {/* Static Ambient Orbit Rings */}
-                  <svg
-                    viewBox="0 0 440 440"
-                    fill="none"
-                    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none', zIndex: 1 }}
-                    aria-hidden="true"
-                  >
-                    <circle
-                      cx="220"
-                      cy="220"
-                      r="146"
-                      stroke="#FFC107"
-                      strokeWidth="1.5"
-                      strokeDasharray="4 6"
-                      opacity="0.45"
-                    />
-                    <circle
-                      cx="220"
-                      cy="220"
-                      r="98"
-                      stroke="#FF6B00"
-                      strokeWidth="1.5"
-                      strokeDasharray="6 6"
-                      opacity="0.35"
-                    />
-                  </svg>
-
-                  {/* Rotating Orbital Track: Circuit Lines + 5 Orbit Nodes */}
-                  <div className="flt-orbit-track">
-                    <svg
-                      viewBox="0 0 440 440"
-                      fill="none"
-                      style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none' }}
-                      aria-hidden="true"
-                    >
-                      {/* Radial Connectors */}
-                      <line x1="220" y1="220" x2="220" y2="74" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-                      <line x1="220" y1="220" x2="358.85" y2="174.88" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-                      <line x1="220" y1="220" x2="305.82" y2="338.12" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
-                      <line x1="220" y1="220" x2="134.18" y2="338.12" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
-                      <line x1="220" y1="220" x2="81.15" y2="174.88" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-
-                      {/* Inter-node perimeter lines */}
-                      <line x1="220" y1="74" x2="358.85" y2="174.88" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                      <line x1="358.85" y1="174.88" x2="305.82" y2="338.12" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                      <line x1="305.82" y1="338.12" x2="134.18" y2="338.12" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                      <line x1="134.18" y1="338.12" x2="81.15" y2="174.88" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                      <line x1="81.15" y1="174.88" x2="220" y2="74" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                    </svg>
-
-                    {/* Surrounding Floating Pills */}
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-1">
-                      <div className="flt-train-canvas-node" tabIndex={0} role="button" aria-label="AI & Innovation" title="AI & Innovation">
-                        <Cpu size={15} color="#FF6B00" />
-                        <span>AI &amp; Innovation</span>
-                      </div>
-                    </div>
-
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-2">
-                      <div className="flt-train-canvas-node" tabIndex={0} role="button" aria-label="Digital Tools" title="Digital Tools">
-                        <Laptop size={15} color="#FF8C00" />
-                        <span>Digital Tools</span>
-                      </div>
-                    </div>
-
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-3">
-                      <div className="flt-train-canvas-node" tabIndex={0} role="button" aria-label="Process Automation" title="Process Automation">
-                        <Zap size={15} color="#FFC107" />
-                        <span>Process Automation</span>
-                      </div>
-                    </div>
-
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-4">
-                      <div className="flt-train-canvas-node" tabIndex={0} role="button" aria-label="Business Strategy" title="Business Strategy">
-                        <Briefcase size={15} color="#FF6B00" />
-                        <span>Business Strategy</span>
-                      </div>
-                    </div>
-
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-5">
-                      <div className="flt-train-canvas-node" tabIndex={0} role="button" aria-label="Practical Skills" title="Practical Skills">
-                        <Target size={15} color="#FF8C00" />
-                        <span>Practical Skills</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Central Focus Card (Fixed stationary) */}
-                  <div className="flt-train-center-hub" style={{ zIndex: 5 }} aria-label="Knowledge Platform Hub">
-                    <div className="flt-train-hub-icon-wrapper">
-                      <BookOpen size={36} />
-                    </div>
-                    <span className="flt-train-hub-title">Faithandlifetech</span>
-                    <span className="flt-train-hub-sub">Knowledge Platform</span>
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Cinematic Transition */}
-      <CinematicDivider type="beam" tag="CAPABILITY &amp; KNOWLEDGE ECOSYSTEM" />
-
-      {/* ======================================================================
-          SECTION 02: PROFESSIONAL & TECHNOLOGY TRAINING
-          ====================================================================== */}
-      <section className="flt-train-section" aria-labelledby="training-areas-heading" style={{ position: 'relative' }}>
-        <DigitalBlueprintGrid variant="light" codeStamp="SYS.FLT // KNOWLEDGE.06" />
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <ScrollReveal animation="fade-up">
-            <div className="flt-train-header">
-              <div className="flt-train-badge">
-                <BookOpen size={14} className="flt-train-badge-icon" aria-hidden="true" />
-                <span>Capability Development</span>
-              </div>
-              <h2 id="training-areas-heading" className="flt-train-title">
-                Develop Skills for a <span className="flt-train-gradient-text">Changing Digital World.</span>
-              </h2>
-              <p className="flt-train-intro-text">
-                We support individuals and organisations in understanding digital technologies and
-                developing practical skills that can be applied in professional and business environments.
-              </p>
             </div>
           </ScrollReveal>
 
-          <div className="flt-training-areas-grid">
-            {trainingAreas.map((area, tIdx) => {
-              const IconComponent = area.icon
-              return (
-                <TiltCard key={area.num} delay={tIdx * 40}>
-                  <article
-                    className="flt-training-area-card"
-                    style={{ height: '100%', cursor: 'pointer' }}
-                    onClick={() =>
-                      setModalCard({
-                        title: area.title,
-                        number: `AREA ${area.num}`,
-                        tag: area.tag,
-                        icon: IconComponent,
-                        headline: 'Capability Enablement & Applied Learning',
-                        description: `${area.desc}\n\nOur interactive training modules equip participants with hands-on exercises, industry-proven methodologies, and production-grade tools designed for immediate operational application.`,
-                        itemsLabel: 'Core Curriculum & Modules',
-                        items: [
-                          'Foundational concepts and principles',
-                          'Tool identification and setup',
-                          'Hands-on practical walkthroughs',
-                          'Workflow integration strategies',
-                          'Post-training support & documentation',
-                        ],
-                        businessOutcomes:
-                          'Elevated workforce competencies, reduced technical hesitancy, and immediate productivity gains.',
-                        cta: 'Enquire About This Training',
-                        route: '/request-consultation',
-                      })
-                    }
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault()
-                        setModalCard({
-                          title: area.title,
-                          number: `AREA ${area.num}`,
-                          tag: area.tag,
-                          icon: IconComponent,
-                          headline: 'Capability Enablement & Applied Learning',
-                          description: `${area.desc}\n\nOur interactive training modules equip participants with hands-on exercises, industry-proven methodologies, and production-grade tools designed for immediate operational application.`,
-                          itemsLabel: 'Core Curriculum & Modules',
-                          items: [
-                            'Foundational concepts and principles',
-                            'Tool identification and setup',
-                            'Hands-on practical walkthroughs',
-                            'Workflow integration strategies',
-                            'Post-training support & documentation',
-                          ],
-                          businessOutcomes:
-                            'Elevated workforce competencies, reduced technical hesitancy, and immediate productivity gains.',
-                          cta: 'Enquire About This Training',
-                          route: '/request-consultation',
-                        })
-                      }
-                    }}
+          <ScrollReveal animation="scale-up" delay={0.12} className="flt-tc-hero-visual">
+            <img
+              src={tcHeroImg}
+              alt="Interactive digital training laptop, open book, analytics dashboards, target and lightbulb on illuminated platform"
+              className="flt-tc-hero-img"
+              loading="eager"
+            />
+          </ScrollReveal>
+        </div>
+
+        {/* Golden Dotted Wave Divider */}
+        <div className="flt-tc-wave-divider" aria-hidden="true">
+          <svg viewBox="0 0 1440 86" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="tcWaveStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#FF6B00" stopOpacity="0.16" />
+                <stop offset="28%" stopColor="#FFC107" stopOpacity="0.72" />
+                <stop offset="52%" stopColor="#FF8C00" stopOpacity="0.5" />
+                <stop offset="78%" stopColor="#FFC107" stopOpacity="0.76" />
+                <stop offset="100%" stopColor="#FF6B00" stopOpacity="0.16" />
+              </linearGradient>
+              <pattern id="tcWaveDots" width="12" height="12" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="1.2" fill="#FFC107" fillOpacity="0.38" />
+                <circle cx="9" cy="8" r="0.9" fill="#FF8C00" fillOpacity="0.28" />
+              </pattern>
+            </defs>
+            <path d="M0 48 C260 12, 500 76, 780 38 C1060 2, 1270 60, 1440 28 L1440 86 L0 86 Z" fill="url(#tcWaveDots)" />
+            <path d="M0 48 C260 12, 500 76, 780 38 C1060 2, 1270 60, 1440 28" fill="none" stroke="url(#tcWaveStroke)" strokeWidth="2.2" />
+            <path d="M0 64 C290 28, 540 80, 830 46 C1120 12, 1290 68, 1440 44" fill="none" stroke="#FF8C00" strokeOpacity="0.34" strokeWidth="1.2" strokeDasharray="3 6" />
+          </svg>
+        </div>
+      </section>
+
+      {/* =================================================================
+          SECTION 2: DEVELOP SKILLS FOR A CHANGING DIGITAL WORLD (3x2 GRID)
+          ================================================================= */}
+      <section id="ai-technology-training" className="flt-tc-skills-section">
+        <div className="flt-tc-container">
+          <ScrollReveal animation="fade-up" className="flt-tc-section-heading flt-tc-section-heading--with-sub">
+            <span className="flt-tc-heading-line" aria-hidden="true" />
+            <h2>
+              Develop Skills for a <span className="flt-tc-gold-text">Changing Digital World.</span>
+            </h2>
+            <span className="flt-tc-heading-line" aria-hidden="true" />
+          </ScrollReveal>
+
+          <ScrollReveal animation="fade-up" delay={0.06}>
+            <p className="flt-tc-section-sub">
+              We support individuals and organisations in understanding digital technologies and
+              developing practical skills that can be applied in professional and business environments.
+            </p>
+          </ScrollReveal>
+
+          <div className="flt-tc-skills-grid">
+            {TRAINING_AREAS.map((area, index) => (
+              <ScrollReveal key={area.num} animation="fade-up" delay={index * 0.04} className="flt-tc-grid-item">
+                <TiltCard maxTilt={4.5} scale={1.015} className="flt-tc-tilt-wrap">
+                  <button
+                    type="button"
+                    className="flt-tc-skill-card"
+                    onClick={() => openTrainingModal(area)}
                   >
-                    <div className="flt-train-area-top">
-                      <div className="flt-train-area-icon">
-                        <IconComponent size={24} aria-hidden="true" />
-                      </div>
-                      <span className="flt-train-area-num">{area.num}</span>
+                    <div className="flt-tc-skill-text">
+                      <h3>{area.title}</h3>
+                      <span className="flt-tc-card-bar" aria-hidden="true" />
                     </div>
-
-                    <h3 className="flt-train-area-title">{area.title}</h3>
-                    <p className="flt-train-area-scope">{area.desc}</p>
-
-                    <div className="flt-train-area-badge">
-                      <CheckCircle2 size={13} aria-hidden="true" />
-                      <span>{area.tag}</span>
+                    <div className="flt-tc-skill-illus">
+                      <img
+                        src={area.image}
+                        alt={area.imageAlt}
+                        className="flt-tc-skill-img"
+                        loading="lazy"
+                      />
                     </div>
-                  </article>
+                  </button>
                 </TiltCard>
-              )
-            })}
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Cinematic Transition */}
-      <CinematicDivider type="gradient" tag="STRATEGIC BUSINESS CONSULTING" />
+      {/* =================================================================
+          SECTION 3: BETTER UNDERSTANDING. SMARTER DECISIONS. STRONGER BUSINESSES. (7 CARDS)
+          ================================================================= */}
+      <section id="business-consulting" className="flt-tc-consulting-section">
+        <span id="consulting-services" aria-hidden="true" />
+        <div className="flt-tc-container">
+          <ScrollReveal animation="fade-up" className="flt-tc-section-heading flt-tc-section-heading--with-sub">
+            <span className="flt-tc-heading-line" aria-hidden="true" />
+            <h2>
+              Better Understanding. Smarter Decisions.{' '}
+              <span className="flt-tc-gold-text">Stronger Businesses.</span>
+            </h2>
+            <span className="flt-tc-heading-line" aria-hidden="true" />
+          </ScrollReveal>
 
-      {/* ======================================================================
-          SECTION 03: BUSINESS CONSULTING (SPLIT LAYOUT)
-          ====================================================================== */}
-      <section
-        id="business-consulting"
-        className="flt-train-section flt-train-section--subtle"
-        aria-labelledby="consulting-heading"
-        style={{ position: 'relative' }}
-      >
-        <DigitalBlueprintGrid variant="light" codeStamp="SYS.FLT // ADVISORY.07" />
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div className="flt-consulting-grid">
-            {/* Left: Content & Narrative */}
-            <ScrollReveal animation="fade-up" className="flt-consulting-content">
-              <div className="flt-train-badge">
-                <Briefcase size={14} className="flt-train-badge-icon" aria-hidden="true" />
-                <span>Strategic Guidance</span>
-              </div>
-
-              <h2 id="consulting-heading" className="flt-train-title" style={{ textAlign: 'left' }}>
-                Better Understanding. <br />
-                Smarter Decisions. <br />
-                <span className="flt-train-gradient-text">Stronger Businesses.</span>
-              </h2>
-
-              <p className="flt-training-hero-lead" style={{ margin: 0 }}>
-                Every business has opportunities to improve.
-              </p>
-
-              <p className="flt-training-hero-body" style={{ margin: 0 }}>
+          <ScrollReveal animation="fade-up" delay={0.06}>
+            <div className="flt-tc-consulting-sub">
+              <p>Every business has opportunities to improve.</p>
+              <p>
                 We help businesses understand their operational challenges, identify areas for
                 improvement and explore suitable technology and process solutions.
               </p>
+            </div>
+          </ScrollReveal>
 
-              <div style={{ marginTop: '8px' }}>
-                <Link to="/request-consultation" className="flt-train-btn-primary">
-                  <span>Schedule a Business Consultation</span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              </div>
-            </ScrollReveal>
-
-            {/* Right: 7 Consulting Areas Structured Card */}
-            <TiltCard delay={100}>
-              <div className="flt-consulting-list-card" style={{ height: '100%' }}>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-primary-text)', marginBottom: '4px' }}>
-                  Consulting Areas
-                </h3>
-                {consultingAreas.map((item, index) => (
-                  <div key={index} className="flt-consulting-item">
-                    <span className="flt-consulting-item-num">0{index + 1}</span>
-                    <span className="flt-consulting-item-text">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </TiltCard>
+          <div className="flt-tc-consulting-row">
+            {CONSULTING_PRACTICE_AREAS.map((item, idx) => (
+              <ScrollReveal key={item.num} animation="fade-up" delay={idx * 0.04} className="flt-tc-consult-item">
+                <TiltCard maxTilt={4.5} scale={1.02} className="flt-tc-tilt-wrap">
+                  <button
+                    type="button"
+                    className="flt-tc-consult-card"
+                    onClick={() => openConsultingModal(item)}
+                  >
+                    <div className="flt-tc-consult-illus">
+                      <img
+                        src={item.image}
+                        alt={item.imageAlt}
+                        className={item.isCircle ? 'flt-tc-consult-img flt-tc-consult-img--circle' : 'flt-tc-consult-img'}
+                        loading="lazy"
+                      />
+                    </div>
+                    <h3 className="flt-tc-consult-title">{item.title}</h3>
+                  </button>
+                </TiltCard>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Cinematic Transition */}
-      <CinematicDivider type="glow-line" tag="WORKSHOPS &amp; INSTITUTIONAL AUDIENCES" />
+      {/* =================================================================
+          SECTION 4: CREATING LEARNING EXPERIENCES THAT INSPIRE ACTION
+          ================================================================= */}
+      <section id="corporate-training" className="flt-tc-experiences-section">
+        <span id="business-enablement" aria-hidden="true" />
+        <div className="flt-tc-container">
+          <ScrollReveal animation="fade-up" className="flt-tc-section-heading">
+            <span className="flt-tc-heading-line" aria-hidden="true" />
+            <h2>
+              Creating Learning Experiences That <span className="flt-tc-gold-text">Inspire Action.</span>
+            </h2>
+            <span className="flt-tc-heading-line" aria-hidden="true" />
+          </ScrollReveal>
 
-      {/* ======================================================================
-          SECTION 04: WORKSHOPS & INSTITUTIONAL PROGRAMMES
-          ====================================================================== */}
-      <section className="flt-train-section" aria-labelledby="workshops-heading" style={{ position: 'relative' }}>
-        <div className="container">
-          <ScrollReveal animation="fade-up">
-            <div className="flt-train-header">
-              <div className="flt-train-badge">
-                <Presentation size={14} className="flt-train-badge-icon" aria-hidden="true" />
-                <span>Tailored Programmes</span>
-              </div>
-              <h2 id="workshops-heading" className="flt-train-title">
-                Creating Learning Experiences <span className="flt-train-gradient-text">That Inspire Action.</span>
-              </h2>
-              <p className="flt-train-intro-text">
+          <div className="flt-tc-experiences-grid">
+            <ScrollReveal animation="fade-up" className="flt-tc-exp-copy">
+              <p>
                 We believe training should go beyond information sharing. It should encourage
                 participation, practical application and new ways of thinking.
               </p>
-              <p className="flt-train-intro-text" style={{ marginTop: '-8px' }}>
+              <p>
                 Our workshops and institutional programmes can be structured around the audience,
                 learning objectives and organisational requirements.
               </p>
-            </div>
-          </ScrollReveal>
+            </ScrollReveal>
 
-          <div className="flt-audiences-grid">
-            {audienceGroups.map((group, index) => {
-              const IconComponent = group.icon
-              return (
-                <TiltCard key={index} delay={index * 40}>
-                  <article className="flt-audience-card" style={{ height: '100%' }}>
-                    <div className="flt-audience-icon">
-                      <IconComponent size={22} aria-hidden="true" />
-                    </div>
-                    <h3 className="flt-audience-title">{group.title}</h3>
-                    <p className="flt-audience-subtext">{group.desc}</p>
-                  </article>
-                </TiltCard>
-              )
-            })}
-          </div>
-        </div>
-      </section>
+            <ScrollReveal animation="scale-up" delay={0.1} className="flt-tc-exp-visual">
+              <img
+                src={tcClassroomImg}
+                alt="Interactive training laptop displaying instructor, books, and glowing participant figures"
+                className="flt-tc-classroom-img"
+                loading="lazy"
+              />
+            </ScrollReveal>
 
-      {/* Cinematic Transition */}
-      <CinematicDivider type="beam" tag="5-STAGE LEARNING METHODOLOGY" />
-
-      {/* ======================================================================
-          SECTION 05: OUR LEARNING APPROACH (5 STAGES TIMELINE)
-          ====================================================================== */}
-      <section className="flt-train-section flt-train-section--subtle" aria-labelledby="approach-heading" style={{ position: 'relative' }}>
-        <div className="container">
-          <ScrollReveal animation="fade-up">
-            <div className="flt-train-header">
-              <div className="flt-train-badge">
-                <Compass size={14} className="flt-train-badge-icon" aria-hidden="true" />
-                <span>Structured Methodology</span>
-              </div>
-              <h2 id="approach-heading" className="flt-train-title">
-                Our Learning <span className="flt-train-gradient-text">Approach</span>
-              </h2>
-              <p className="flt-train-intro-text">
-                A structured, step-by-step engagement model designed to ensure training and
-                consulting deliver practical, measurable value.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="flt-learn-track">
-            {learningStages.map((stage, lIdx) => {
-              const IconComponent = stage.icon
-              return (
-                <TiltCard key={stage.step} delay={lIdx * 40}>
-                  <div className="flt-learn-step" style={{ height: '100%' }}>
-                    <div className="flt-learn-indicator">
-                      <IconComponent size={24} aria-hidden="true" />
-                      <span style={{ fontSize: '0.72rem', fontWeight: 800, marginTop: '2px' }}>
-                        {stage.step}
+            <div className="flt-tc-audiences-grid">
+              {AUDIENCE_GROUPS.map((group, idx) => {
+                const IconComp = group.Icon;
+                return (
+                  <ScrollReveal key={group.label} animation="fade-up" delay={0.08 + idx * 0.05}>
+                    <div className="flt-tc-audience-card">
+                      <span className="flt-tc-audience-icon" aria-hidden="true">
+                        <IconComp size={22} strokeWidth={2.1} />
                       </span>
+                      <span className="flt-tc-audience-label">{group.label}</span>
                     </div>
-
-                    <div className="flt-learn-step-body">
-                      <h3 className="flt-learn-step-title">{stage.step}. {stage.title}</h3>
-                      <p className="flt-learn-step-desc">{stage.desc}</p>
-                    </div>
-                  </div>
-                </TiltCard>
-              )
-            })}
+                  </ScrollReveal>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Cinematic Transition */}
-      <CinematicDivider type="gradient" tag="CORPORATE WORKFORCE DEVELOPMENT" />
-
-      {/* ======================================================================
-          SECTION 06: CORPORATE TRAINING (MIGRATED CONTENT)
-          ====================================================================== */}
-      <section id="corporate-training" className="flt-train-section" aria-labelledby="corporate-training-heading" style={{ position: 'relative' }}>
-        <DigitalBlueprintGrid variant="light" codeStamp="SYS.FLT // CORP.TRAINING" />
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <ScrollReveal animation="fade-up">
-            <div className="flt-train-header">
-              <div className="flt-train-badge">
-                <Building2 size={14} className="flt-train-badge-icon" aria-hidden="true" />
-                <span>Workforce &amp; Executive Upskilling</span>
-              </div>
-              <h2 id="corporate-training-heading" className="flt-train-title">
-                Corporate <span className="flt-train-gradient-text">Training</span>
-              </h2>
-              <p className="flt-train-intro-text">
-                Customized training modules and workforce development programmes designed for corporate teams,
-                business leaders, and organizations looking to strengthen their technology and operational capabilities.
-              </p>
-            </div>
+      {/* =================================================================
+          SECTION 5: OUR LEARNING APPROACH (5-STEP HORIZONTAL PROCESS)
+          ================================================================= */}
+      <section className="flt-tc-approach-section">
+        <div className="flt-tc-container">
+          <ScrollReveal animation="fade-up" className="flt-tc-section-heading">
+            <span className="flt-tc-heading-line" aria-hidden="true" />
+            <h2>
+              Our <span className="flt-tc-gold-text">Learning Approach</span>
+            </h2>
+            <span className="flt-tc-heading-line" aria-hidden="true" />
           </ScrollReveal>
 
-          <div className="flt-corporate-grid">
-            <TiltCard>
-              <article className="flt-corporate-card" style={{ height: '100%' }}>
-                <div className="flt-corporate-card-header">
-                  <div className="flt-corporate-card-icon">
-                    <Building2 size={24} aria-hidden="true" />
+          <div className="flt-tc-approach-row">
+            {LEARNING_STAGES.map((stage, idx) => (
+              <ScrollReveal key={stage.step} animation="fade-up" delay={idx * 0.06} className="flt-tc-step-item">
+                <div className="flt-tc-step-card">
+                  <span className="flt-tc-step-num">{stage.step}</span>
+                  <div className="flt-tc-step-icon-box" aria-hidden="true">
+                    <img
+                      src={stage.image}
+                      alt={stage.imageAlt}
+                      className={stage.isCircle ? 'flt-tc-step-img flt-tc-step-img--circle' : 'flt-tc-step-img'}
+                      loading="lazy"
+                    />
                   </div>
-                  <div>
-                    <h3 className="flt-corporate-card-title">Corporate Capability Building</h3>
-                    <span className="flt-train-area-badge" style={{ marginTop: '4px' }}>
-                      Team Development
-                    </span>
-                  </div>
+                  <p className="flt-tc-step-desc">{stage.desc}</p>
                 </div>
-
-                <p className="flt-corporate-card-desc">
-                  Equipping professional corporate teams with actionable technology and business skills
-                  aligned directly with organizational goals, departmental efficiency, and market demands.
-                </p>
-
-                <div className="flt-corporate-list">
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Executive &amp; leadership technology awareness</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Workforce productivity and modern digital workplace tools</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Process automation fundamentals for corporate departments</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Custom training formats structured around internal objectives</span>
-                  </div>
-                </div>
-
-                <div style={{ marginTop: 'auto', paddingTop: '12px' }}>
-                  <Link to="/request-consultation" className="flt-train-btn-primary" style={{ width: '100%' }}>
-                    <span>Enquire About Corporate Training</span>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            </TiltCard>
-
-            <TiltCard delay={100}>
-              <article className="flt-corporate-card" style={{ height: '100%' }}>
-                <div className="flt-corporate-card-header">
-                  <div className="flt-corporate-card-icon">
-                    <Users size={24} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="flt-corporate-card-title">Interactive Corporate Workshops</h3>
-                    <span className="flt-train-area-badge" style={{ marginTop: '4px' }}>
-                      Hands-On Learning
-                    </span>
-                  </div>
-                </div>
-
-                <p className="flt-corporate-card-desc">
-                  High-engagement workshops that move beyond theoretical instruction to active participation,
-                  scenario-based exercises, practical application, and immediate workplace relevance.
-                </p>
-
-                <div className="flt-corporate-list">
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Scenario-based learning tailored to corporate operational realities</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Practical application exercises and collaborative group dynamics</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Clear action items and post-workshop implementation guides</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Flexible formats for leadership groups, functional teams, and units</span>
-                  </div>
-                </div>
-
-                <div style={{ marginTop: 'auto', paddingTop: '12px' }}>
-                  <Link to="/contact" className="flt-train-btn-secondary" style={{ width: '100%', textAlign: 'center' }}>
-                    <span>Schedule Team Workshop</span>
-                  </Link>
-                </div>
-              </article>
-            </TiltCard>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Cinematic Transition */}
-      <CinematicDivider type="beam" tag="APPLIED AI &amp; EMERGING TECH" />
-
-      {/* ======================================================================
-          SECTION 07: AI & TECHNOLOGY TRAINING (MIGRATED CONTENT)
-          ====================================================================== */}
-      <section id="ai-technology-training" className="flt-train-section flt-train-section--subtle" aria-labelledby="ai-tech-heading" style={{ position: 'relative' }}>
-        <DigitalBlueprintGrid variant="light" codeStamp="SYS.FLT // AI.TECH.02" />
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <ScrollReveal animation="fade-up">
-            <div className="flt-train-header">
-              <div className="flt-train-badge">
-                <Cpu size={14} className="flt-train-badge-icon" aria-hidden="true" />
-                <span>Artificial Intelligence &amp; Innovation</span>
-              </div>
-              <h2 id="ai-tech-heading" className="flt-train-title">
-                AI &amp; Technology <span className="flt-train-gradient-text">Training</span>
-              </h2>
-              <p className="flt-train-intro-text">
-                Comprehensive guidance on understanding, evaluating, and applying artificial intelligence and emerging
-                technologies to real business operations, workflow automation, and decision-making.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="flt-ai-tech-grid">
-            <TiltCard>
-              <article className="flt-ai-tech-card" style={{ height: '100%' }}>
-                <div className="flt-corporate-card-header">
-                  <div className="flt-corporate-card-icon">
-                    <Cpu size={24} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="flt-corporate-card-title">Artificial Intelligence Awareness &amp; Application</h3>
-                    <span className="flt-train-area-badge" style={{ marginTop: '4px' }}>
-                      AI Practical Use
-                    </span>
-                  </div>
-                </div>
-
-                <p className="flt-corporate-card-desc">
-                  Demystifying AI technologies and generative tools, helping teams recognize where artificial
-                  intelligence can enhance productivity, streamline daily tasks, and create operational advantages.
-                </p>
-
-                <div className="flt-corporate-list">
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Understanding core AI concepts and practical workplace use cases</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Prompt engineering and generative AI tools for business workflows</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>AI-assisted content generation, document processing, and research</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Responsible, secure, and privacy-conscious AI utilization</span>
-                  </div>
-                </div>
-              </article>
-            </TiltCard>
-
-            <TiltCard delay={100}>
-              <article className="flt-ai-tech-card" style={{ height: '100%' }}>
-                <div className="flt-corporate-card-header">
-                  <div className="flt-corporate-card-icon">
-                    <Lightbulb size={24} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="flt-corporate-card-title">Emerging Technology Awareness</h3>
-                    <span className="flt-train-area-badge" style={{ marginTop: '4px' }}>
-                      Future Readiness
-                    </span>
-                  </div>
-                </div>
-
-                <p className="flt-corporate-card-desc">
-                  Navigating current technological shifts and upcoming innovations, giving professionals and
-                  entrepreneurs the knowledge needed to evaluate, adopt, and leverage emerging software platforms.
-                </p>
-
-                <div className="flt-corporate-list">
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Evaluating new digital platforms and cloud-native solutions</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Technology adoption strategies for small and medium businesses</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Bridging the gap between technological innovation and practical utility</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Building a culture of continuous learning and digital adaptability</span>
-                  </div>
-                </div>
-              </article>
-            </TiltCard>
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: '36px' }}>
-            <Link to="/request-consultation" className="flt-train-btn-primary">
-              <span>Explore AI Training Modules</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Cinematic Transition */}
-      <CinematicDivider type="glow-line" tag="BUSINESS ENABLEMENT &amp; AUTOMATION" />
-
-      {/* ======================================================================
-          SECTION 08: BUSINESS ENABLEMENT (MIGRATED CONTENT)
-          ====================================================================== */}
-      <section id="business-enablement" className="flt-train-section" aria-labelledby="business-enablement-heading" style={{ position: 'relative' }}>
-        <DigitalBlueprintGrid variant="light" codeStamp="SYS.FLT // ENABLEMENT.02" />
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <ScrollReveal animation="fade-up">
-            <div className="flt-train-header">
-              <div className="flt-train-badge">
-                <Zap size={14} className="flt-train-badge-icon" aria-hidden="true" />
-                <span>Operational Excellence &amp; Growth</span>
-              </div>
-              <h2 id="business-enablement-heading" className="flt-train-title">
-                Business <span className="flt-train-gradient-text">Enablement</span>
-              </h2>
-              <p className="flt-train-intro-text">
-                Practical enablement programmes designed to help entrepreneurs, SMEs, and teams master productivity tools,
-                automate processes, and build sustainable operational capabilities.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="flt-enablement-grid">
-            <TiltCard>
-              <article className="flt-enablement-card" style={{ height: '100%' }}>
-                <div className="flt-corporate-card-header">
-                  <div className="flt-corporate-card-icon">
-                    <Laptop size={24} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="flt-corporate-card-title">Digital Productivity Tools &amp; Systems</h3>
-                    <span className="flt-train-area-badge" style={{ marginTop: '4px' }}>
-                      Efficiency &amp; Tools
-                    </span>
-                  </div>
-                </div>
-
-                <p className="flt-corporate-card-desc">
-                  Enabling teams to utilize modern productivity platforms, collaborative cloud workspaces, and digital task
-                  trackers to organize daily work, eliminate miscommunication, and improve operational output.
-                </p>
-
-                <div className="flt-corporate-list">
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Mastery of digital productivity suites and modern workspace apps</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Centralized digital task delegation and collaborative documentation</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Time-saving organizational hacks for professionals and teams</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Streamlining team communication and cross-functional handoffs</span>
-                  </div>
-                </div>
-              </article>
-            </TiltCard>
-
-            <TiltCard delay={100}>
-              <article className="flt-enablement-card" style={{ height: '100%' }}>
-                <div className="flt-corporate-card-header">
-                  <div className="flt-corporate-card-icon">
-                    <Zap size={24} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="flt-corporate-card-title">Business Process Automation</h3>
-                    <span className="flt-train-area-badge" style={{ marginTop: '4px' }}>
-                      Workflow Automation
-                    </span>
-                  </div>
-                </div>
-
-                <p className="flt-corporate-card-desc">
-                  Empowering businesses to identify repetitive manual activities and implement reliable automation
-                  solutions that save hours each week, minimize errors, and accelerate core business cycles.
-                </p>
-
-                <div className="flt-corporate-list">
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Mapping manual bottlenecks and identifying automation readiness</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Connecting disparate digital tools into seamless automated flows</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Automated notifications, lead handoffs, and customer communications</span>
-                  </div>
-                  <div className="flt-corporate-list-item">
-                    <Check size={16} className="flt-corporate-list-icon" aria-hidden="true" />
-                    <span>Standardizing operational execution for predictable business growth</span>
-                  </div>
-                </div>
-              </article>
-            </TiltCard>
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: '36px' }}>
-            <Link to="/request-consultation" className="flt-train-btn-primary">
-              <span>Discuss Business Enablement</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Cinematic Transition */}
-      <CinematicDivider type="gradient" tag="STRATEGIC CONSULTING PRACTICE" />
-
-      {/* ======================================================================
-          SECTION 09: CONSULTING SERVICES (MIGRATED CONTENT)
-          ====================================================================== */}
-      <section id="consulting-services" className="flt-train-section flt-train-section--subtle" aria-labelledby="consulting-services-heading" style={{ position: 'relative' }}>
-        <DigitalBlueprintGrid variant="light" codeStamp="SYS.FLT // CONSULTING.07" />
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <ScrollReveal animation="fade-up">
-            <div className="flt-train-header">
-              <div className="flt-train-badge">
-                <Briefcase size={14} className="flt-train-badge-icon" aria-hidden="true" />
-                <span>Strategic Advisory &amp; Transformation</span>
-              </div>
-              <h2 id="consulting-services-heading" className="flt-train-title">
-                Consulting <span className="flt-train-gradient-text">Services</span>
-              </h2>
-              <p className="flt-train-intro-text">
-                Specialized advisory and consulting services addressing operational bottlenecks, digital strategy,
-                technology integration, and organizational efficiency for growing enterprises.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="flt-consulting-cards-grid">
-            {consultingPracticeAreas.map((item, cIdx) => {
-              const IconComponent = item.icon
-              return (
-                <TiltCard key={item.num} delay={cIdx * 35}>
-                  <article
-                    className="flt-consulting-service-card"
-                    style={{ height: '100%', cursor: 'pointer' }}
-                    onClick={() =>
-                      setModalCard({
-                        title: item.title,
-                        number: `CONSULTING ${item.num}`,
-                        tag: 'Advisory Practice',
-                        icon: IconComponent,
-                        headline: 'Strategic Consulting & Operational Excellence',
-                        description: `${item.desc}\n\nOur consulting engagement starts with a thorough diagnostic review of your present operations, followed by a prioritized roadmap and hands-on guidance to achieve sustainable execution.`,
-                        itemsLabel: 'Key Engagement Deliverables',
-                        items: [
-                          'Current-state diagnostic assessment',
-                          'Operational workflow mapping',
-                          'Tool and vendor recommendation',
-                          'SOP and documentation framework',
-                          'Milestone reviews & implementation tracking',
-                        ],
-                        businessOutcomes:
-                          'Operational clarity, eliminated bottlenecks, and scalable business foundations.',
-                        cta: 'Schedule a Consulting Session',
-                        route: '/request-consultation',
-                      })
-                    }
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault()
-                        setModalCard({
-                          title: item.title,
-                          number: `CONSULTING ${item.num}`,
-                          tag: 'Advisory Practice',
-                          icon: IconComponent,
-                          headline: 'Strategic Consulting & Operational Excellence',
-                          description: `${item.desc}\n\nOur consulting engagement starts with a thorough diagnostic review of your present operations, followed by a prioritized roadmap and hands-on guidance to achieve sustainable execution.`,
-                          itemsLabel: 'Key Engagement Deliverables',
-                          items: [
-                            'Current-state diagnostic assessment',
-                            'Operational workflow mapping',
-                            'Tool and vendor recommendation',
-                            'SOP and documentation framework',
-                            'Milestone reviews & implementation tracking',
-                          ],
-                          businessOutcomes:
-                            'Operational clarity, eliminated bottlenecks, and scalable business foundations.',
-                          cta: 'Schedule a Consulting Session',
-                          route: '/request-consultation',
-                        })
-                      }
-                    }}
-                  >
-                    <div className="flt-train-area-top">
-                      <div className="flt-train-area-icon">
-                        <IconComponent size={24} aria-hidden="true" />
-                      </div>
-                      <span className="flt-train-area-num">{item.num}</span>
-                    </div>
-
-                    <h3 className="flt-train-area-title" style={{ fontSize: '1.15rem' }}>{item.title}</h3>
-                    <p className="flt-train-area-scope">{item.desc}</p>
-                  </article>
-                </TiltCard>
-              )
-            })}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: '36px' }}>
-            <Link to="/request-consultation" className="flt-train-btn-primary">
-              <span>Schedule a Consulting Session</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Cinematic Transition */}
-      <CinematicDivider type="beam" tag="INVEST IN KNOWLEDGE" />
-
-      {/* ======================================================================
-          SECTION 10: TRAINING ENQUIRY CTA
-          ====================================================================== */}
-      <section className="flt-train-cta-section" aria-labelledby="cta-heading" style={{ position: 'relative', overflow: 'hidden' }}>
-        <DigitalUniverseBackground variant="hero" nodeCount={30} />
-        <div className="flt-train-cta-mesh" aria-hidden="true" />
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <ScrollReveal animation="scale-up" className="flt-train-cta-box">
-            <div className="flt-train-badge flt-train-badge--dark">
-              <Sparkles size={14} className="flt-train-badge-icon" aria-hidden="true" />
-              <span>Invest in Growth</span>
-            </div>
-
-            <h2 id="cta-heading" className="flt-train-cta-title">
-              Invest in Knowledge. <br />
-              <span className="flt-train-gradient-text">Prepare for Possibilities.</span>
+      {/* =================================================================
+          SECTION 6: FINAL TRAINING CTA
+          ================================================================= */}
+      <section className="flt-tc-final-cta-section">
+        <div className="flt-tc-container flt-tc-final-grid">
+          <ScrollReveal animation="fade-up" className="flt-tc-final-copy">
+            <h2>
+              Invest in Knowledge.
+              <br />
+              Prepare for <span className="flt-tc-gold-text">Possibilities.</span>
             </h2>
 
-            <p style={{ color: 'rgba(255, 255, 255, 0.82)', fontSize: '1.05rem', lineHeight: 1.7, maxWidth: '640px', margin: 0 }}>
-              Whether you are looking to upskill your team, organise an institutional workshop,
-              or consult on business process transformation, we are ready to partner with you.
-            </p>
+            <Link to="/request-consultation" className="flt-tc-primary-cta">
+              <span>Enquire About Training</span>
+              <ArrowRight size={20} strokeWidth={2.5} aria-hidden="true" />
+            </Link>
+          </ScrollReveal>
 
-            <div style={{ marginTop: '12px' }}>
-              <Link to="/request-consultation" className="flt-train-btn-primary">
-                <span>Enquire About Training</span>
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </div>
+          <ScrollReveal animation="scale-up" delay={0.1} className="flt-tc-final-visual">
+            <img
+              src={tcFinalCtaImg}
+              alt="Learning laptop with graduation cap, stacked books, lightbulb, and growth analytics chart"
+              className="flt-tc-final-img"
+              loading="lazy"
+            />
           </ScrollReveal>
         </div>
       </section>
@@ -1124,7 +567,5 @@ function TrainingConsulting() {
         data={modalCard}
       />
     </div>
-  )
+  );
 }
-
-export default TrainingConsulting

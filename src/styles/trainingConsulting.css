@@ -1,0 +1,848 @@
+/* ==========================================================================
+   TRAINING & CONSULTING PAGE (ISOLATED STYLES)
+   Brand Palette: #FF6B00, #FF8C00, #FFC107, #FFF3C4, #151515, #24130D
+   ========================================================================== */
+
+.flt-tc-page {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 75% 40% at 72% 8%, rgba(255, 140, 0, 0.24) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 42% at 50% 48%, rgba(255, 107, 0, 0.14) 0%, transparent 68%),
+    radial-gradient(ellipse 84% 38% at 50% 94%, rgba(255, 140, 0, 0.26) 0%, transparent 64%),
+    linear-gradient(180deg, #13110f 0%, #1d120c 38%, #15110e 72%, #1d1009 100%);
+  color: #ffffff;
+  overflow-x: hidden;
+  padding-top: 84px;
+}
+
+.flt-tc-universe-bg {
+  position: fixed !important;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.56;
+}
+
+.flt-tc-glow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(88px);
+}
+
+.flt-tc-glow--top {
+  top: 32px;
+  left: 68%;
+  width: 600px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(255, 165, 20, 0.24) 0%, rgba(255, 107, 0, 0.06) 58%, transparent 76%);
+}
+
+.flt-tc-glow--mid {
+  top: 50%;
+  width: 680px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(255, 140, 0, 0.14) 0%, transparent 72%);
+}
+
+.flt-tc-glow--bottom {
+  bottom: 0;
+  width: 840px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(255, 130, 0, 0.28) 0%, transparent 74%);
+}
+
+.flt-tc-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 28px;
+  box-sizing: border-box;
+}
+
+.flt-tc-gold-text {
+  background: linear-gradient(135deg, #ffc107 0%, #ff9800 58%, #ff6b00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==========================================================================
+   SECTION 1: HERO
+   ========================================================================== */
+.flt-tc-hero {
+  position: relative;
+  padding: 36px 0 44px;
+}
+
+.flt-tc-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.flt-tc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f3ede5;
+  margin-bottom: 16px;
+}
+
+.flt-tc-eyebrow-bar {
+  display: inline-block;
+  width: 30px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffc107, #ff6b00);
+  box-shadow: 0 0 10px rgba(255, 193, 7, 0.65);
+}
+
+.flt-tc-hero-title {
+  margin: 0 0 20px;
+  font-size: clamp(2.15rem, 3.8vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.09;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.flt-tc-hero-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 455px;
+}
+
+.flt-tc-hero-desc p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #e5e5e5;
+}
+
+.flt-tc-hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flt-tc-hero-svg {
+  width: 100%;
+  max-width: 635px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.58));
+}
+
+.flt-tc-hero-img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 24px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 62%, transparent 100%);
+  filter: drop-shadow(0 18px 40px rgba(255, 140, 0, 0.22));
+}
+
+.flt-tc-wave-divider {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 70px;
+  margin-top: 4px;
+  pointer-events: none;
+}
+
+.flt-tc-wave-divider svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   SHARED SECTION HEADINGS
+   ========================================================================== */
+.flt-tc-section-heading {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding-top: 4px;
+  margin-bottom: 30px;
+  text-align: center;
+  overflow: visible;
+}
+
+.flt-tc-section-heading--with-sub {
+  margin-bottom: 12px;
+}
+
+.flt-tc-section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.24;
+  padding: 2px 0;
+}
+
+.flt-tc-heading-line {
+  flex: 1;
+  max-width: 82px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #ffc107 52%, #ff6b00 100%);
+  opacity: 0.85;
+}
+
+.flt-tc-section-heading .flt-tc-heading-line:last-child {
+  background: linear-gradient(90deg, #ff6b00 0%, #ffc107 48%, transparent 100%);
+}
+
+.flt-tc-section-sub {
+  margin: 0 auto 30px;
+  max-width: 720px;
+  text-align: center;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: #e5e5e5;
+}
+
+/* ==========================================================================
+   SECTION 2: DEVELOP SKILLS (3x2 GRID)
+   ========================================================================== */
+.flt-tc-skills-section {
+  position: relative;
+  padding: 20px 0 54px;
+  scroll-margin-top: 96px;
+}
+
+.flt-tc-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.flt-tc-grid-item {
+  display: flex;
+}
+
+.flt-tc-tilt-wrap {
+  width: 100%;
+  display: flex;
+}
+
+.flt-tc-skill-card {
+  position: relative;
+  width: 100%;
+  min-height: 146px;
+  padding: 18px 16px 18px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 140, 0, 0.56);
+  background:
+    radial-gradient(ellipse 88% 92% at 68% 48%, rgba(255, 140, 0, 0.25) 0%, rgba(164, 70, 11, 0.26) 48%, rgba(26, 15, 10, 0.95) 100%),
+    linear-gradient(135deg, #2d170b 0%, #170e09 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 150, 0.16),
+    inset 0 0 28px rgba(255, 115, 0, 0.1),
+    0 12px 28px rgba(0, 0, 0, 0.48);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  box-sizing: border-box;
+}
+
+.flt-tc-skill-card:hover {
+  border-color: rgba(255, 193, 7, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 196, 0.28),
+    inset 0 0 34px rgba(255, 140, 0, 0.24),
+    0 16px 36px rgba(255, 107, 0, 0.24);
+}
+
+.flt-tc-skill-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flt-tc-skill-text h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #ffffff;
+}
+
+.flt-tc-card-bar {
+  width: 34px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffc107, #ff6b00);
+  opacity: 0.88;
+}
+
+.flt-tc-skill-illus {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 112px;
+}
+
+.flt-tc-skill-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 112px;
+  display: block;
+}
+
+.flt-tc-skill-img {
+  width: 100%;
+  height: 100%;
+  max-height: 112px;
+  display: block;
+  object-fit: contain;
+  border-radius: 12px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 64%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 64%, transparent 100%);
+}
+
+/* ==========================================================================
+   SECTION 3: CONSULTING CARDS (7 COMPACT CARDS IN HORIZONTAL ROW)
+   ========================================================================== */
+.flt-tc-consulting-section {
+  position: relative;
+  padding: 22px 0 56px;
+  scroll-margin-top: 96px;
+}
+
+.flt-tc-consulting-sub {
+  margin: 0 auto 28px;
+  max-width: 720px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.flt-tc-consulting-sub p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.56;
+  color: #e5e5e5;
+}
+
+.flt-tc-consulting-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.flt-tc-consult-item {
+  display: flex;
+}
+
+.flt-tc-consult-card {
+  width: 100%;
+  min-height: 162px;
+  padding: 14px 10px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: center;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 16px;
+  border: 1.4px solid rgba(255, 140, 0, 0.54);
+  background:
+    radial-gradient(ellipse 90% 72% at 50% 25%, rgba(255, 140, 0, 0.25) 0%, rgba(154, 65, 10, 0.22) 52%, rgba(24, 14, 9, 0.95) 100%),
+    linear-gradient(180deg, #351a0a 0%, #160e09 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 150, 0.16),
+    0 10px 24px rgba(0, 0, 0, 0.46);
+  transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+  box-sizing: border-box;
+}
+
+.flt-tc-consult-card:hover {
+  border-color: rgba(255, 193, 7, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 196, 0.28),
+    0 14px 30px rgba(255, 107, 0, 0.24);
+}
+
+.flt-tc-consult-illus {
+  width: 100%;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flt-tc-consult-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 76px;
+  display: block;
+}
+
+.flt-tc-consult-img {
+  width: 100%;
+  height: 100%;
+  max-height: 76px;
+  display: block;
+  object-fit: contain;
+  border-radius: 10px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 66%, transparent 100%);
+}
+
+.flt-tc-consult-img--circle {
+  width: 68px;
+  height: 68px;
+  max-height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  transform: scale(1.06);
+  -webkit-mask-image: none;
+  mask-image: none;
+  border: 1.5px solid rgba(255, 193, 7, 0.58);
+  box-shadow: 0 0 18px rgba(255, 140, 0, 0.35);
+}
+
+.flt-tc-consult-title {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.26;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   SECTION 4: LEARNING EXPERIENCES + CLASSROOM + 6 AUDIENCE CARDS
+   ========================================================================== */
+.flt-tc-experiences-section {
+  position: relative;
+  padding: 28px 0 56px;
+  scroll-margin-top: 96px;
+}
+
+.flt-tc-experiences-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.05fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.flt-tc-exp-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.flt-tc-exp-copy p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: #e5e5e5;
+}
+
+.flt-tc-exp-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flt-tc-classroom-svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
+}
+
+.flt-tc-classroom-img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 20px;
+  -webkit-mask-image: radial-gradient(ellipse 82% 80% at 50% 50%, #000 64%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 80% at 50% 50%, #000 64%, transparent 100%);
+  filter: drop-shadow(0 16px 32px rgba(255, 140, 0, 0.22));
+}
+
+.flt-tc-audiences-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.flt-tc-audience-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 68px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.4px solid rgba(255, 140, 0, 0.54);
+  background: linear-gradient(135deg, rgba(60, 31, 12, 0.88) 0%, rgba(28, 17, 11, 0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 150, 0.14),
+    0 8px 22px rgba(0, 0, 0, 0.44);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  box-sizing: border-box;
+}
+
+.flt-tc-audience-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 193, 7, 0.88);
+  box-shadow: 0 12px 28px rgba(255, 107, 0, 0.22);
+}
+
+.flt-tc-audience-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFE082;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 193, 7, 0.34), rgba(145, 58, 10, 0.72));
+  border: 1.5px solid rgba(255, 193, 7, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 243, 196, 0.3), 0 0 14px rgba(255, 140, 0, 0.25);
+}
+
+.flt-tc-audience-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   SECTION 5: OUR LEARNING APPROACH (5-STEP HORIZONTAL PROCESS)
+   ========================================================================== */
+.flt-tc-approach-section {
+  position: relative;
+  padding: 14px 0 42px;
+}
+
+.flt-tc-approach-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 18px;
+}
+
+.flt-tc-step-item {
+  position: relative;
+  display: flex;
+}
+
+/* Golden Directional Arrow between Steps on Desktop */
+.flt-tc-step-item:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 52%;
+  right: -20px;
+  transform: translateY(-50%);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffc107;
+  text-shadow: 0 0 10px rgba(255, 193, 7, 0.65);
+  pointer-events: none;
+}
+
+.flt-tc-step-card {
+  position: relative;
+  width: 100%;
+  padding: 30px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  border-radius: 18px;
+  border: 1.4px solid rgba(255, 140, 0, 0.54);
+  background: linear-gradient(180deg, rgba(56, 28, 11, 0.88) 0%, rgba(24, 14, 9, 0.94) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 150, 0.14),
+    0 12px 26px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+}
+
+.flt-tc-step-num {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffc107 0%, #ff6b00 100%);
+  color: #160c04;
+  font-size: 0.88rem;
+  font-weight: 800;
+  box-shadow: 0 0 16px rgba(255, 193, 7, 0.6);
+}
+
+.flt-tc-step-icon-box {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffc107;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 160, 0, 0.34), rgba(62, 29, 9, 0.92));
+  border: 1.5px solid rgba(255, 193, 7, 0.72);
+  box-shadow: 0 0 18px rgba(255, 140, 0, 0.38);
+}
+
+.flt-tc-step-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.flt-tc-step-img--circle {
+  transform: scale(1.1);
+}
+
+.flt-tc-step-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   SECTION 6: FINAL TRAINING CTA
+   ========================================================================== */
+.flt-tc-final-cta-section {
+  position: relative;
+  padding: 28px 0 60px;
+}
+
+.flt-tc-final-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 32px;
+}
+
+.flt-tc-final-copy h2 {
+  margin: 0 0 26px;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.flt-tc-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 40px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff6b00 0%, #ff9800 50%, #ffc107 100%);
+  color: #160c04;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow:
+    0 0 34px rgba(255, 140, 0, 0.48),
+    0 12px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, filter 0.24s ease;
+}
+
+.flt-tc-primary-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 44px rgba(255, 193, 7, 0.65),
+    0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.flt-tc-final-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flt-tc-final-svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.58));
+}
+
+.flt-tc-final-img {
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 22px;
+  -webkit-mask-image: radial-gradient(ellipse 82% 80% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 80% at 50% 50%, #000 62%, transparent 100%);
+  filter: drop-shadow(0 18px 36px rgba(255, 140, 0, 0.22));
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1140px) {
+  .flt-tc-skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flt-tc-consulting-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .flt-tc-experiences-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .flt-tc-exp-copy {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .flt-tc-approach-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+
+  .flt-tc-step-item:not(:last-child)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .flt-tc-hero-grid,
+  .flt-tc-final-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-tc-hero-desc {
+    max-width: 640px;
+  }
+
+  .flt-tc-hero-svg,
+  .flt-tc-hero-img,
+  .flt-tc-final-svg,
+  .flt-tc-final-img {
+    max-width: 560px;
+  }
+
+  .flt-tc-final-copy {
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .flt-tc-container {
+    padding: 0 18px;
+  }
+
+  .flt-tc-hero {
+    padding: 24px 0 36px;
+  }
+
+  .flt-tc-skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-tc-skill-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .flt-tc-skill-illus {
+    justify-content: center;
+    height: 110px;
+  }
+
+  .flt-tc-consulting-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flt-tc-audiences-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-tc-approach-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .flt-tc-step-item:not(:last-child)::after {
+    display: block;
+    content: '↓';
+    top: auto;
+    bottom: -24px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .flt-tc-primary-cta {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .flt-tc-section-heading {
+    gap: 10px;
+  }
+
+  .flt-tc-heading-line {
+    max-width: 34px;
+  }
+
+  .flt-tc-consulting-row {
+    grid-template-columns: 1fr;
+  }
+}

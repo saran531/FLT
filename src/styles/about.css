@@ -1,133 +1,177 @@
 /* ==========================================================================
-   Faithandlifetech - About Us Page Stylesheet
-   Theme: Orange (#FF6B00) + Golden Yellow (#FFC107) + Dark (#151515)
+   Faithandlifetech - Redesigned About Us Page Stylesheet
+   Brand Palette:
+   - Primary Orange:   #FF6B00
+   - Secondary Orange: #FF8C00
+   - Golden Yellow:    #FFC107
+   - Light Yellow:     #FFF3C4
+   - Dark Background:  #151515
+   - Main Text:        #222222
+   - Secondary Text:   #666666
+   - White:            #FFFFFF
+   - Warm Background:  #FFFDF8
    ========================================================================== */
 
 .flt-about {
   display: flex;
   flex-direction: column;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--color-light-bg);
 }
 
-/* Base Section Structure */
-.flt-about-section {
+.flt-about-inner {
   position: relative;
-  padding-block: clamp(60px, 8vw, 108px);
-  width: 100%;
+  z-index: 2;
 }
 
-.flt-about-section--subtle {
-  background-color: var(--color-surface-subtle);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.flt-about-section--dark {
-  background-color: var(--color-dark-bg);
-  color: var(--color-white);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.flt-about-header {
-  text-align: center;
-  max-width: 820px;
-  margin-inline: auto;
-  margin-bottom: clamp(40px, 5.5vw, 68px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.flt-about-header--left {
-  text-align: left;
-  align-items: flex-start;
-  margin-inline: 0;
-}
-
-/* Badges */
-.flt-about-badge {
+/* Shared Eyebrow, Kicker, Headings & Body Copy */
+.flt-about-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-light-yellow);
-  border: 1px solid rgba(255, 193, 7, 0.55);
-  color: #8C4700;
+  gap: 10px;
   font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-weight: 750;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-.flt-about-badge--dark {
-  background-color: rgba(255, 193, 7, 0.12);
-  border-color: rgba(255, 193, 7, 0.35);
   color: var(--color-golden-yellow);
 }
 
-.flt-about-badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--gradient-brand);
-  box-shadow: 0 0 8px rgba(255, 107, 0, 0.6);
+.flt-about-eyebrow--light {
+  color: var(--color-primary-orange);
 }
 
-/* Typography Highlights */
-.flt-about-title {
-  font-size: clamp(2rem, 3.4vw, 2.85rem);
-  font-weight: 850;
+.flt-about-eyebrow-line {
+  width: 24px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FF6B00, #FFC107);
+}
+
+.flt-about-kicker {
+  font-size: 0.92rem;
+  font-weight: 750;
+  color: var(--color-primary-orange);
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+
+.flt-about-heading {
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.025em;
   color: var(--color-primary-text);
 }
 
-.flt-about-section--dark .flt-about-title {
+.flt-about-heading--white {
   color: var(--color-white);
 }
 
-.flt-text-orange {
-  color: var(--color-primary-orange);
+.flt-about-heading--accent-bar {
+  position: relative;
+  padding-left: 16px;
 }
 
-.flt-text-yellow {
-  color: #D69E00;
+.flt-about-heading--accent-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FF6B00 0%, #FFC107 100%);
 }
 
-.flt-text-gradient {
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline;
-}
-
-.flt-about-intro-text {
-  font-size: clamp(1rem, 1.25vw, 1.15rem);
+.flt-about-body-p {
+  font-size: clamp(0.92rem, 1vw, 0.99rem);
   color: var(--color-secondary-text);
-  line-height: 1.75;
+  line-height: 1.7;
 }
 
-/* Buttons */
+.flt-about-body-p--strong {
+  color: var(--color-primary-text);
+  font-weight: 600;
+}
+
+.flt-about-dark-p {
+  font-size: clamp(0.92rem, 1vw, 0.98rem);
+  color: #D2CDC5;
+  line-height: 1.68;
+}
+
+.flt-about-dark-p--highlight {
+  color: #FFF3C4;
+  font-weight: 600;
+}
+
+.flt-about-svg-illus {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* High-Resolution Recreated Raster Visuals Matching Redesigned About Reference */
+.flt-about-recreated-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 18px;
+}
+
+.flt-about-recreated-img--story {
+  max-width: 480px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 72%, transparent 100%);
+}
+
+.flt-about-recreated-img--vm {
+  width: auto;
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 16px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 72%, transparent 100%);
+}
+
+.flt-about-recreated-img--feature {
+  max-width: 400px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 72%, transparent 100%);
+}
+
+.flt-about-recreated-img--commitment {
+  max-width: 430px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 72%, transparent 100%);
+}
+
+.flt-about-recreated-img--cta {
+  max-width: 500px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 70%, transparent 100%);
+}
+
+/* Primary Pill Button */
 .flt-about-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 14px 30px;
-  border-radius: var(--radius-sm);
-  background: var(--gradient-brand);
+  padding: 13px 28px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #FF6B00 0%, #FF8C00 60%, #FFB300 100%);
   color: var(--color-white);
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   border: none;
   cursor: pointer;
-  box-shadow: var(--shadow-cta);
+  box-shadow: 0 8px 22px rgba(255, 107, 0, 0.3);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
   white-space: nowrap;
 }
@@ -135,84 +179,118 @@
 .flt-about-btn-primary:hover {
   transform: translateY(-2px);
   filter: brightness(1.05);
-  box-shadow: 0 10px 24px rgba(255, 107, 0, 0.36);
+  box-shadow: 0 12px 28px rgba(255, 107, 0, 0.42);
   color: var(--color-white);
 }
 
+.flt-about-btn-primary:focus-visible {
+  outline: 2px solid var(--color-golden-yellow);
+  outline-offset: 3px;
+}
+
 /* ==========================================================================
-   SECTION 01 – ABOUT HERO
+   SECTION 1 – ABOUT US HERO (Dark Background + Wall-Breaking Intro Support)
    ========================================================================== */
 .flt-about-hero {
   position: relative;
-  padding-block: clamp(56px, 7.5vw, 96px);
-  background: radial-gradient(circle at 85% 20%, rgba(255, 193, 7, 0.14) 0%, transparent 50%),
-              radial-gradient(circle at 10% 70%, rgba(255, 107, 0, 0.09) 0%, transparent 45%),
-              var(--color-light-bg);
-  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-dark-bg);
+  color: var(--color-white);
+  padding-block: clamp(54px, 7vw, 94px);
+  border-bottom: 1px solid rgba(255, 193, 7, 0.14);
   overflow: hidden;
+}
+
+.flt-about-hero-ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 76% 48%, rgba(255, 107, 0, 0.24) 0%, rgba(255, 140, 0, 0.09) 40%, transparent 68%),
+    radial-gradient(circle at 12% 20%, rgba(255, 193, 7, 0.08) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .flt-about-hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  gap: clamp(40px, 5.5vw, 68px);
+  gap: clamp(32px, 4.5vw, 56px);
 }
 
 .flt-about-hero-content {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
 }
 
 .flt-about-hero-headline {
-  font-size: clamp(2.35rem, 4.2vw, 3.75rem);
-  font-weight: 850;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  color: var(--color-primary-text);
+  font-size: clamp(2.15rem, 3.8vw, 3.45rem);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -0.03em;
+  color: var(--color-white);
+}
+
+/* While wall veil is active before dissolve, keep emerging letters high-contrast dark,
+   then transition smoothly to white once heroContent dissolves the wall onto dark bg. */
+.flt-about-hero--wall-active:not(.flt-about-hero--revealed)
+  .flt-about-hero-headline
+  .flt-cw-char:not(.flt-cw-tone--gradient) {
+  color: #222222;
+}
+
+.flt-about-hero--revealed
+  .flt-about-hero-headline
+  .flt-cw-char:not(.flt-cw-tone--gradient) {
+  color: #FFFFFF;
+  transition: color 0.65s ease;
+}
+
+.flt-about-hero-headline .flt-cw-tone--gradient,
+.flt-about-story-section .flt-cw-tone--gradient,
+.flt-about-cta-section .flt-cw-tone--gradient {
+  background: linear-gradient(135deg, #FF7A00 0%, #FFB300 55%, #FFD54F 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .flt-about-hero-lead {
-  font-size: clamp(1.1rem, 1.3vw, 1.22rem);
+  font-size: clamp(0.98rem, 1.18vw, 1.1rem);
   font-weight: 500;
-  color: var(--color-primary-text);
-  line-height: 1.68;
+  color: #E8E2D8;
+  line-height: 1.66;
+  max-width: 56ch;
 }
 
 .flt-about-hero-body {
-  font-size: 1.02rem;
-  color: var(--color-secondary-text);
-  line-height: 1.76;
+  font-size: clamp(0.92rem, 1.04vw, 0.98rem);
+  color: #BDB7AE;
+  line-height: 1.72;
+  max-width: 56ch;
 }
 
 .flt-about-hero-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-border);
+  gap: 10px 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .flt-about-pill-item {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  font-size: 0.85rem;
+  gap: 7px;
+  font-size: 0.84rem;
   font-weight: 600;
-  color: var(--color-primary-text);
-  box-shadow: 0 2px 6px rgba(21, 21, 21, 0.04);
+  color: #E2DCD3;
 }
 
 .flt-about-pill-icon {
-  color: var(--color-primary-orange);
+  color: var(--color-golden-yellow);
+  flex-shrink: 0;
 }
 
-/* Hero Technology Visual Composition */
 .flt-about-hero-visual-wrapper {
   position: relative;
   display: flex;
@@ -220,963 +298,812 @@
   justify-content: center;
 }
 
-.flt-about-hero-visual-box {
-  position: relative;
-  width: 100%;
-  max-width: 480px;
-  aspect-ratio: 1 / 1;
-  border-radius: 28px;
-  background: linear-gradient(145deg, #FFFFFF 0%, #FFF8EC 100%);
-  border: 1.5px solid var(--color-border);
-  box-shadow: 0 24px 50px rgba(255, 107, 0, 0.12), 0 8px 24px rgba(21, 21, 21, 0.04);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  overflow: hidden;
-}
-
-.flt-about-hero-glow {
+.flt-about-hero-visual-glow {
   position: absolute;
-  width: 300px;
-  height: 300px;
+  width: 84%;
+  height: 84%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 107, 0, 0.22) 0%, rgba(255, 193, 7, 0.12) 50%, transparent 75%);
-  filter: blur(34px);
+  background: radial-gradient(circle, rgba(255, 107, 0, 0.28) 0%, rgba(255, 193, 7, 0.14) 48%, transparent 74%);
+  filter: blur(40px);
   pointer-events: none;
-  animation: flt-about-pulse 6s ease-in-out infinite alternate;
+  z-index: 0;
 }
 
-@keyframes flt-about-pulse {
-  0% { transform: scale(0.92); opacity: 0.7; }
-  100% { transform: scale(1.12); opacity: 1; }
-}
-
-.flt-about-hero-orbit-canvas {
+.flt-about-hero-img {
   position: relative;
+  z-index: 1;
   width: 100%;
-  height: 100%;
+  max-width: 520px;
+  height: auto;
+  border-radius: 24px;
+  object-fit: contain;
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 66%, transparent 100%);
 }
-
-.flt-about-center-badge {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: var(--gradient-brand);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-white);
-  box-shadow: 0 0 35px rgba(255, 107, 0, 0.45);
-  z-index: 3;
-  text-align: center;
-}
-
-.flt-about-center-badge span {
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-top: 4px;
-}
-
-.flt-about-orbit-card {
-  position: absolute;
-  background: var(--color-white);
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  padding: 8px 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--color-primary-text);
-  box-shadow: 0 6px 18px rgba(21, 21, 21, 0.08);
-  z-index: 4;
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
-}
-
-.flt-about-orbit-card:hover {
-  transform: scale(1.06);
-  border-color: var(--color-primary-orange);
-}
-
-.flt-about-orbit-card--1 { top: 8%; left: 50%; transform: translateX(-50%); }
-.flt-about-orbit-card--2 { top: 32%; right: 4%; }
-.flt-about-orbit-card--3 { bottom: 12%; right: 10%; }
-.flt-about-orbit-card--4 { bottom: 12%; left: 10%; }
-.flt-about-orbit-card--5 { top: 32%; left: 4%; }
 
 /* ==========================================================================
-   SECTION 02 – WHO WE ARE
+   SECTION 2 – PARTNER IN YOUR DIGITAL & BUSINESS GROWTH JOURNEY
    ========================================================================== */
-.flt-who-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: center;
-  gap: clamp(40px, 6vw, 72px);
-}
-
-.flt-who-content {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.flt-who-p {
-  font-size: 1.05rem;
-  color: var(--color-secondary-text);
-  line-height: 1.78;
-}
-
-.flt-who-quote {
-  padding: 16px 22px;
-  border-left: 4px solid var(--color-primary-orange);
-  background-color: var(--color-surface-subtle);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--color-primary-text);
-  line-height: 1.6;
-}
-
-.flt-who-visual-card {
-  background: var(--color-white);
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: clamp(24px, 3.5vw, 36px);
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.flt-who-visual-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 14px;
+.flt-about-partner-section {
+  position: relative;
+  background-color: #FFFDF8;
+  padding-block: clamp(56px, 6.5vw, 92px);
+  overflow: hidden;
   border-bottom: 1px solid var(--color-border);
 }
 
-.flt-who-visual-title {
-  font-size: 1.05rem;
-  font-weight: 750;
-  color: var(--color-primary-text);
+.flt-about-light-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 65% at 24% 50%, rgba(255, 193, 7, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 55% at 88% 20%, rgba(255, 107, 0, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
 }
 
-.flt-who-caps-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.flt-who-cap-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  background: var(--color-light-bg);
-  border: 1px solid var(--color-border);
-  transition: all var(--transition-fast);
-}
-
-.flt-who-cap-item:hover {
-  background: var(--color-surface-subtle);
-  border-color: var(--color-primary-orange);
-  transform: translateX(4px);
-  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.08);
-}
-
-.flt-who-cap-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: var(--color-light-yellow);
-  color: var(--color-primary-orange);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.flt-who-cap-text {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--color-primary-text);
-}
-
-/* ==========================================================================
-   SECTION 03 – OUR STORY
-   ========================================================================== */
-.flt-story-grid {
+.flt-about-partner-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(32px, 4vw, 48px);
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 60px);
 }
 
-.flt-story-text-block {
-  max-width: 860px;
+.flt-about-globe-hub {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  min-height: 360px;
   margin-inline: auto;
   display: flex;
-  flex-direction: column;
-  gap: 20px;
-  text-align: center;
-}
-
-.flt-story-p {
-  font-size: 1.08rem;
-  color: var(--color-secondary-text);
-  line-height: 1.8;
-}
-
-.flt-story-pillars-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(20px, 3vw, 32px);
-  margin-top: 16px;
-}
-
-.flt-story-pillar-card {
-  background: var(--color-white);
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 32px 24px;
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 16px;
-  box-shadow: var(--shadow-sm);
-  position: relative;
-  overflow: hidden;
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  justify-content: center;
 }
 
-.flt-story-pillar-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--gradient-brand);
-  opacity: 0;
-  transition: opacity var(--transition-fast);
-}
-
-.flt-story-pillar-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--color-primary-orange);
-  box-shadow: 0 16px 36px rgba(255, 107, 0, 0.12);
-}
-
-.flt-story-pillar-card:hover::before {
-  opacity: 1;
-}
-
-.flt-story-pillar-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, var(--color-light-yellow) 0%, #FFE699 100%);
-  color: var(--color-primary-orange);
+.flt-about-globe-center {
+  width: 240px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.12);
+  z-index: 1;
 }
 
-.flt-story-pillar-title {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: var(--color-primary-text);
+.flt-about-globe-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
 }
 
-.flt-story-pillar-tagline {
-  font-size: 0.92rem;
-  color: var(--color-secondary-text);
-  line-height: 1.6;
-}
-
-/* ==========================================================================
-   SECTIONS 04 & 05 – VISION & MISSION
-   ========================================================================== */
-.flt-vm-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: clamp(24px, 3.5vw, 40px);
-}
-
-.flt-vm-card {
-  background: var(--color-white);
-  border: 1.5px solid var(--color-border);
-  border-radius: 20px;
-  padding: clamp(32px, 4vw, 44px);
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  box-shadow: var(--shadow-sm);
-  position: relative;
-  overflow: hidden;
-  transition: all var(--transition-base);
-}
-
-.flt-vm-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--color-primary-orange);
-  box-shadow: 0 20px 42px rgba(255, 107, 0, 0.14);
-}
-
-.flt-vm-card--vision::after {
-  content: '';
+.flt-about-cap-chip {
   position: absolute;
-  top: -60px;
-  right: -60px;
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 193, 7, 0.22) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.flt-vm-card--mission::after {
-  content: '';
-  position: absolute;
-  top: -60px;
-  right: -60px;
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 107, 0, 0.22) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.flt-vm-card-top {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.flt-vm-icon-box {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-primary-orange);
-  background: var(--color-light-yellow);
-  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.1);
-}
-
-.flt-vm-card-title {
-  font-size: 1.6rem;
-  font-weight: 850;
-  color: var(--color-primary-text);
-  letter-spacing: -0.02em;
-}
-
-.flt-vm-card-text {
-  font-size: 1.08rem;
-  color: var(--color-secondary-text);
-  line-height: 1.78;
-}
-
-.flt-vm-card-text strong {
-  color: var(--color-primary-text);
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   SECTION 06 – OUR CORE VALUES
-   ========================================================================== */
-.flt-values-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(20px, 2.5vw, 30px);
-}
-
-.flt-value-card {
-  background: var(--color-white);
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: clamp(24px, 2.5vw, 32px);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  box-shadow: var(--shadow-sm);
-  position: relative;
-  transition: all var(--transition-base);
-}
-
-.flt-value-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--color-golden-yellow);
-  box-shadow: 0 14px 32px rgba(255, 193, 7, 0.16);
-}
-
-.flt-value-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.flt-value-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: var(--color-light-yellow);
-  color: var(--color-primary-orange);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform var(--transition-fast);
-}
-
-.flt-value-card:hover .flt-value-icon {
-  transform: scale(1.1) rotate(4deg);
-}
-
-.flt-value-num {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: var(--color-primary-orange);
-  background-color: var(--color-orange-soft);
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-orange-border);
-}
-
-.flt-value-title {
-  font-size: 1.25rem;
-  font-weight: 750;
-  color: var(--color-primary-text);
-}
-
-.flt-value-desc {
-  font-size: 0.95rem;
-  color: var(--color-secondary-text);
-  line-height: 1.68;
-}
-
-/* ==========================================================================
-   SECTION 07 – OUR PHILOSOPHY (Dark Section)
-   ========================================================================== */
-.flt-philo-section {
-  background-color: var(--color-dark-bg);
-  position: relative;
-  overflow: hidden;
-}
-
-.flt-philo-section::before {
-  content: '';
-  position: absolute;
-  top: -15%;
-  right: -10%;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 107, 0, 0.18) 0%, transparent 70%);
-  filter: blur(60px);
-  pointer-events: none;
-}
-
-.flt-philo-section::after {
-  content: '';
-  position: absolute;
-  bottom: -15%;
-  left: -10%;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 193, 7, 0.14) 0%, transparent 70%);
-  filter: blur(60px);
-  pointer-events: none;
-}
-
-.flt-philo-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: center;
-  gap: clamp(40px, 6vw, 72px);
-  position: relative;
   z-index: 2;
-}
-
-.flt-philo-content {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.flt-philo-lead {
-  font-size: 1.18rem;
-  font-weight: 600;
-  color: var(--color-white);
-  line-height: 1.65;
-}
-
-.flt-philo-p {
-  font-size: 1.05rem;
-  color: #C0C0C0;
-  line-height: 1.76;
-}
-
-.flt-philo-quote-box {
-  padding: 20px 24px;
-  border-left: 4px solid var(--color-golden-yellow);
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--color-white);
-  line-height: 1.65;
-}
-
-.flt-philo-visual-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  padding: clamp(28px, 4vw, 40px);
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  backdrop-filter: blur(8px);
-}
-
-.flt-philo-equation-item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 18px;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.flt-philo-eq-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(255, 107, 0, 0.25) 0%, rgba(255, 193, 7, 0.25) 100%);
-  color: var(--color-golden-yellow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.flt-philo-eq-title {
-  font-size: 1.02rem;
-  font-weight: 750;
-  color: var(--color-white);
-}
-
-.flt-philo-eq-desc {
-  font-size: 0.85rem;
-  color: #A0A0A0;
-}
-
-/* ==========================================================================
-   SECTION 08 – FOUNDER PROFILE
-   ========================================================================== */
-.flt-founder-grid {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  align-items: flex-start;
-  gap: clamp(40px, 6vw, 72px);
-}
-
-.flt-founder-card-side {
-  background: var(--color-white);
-  border: 1.5px solid var(--color-border);
-  border-radius: 24px;
-  padding: clamp(28px, 3.5vw, 40px);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 140, 0, 0.25);
+  border-radius: 14px;
+  padding: 10px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 5px;
+  min-width: 104px;
+  max-width: 136px;
   text-align: center;
-  gap: 20px;
-  box-shadow: var(--shadow-sm);
-  position: relative;
-  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(21, 21, 21, 0.08);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.flt-founder-card-side::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--gradient-brand);
+.flt-about-cap-chip:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary-orange);
+  box-shadow: 0 14px 30px rgba(255, 107, 0, 0.16);
 }
 
-.flt-founder-avatar-placeholder {
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #FFF3C4 0%, #FFE082 50%, #FFB74D 100%);
-  border: 4px solid var(--color-white);
-  box-shadow: 0 8px 24px rgba(255, 107, 0, 0.2);
+.flt-about-cap-chip-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #FFF3C4 0%, #FFE0A3 100%);
+  color: var(--color-primary-orange);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #8C4700;
-  font-weight: 800;
 }
 
-.flt-founder-initials {
-  font-size: 2.2rem;
-  letter-spacing: -0.03em;
-  color: var(--color-primary-orange);
-}
-
-.flt-founder-name {
-  font-size: 1.6rem;
-  font-weight: 850;
+.flt-about-cap-chip-label {
+  font-size: 0.76rem;
+  font-weight: 700;
   color: var(--color-primary-text);
   line-height: 1.25;
 }
 
-.flt-founder-designation {
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--color-primary-orange);
-  background: var(--color-orange-soft);
-  border: 1px solid var(--color-orange-border);
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
+.flt-about-cap-chip--top {
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-.flt-founder-bio-side {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.flt-about-cap-chip--top:hover {
+  transform: translateX(-50%) translateY(-3px);
 }
 
-.flt-founder-p {
-  font-size: 1.02rem;
-  color: var(--color-secondary-text);
-  line-height: 1.76;
+.flt-about-cap-chip--upper-left {
+  top: 66px;
+  left: 6px;
 }
 
-.flt-founder-highlights-box {
-  margin-top: 10px;
-  background: var(--color-white);
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 24px;
+.flt-about-cap-chip--upper-right {
+  top: 66px;
+  right: 6px;
+}
+
+.flt-about-cap-chip--lower-left {
+  bottom: 22px;
+  left: 6px;
+}
+
+.flt-about-cap-chip--lower-right {
+  bottom: 22px;
+  right: 6px;
+}
+
+.flt-about-partner-content {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.flt-founder-highlights-title {
-  font-size: 1.05rem;
-  font-weight: 750;
-  color: var(--color-primary-text);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.flt-founder-highlight-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 0.92rem;
-  color: var(--color-secondary-text);
-  line-height: 1.6;
-}
-
-.flt-founder-check-icon {
-  color: var(--color-primary-orange);
-  margin-top: 2px;
-  flex-shrink: 0;
-}
-
 /* ==========================================================================
-   SECTION 09 – OUR COMMITMENT
+   SECTION 3 – OUR STORY (Dark Section)
    ========================================================================== */
-.flt-commit-box {
-  background: linear-gradient(145deg, #FFFFFF 0%, #FFF8EC 100%);
-  border: 1.5px solid var(--color-border);
-  border-radius: 28px;
-  padding: clamp(36px, 6vw, 68px);
-  box-shadow: var(--shadow-sm);
+.flt-about-story-section {
+  position: relative;
+  background-color: var(--color-dark-bg);
+  color: var(--color-white);
+  padding-block: clamp(60px, 7vw, 96px);
+  overflow: hidden;
+}
+
+.flt-about-dark-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 50%, rgba(255, 140, 0, 0.22) 0%, rgba(255, 107, 0, 0.08) 42%, transparent 70%),
+    radial-gradient(circle at 14% 80%, rgba(255, 193, 7, 0.12) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flt-about-dark-glow--center {
+  background:
+    radial-gradient(circle at 58% 50%, rgba(255, 140, 0, 0.24) 0%, rgba(255, 107, 0, 0.08) 40%, transparent 68%),
+    radial-gradient(circle at 12% 85%, rgba(255, 193, 7, 0.14) 0%, transparent 45%);
+}
+
+.flt-about-story-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 0.95fr 1.1fr 1.05fr;
   align-items: center;
-  gap: clamp(36px, 5vw, 64px);
+  gap: clamp(24px, 3vw, 40px);
 }
 
-.flt-commit-content {
+.flt-about-story-left {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 14px;
 }
 
-.flt-commit-p {
-  font-size: 1.08rem;
-  color: var(--color-secondary-text);
-  line-height: 1.8;
-}
-
-.flt-commit-quote-accent {
-  font-size: 1.15rem;
-  font-weight: 750;
-  color: var(--color-primary-text);
-  border-left: 4px solid var(--color-primary-orange);
-  padding-left: 18px;
-  margin-top: 4px;
-}
-
-.flt-commit-visual-card {
-  background: var(--color-white);
-  border: 1.5px solid var(--color-border);
-  border-radius: 20px;
-  padding: clamp(24px, 3.5vw, 36px);
-  box-shadow: var(--shadow-sm);
+.flt-about-story-copy {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
 }
 
-.flt-commit-visual-stat {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  background: var(--color-light-bg);
-  border: 1px solid var(--color-border);
-}
-
-.flt-commit-stat-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--color-light-yellow);
-  color: var(--color-primary-orange);
+.flt-about-story-media {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
 }
 
-.flt-commit-stat-text {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--color-primary-text);
-}
-
-/* ==========================================================================
-   SECTION 10 – FINAL CTA
-   ========================================================================== */
-.flt-about-final-cta-section {
-  position: relative;
-  background-color: var(--color-dark-bg);
-  padding-block: clamp(72px, 9vw, 120px);
-  overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.flt-about-final-cta-mesh {
-  position: absolute;
-  inset: 0;
-  background: 
-    radial-gradient(circle at 20% 40%, rgba(255, 107, 0, 0.24) 0%, transparent 55%),
-    radial-gradient(circle at 80% 60%, rgba(255, 193, 7, 0.18) 0%, transparent 55%);
-  pointer-events: none;
-}
-
-.flt-about-final-cta-box {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  max-width: 800px;
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 26px;
-}
-
-.flt-about-final-cta-title {
-  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
-  font-weight: 850;
-  line-height: 1.18;
-  letter-spacing: -0.03em;
-  color: var(--color-white);
-}
-
-/* ==========================================================================
-   SUBPAGE NAVIGATION & BREADCRUMBS
-   ========================================================================== */
-.flt-about-breadcrumbs {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.88rem;
-  color: var(--color-secondary-text);
-  margin-bottom: 24px;
-  flex-wrap: wrap;
-}
-
-.flt-about-breadcrumbs a {
-  color: var(--color-secondary-text);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-.flt-about-breadcrumbs a:hover {
-  color: var(--color-primary-orange);
-}
-
-.flt-about-breadcrumbs span {
-  color: var(--color-primary-orange);
-  font-weight: 600;
-}
-
-.flt-about-subpage-hero {
-  position: relative;
-  padding-block: clamp(48px, 6vw, 84px);
-  background: radial-gradient(circle at 85% 20%, rgba(255, 193, 7, 0.12) 0%, transparent 50%),
-              radial-gradient(circle at 10% 70%, rgba(255, 107, 0, 0.08) 0%, transparent 45%),
-              var(--color-light-bg);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.flt-about-subpage-hero-content {
-  max-width: 860px;
-  display: flex;
-  flex-direction: column;
+.flt-story-pillars-strip {
+  margin-top: clamp(28px, 3.5vw, 40px);
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 193, 7, 0.16);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
-.flt-about-subnav-section {
-  padding-block: clamp(48px, 6vw, 76px);
-  background-color: var(--color-surface-subtle);
+.flt-story-pillar-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 193, 7, 0.22);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.84rem;
+  color: #D2CDC5;
+  line-height: 1.5;
+}
+
+.flt-story-pillar-pill strong {
+  color: var(--color-golden-yellow);
+}
+
+.flt-story-pillar-pill-icon {
+  color: var(--color-primary-orange);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   SECTION 4 – OUR VISION AND OUR MISSION (Two Equal Side-by-Side Panels)
+   ========================================================================== */
+.flt-about-vm-section {
+  position: relative;
+  background-color: #FFF5E9;
+  padding-block: clamp(52px, 6vw, 84px);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
 
-.flt-about-subnav-grid {
+.flt-about-vm-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(16px, 2vw, 24px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.8vw, 32px);
 }
 
-.flt-about-subnav-card {
-  background: var(--color-white);
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 24px;
+.flt-about-vm-panel {
+  height: 100%;
+  background: linear-gradient(145deg, #FFFFFF 0%, #FFF9F0 100%);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: clamp(24px, 3vw, 34px);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 10px 28px rgba(21, 21, 21, 0.05);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.flt-about-vm-panel:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 140, 0, 0.45);
+  box-shadow: 0 16px 36px rgba(255, 107, 0, 0.12);
+}
+
+.flt-about-vm-panel-content {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  text-decoration: none;
-  transition: all var(--transition-base);
-  box-shadow: var(--shadow-sm);
+  gap: 12px;
 }
 
-.flt-about-subnav-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-primary-orange);
-  box-shadow: 0 14px 28px rgba(255, 107, 0, 0.14);
+.flt-about-vm-title {
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 800;
+  color: var(--color-primary-text);
+  line-height: 1.25;
 }
 
-.flt-about-subnav-card.active {
-  border-color: var(--color-primary-orange);
-  background: #FFFDF8;
-}
-
-.flt-about-subnav-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.flt-about-subnav-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--color-light-yellow);
-  color: var(--color-primary-orange);
+.flt-about-vm-panel-art {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.flt-about-subnav-title {
-  font-size: 1.15rem;
+.flt-about-vm-svg {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   SECTION 5 – OUR CORE VALUES (Dark Hub-and-Spoke)
+   ========================================================================== */
+.flt-about-values-section {
+  position: relative;
+  background-color: var(--color-dark-bg);
+  color: var(--color-white);
+  padding-block: clamp(64px, 7.5vw, 100px);
+  overflow: hidden;
+}
+
+.flt-about-values-layout {
+  display: grid;
+  grid-template-columns: 235px 1fr;
+  align-items: center;
+  gap: clamp(28px, 3.5vw, 44px);
+}
+
+.flt-about-values-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.flt-about-values-hub {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 215px 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.flt-about-values-connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.flt-about-values-col {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.flt-about-values-core {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flt-about-values-core-glow {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 140, 0, 0.35) 0%, rgba(255, 193, 7, 0.14) 50%, transparent 72%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.flt-about-values-core-img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 62%, transparent 98%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 62%, transparent 98%);
+}
+
+.flt-about-value-pill {
+  background: linear-gradient(145deg, rgba(38, 30, 22, 0.88) 0%, rgba(23, 21, 19, 0.92) 100%);
+  border: 1px solid rgba(255, 193, 7, 0.32);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.flt-about-value-pill:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 193, 7, 0.65);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 20px rgba(255, 107, 0, 0.22);
+}
+
+.flt-about-value-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6B00 0%, #FFC107 100%);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 14px rgba(255, 140, 0, 0.42);
+}
+
+.flt-about-value-title {
+  font-size: 0.96rem;
   font-weight: 750;
+  color: var(--color-white);
+  margin-bottom: 3px;
+}
+
+.flt-about-value-desc {
+  font-size: 0.81rem;
+  color: #C7C2BA;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   SECTIONS 6 & 8 – THREE-COLUMN LIGHT SECTIONS (Philosophy & Commitment)
+   ========================================================================== */
+.flt-about-philo-section {
+  position: relative;
+  background-color: #FFF9F0;
+  padding-block: clamp(56px, 6.5vw, 88px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.flt-about-commit-section {
+  position: relative;
+  background-color: #FFFDF8;
+  padding-block: clamp(56px, 6.5vw, 88px);
+}
+
+.flt-about-three-col {
+  display: grid;
+  grid-template-columns: 0.95fr 1fr 1.05fr;
+  align-items: center;
+  gap: clamp(24px, 3.5vw, 44px);
+}
+
+.flt-about-three-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flt-about-three-col-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flt-about-three-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   SECTION 7 – FOUNDER PROFILE
+   ========================================================================== */
+.flt-about-founder-section {
+  position: relative;
+  background-color: #FFF2E2;
+  padding-block: clamp(56px, 6.5vw, 90px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.flt-about-founder-layout {
+  display: grid;
+  grid-template-columns: 0.82fr 0.72fr 1.2fr 1fr;
+  align-items: start;
+  gap: clamp(20px, 2.5vw, 32px);
+}
+
+.flt-about-founder-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flt-about-founder-photo-col {
+  display: flex;
+  justify-content: center;
+}
+
+.flt-founder-photo-frame {
+  position: relative;
+  width: 100%;
+  max-width: 210px;
+}
+
+.flt-founder-photo-accent {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 56%;
+  height: 56%;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #FF6B00 0%, #FFC107 100%);
+  z-index: 0;
+}
+
+.flt-founder-photo-card {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 4 / 4.6;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF7EA 100%);
+  border: 1.5px solid #EBD4B4;
+  border-radius: 20px;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  box-shadow: 0 12px 28px rgba(21, 21, 21, 0.08);
+}
+
+.flt-founder-photo-icon-ring {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 2px solid #C89B6C;
+  color: #8C6239;
+  background: rgba(255, 243, 196, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flt-founder-photo-label {
+  font-size: 0.92rem;
+  font-weight: 700;
   color: var(--color-primary-text);
 }
 
-.flt-about-subnav-desc {
-  font-size: 0.88rem;
+.flt-founder-photo-sub {
+  font-size: 0.78rem;
   color: var(--color-secondary-text);
-  line-height: 1.55;
 }
 
-.flt-about-subnav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.88rem;
+.flt-about-founder-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flt-founder-identity {
+  margin-bottom: 4px;
+}
+
+.flt-founder-name {
+  font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+  font-weight: 800;
+  color: #D95300;
+  line-height: 1.25;
+}
+
+.flt-founder-designation {
+  font-size: 0.92rem;
   font-weight: 700;
+  color: var(--color-primary-text);
+}
+
+.flt-founder-highlights-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 10px 26px rgba(21, 21, 21, 0.05);
+}
+
+.flt-founder-highlights-heading {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-primary-text);
+  margin-bottom: 14px;
+}
+
+.flt-founder-highlights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flt-founder-highlight-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary-text);
+  line-height: 1.4;
+}
+
+.flt-founder-check-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6B00 0%, #FFC107 100%);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.flt-founder-affiliations-bar {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(228, 210, 180, 0.8);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.flt-founder-affiliation-pill {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 550;
+  color: var(--color-primary-text);
+  line-height: 1.45;
+}
+
+.flt-founder-affiliation-icon {
   color: var(--color-primary-orange);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   SECTION 9 – FINAL CTA (Dark Section with Digital Handshake)
+   ========================================================================== */
+.flt-about-cta-section {
+  position: relative;
+  background-color: var(--color-dark-bg);
+  color: var(--color-white);
+  padding-block: clamp(56px, 6.5vw, 90px);
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 193, 7, 0.14);
+}
+
+.flt-about-cta-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 74% 50%, rgba(255, 140, 0, 0.24) 0%, rgba(255, 107, 0, 0.08) 42%, transparent 68%),
+    radial-gradient(circle at 15% 40%, rgba(255, 107, 0, 0.14) 0%, transparent 52%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flt-about-cta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 56px);
+}
+
+.flt-about-cta-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.flt-about-cta-title {
+  font-size: clamp(2rem, 3.5vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: var(--color-white);
+}
+
+.flt-about-cta-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
-@media (max-width: 1024px) {
-  .flt-about-subnav-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 1180px) {
+  .flt-about-founder-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
   }
 
-  .flt-about-hero-grid,
-  .flt-who-grid,
-  .flt-philo-grid,
-  .flt-founder-grid,
-  .flt-commit-box {
+  .flt-about-founder-photo-col {
+    justify-content: flex-start;
+  }
+
+  .flt-about-values-layout {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
   }
 
-  .flt-story-pillars-row,
-  .flt-values-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .flt-about-values-intro {
+    max-width: 640px;
   }
 
-  .flt-vm-grid {
+  .flt-about-story-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .flt-about-story-media {
+    grid-column: 1 / span 2;
+    max-width: 480px;
+    margin-inline: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .flt-about-hero-grid,
+  .flt-about-partner-grid,
+  .flt-about-vm-grid,
+  .flt-about-three-col,
+  .flt-about-cta-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .flt-about-values-hub {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flt-about-values-connectors {
+    display: none;
+  }
+
+  .flt-about-values-core {
+    grid-column: 1 / span 2;
+    order: -1;
+    margin-bottom: 8px;
+  }
+
+  .flt-story-pillars-strip,
+  .flt-founder-affiliations-bar {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 768px) {
-  .flt-story-pillars-row,
-  .flt-values-grid,
-  .flt-about-subnav-grid {
+  .flt-about-story-grid,
+  .flt-about-founder-layout,
+  .flt-about-values-hub {
     grid-template-columns: 1fr;
   }
 
-  .flt-about-hero-visual-box {
-    max-width: 380px;
+  .flt-about-story-media,
+  .flt-about-values-core {
+    grid-column: auto;
+  }
+
+  .flt-about-vm-panel {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .flt-about-recreated-img--vm {
+    width: 100%;
+    max-width: 280px;
+    max-height: none;
+    margin-inline: auto;
+  }
+
+  .flt-about-globe-hub {
+    min-height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .flt-about-globe-center {
+    width: 100%;
+    max-width: 210px;
+    margin-bottom: 8px;
+  }
+
+  .flt-about-cap-chip {
+    position: static;
+    transform: none !important;
+    min-width: 130px;
+    flex: 1 1 130px;
+  }
+
+  .flt-about-cta-left {
+    align-items: stretch;
   }
 
   .flt-about-btn-primary {
@@ -1184,17 +1111,11 @@
   }
 }
 
-/* Accessibility: prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
-  .flt-about-hero-glow {
-    animation: none;
-  }
-  .flt-about-orbit-card,
-  .flt-story-pillar-card,
-  .flt-vm-card,
-  .flt-value-card,
-  .flt-who-cap-item {
+  .flt-about-vm-panel,
+  .flt-about-value-pill,
+  .flt-about-cap-chip,
+  .flt-about-btn-primary {
     transition: none;
   }
 }
-

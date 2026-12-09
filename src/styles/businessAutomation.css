@@ -1,0 +1,660 @@
+/* ==========================================================================
+   BUSINESS AUTOMATION PAGE (ISOLATED STYLES)
+   Brand Palette: #FF6B00, #FF8C00, #FFC107, #FFF3C4, #151515, #24130D
+   ========================================================================== */
+
+.flt-ba-page {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 75% 42% at 72% 10%, rgba(255, 140, 0, 0.24) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 45% at 50% 48%, rgba(255, 107, 0, 0.14) 0%, transparent 68%),
+    radial-gradient(ellipse 84% 38% at 50% 94%, rgba(255, 140, 0, 0.26) 0%, transparent 64%),
+    linear-gradient(180deg, #13110f 0%, #1d120c 38%, #15110e 72%, #1d1009 100%);
+  color: #ffffff;
+  overflow-x: hidden;
+  padding-top: 84px;
+}
+
+.flt-ba-universe-bg {
+  position: fixed !important;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.56;
+}
+
+.flt-ba-glow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(88px);
+}
+
+.flt-ba-glow--top {
+  top: 32px;
+  left: 68%;
+  width: 600px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(255, 165, 20, 0.24) 0%, rgba(255, 107, 0, 0.06) 58%, transparent 76%);
+}
+
+.flt-ba-glow--mid {
+  top: 48%;
+  width: 660px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(255, 140, 0, 0.14) 0%, transparent 72%);
+}
+
+.flt-ba-glow--bottom {
+  bottom: 0;
+  width: 840px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(255, 130, 0, 0.28) 0%, transparent 74%);
+}
+
+.flt-ba-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+  box-sizing: border-box;
+}
+
+.flt-ba-gold-text {
+  background: linear-gradient(135deg, #ffc107 0%, #ff9800 58%, #ff6b00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==========================================================================
+   SECTION 1: HERO
+   ========================================================================== */
+.flt-ba-hero {
+  position: relative;
+  padding: 36px 0 46px;
+}
+
+.flt-ba-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: 30px;
+}
+
+.flt-ba-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f3ede5;
+  margin-bottom: 16px;
+}
+
+.flt-ba-eyebrow-bar {
+  display: inline-block;
+  width: 30px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffc107, #ff6b00);
+  box-shadow: 0 0 10px rgba(255, 193, 7, 0.65);
+}
+
+.flt-ba-hero-title {
+  margin: 0 0 22px;
+  font-size: clamp(2.2rem, 3.9vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.09;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.flt-ba-hero-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 440px;
+}
+
+.flt-ba-hero-desc p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: #e5e5e5;
+}
+
+.flt-ba-hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flt-ba-hero-svg {
+  width: 100%;
+  max-width: 630px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.58));
+}
+
+.flt-ba-wave-divider {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 72px;
+  margin-top: 4px;
+  pointer-events: none;
+}
+
+.flt-ba-wave-divider svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.flt-ba-wave-divider--subtle {
+  height: 58px;
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   SECTION 2: OUR BUSINESS AUTOMATION SERVICES (2x4 GRID)
+   ========================================================================== */
+.flt-ba-services-section {
+  position: relative;
+  padding: 10px 0 38px;
+}
+
+.flt-ba-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.flt-ba-section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.65vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.flt-ba-heading-line {
+  flex: 1;
+  max-width: 84px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #ffc107 52%, #ff6b00 100%);
+  opacity: 0.85;
+}
+
+.flt-ba-section-heading .flt-ba-heading-line:last-child {
+  background: linear-gradient(90deg, #ff6b00 0%, #ffc107 48%, transparent 100%);
+}
+
+.flt-ba-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.flt-ba-grid-item {
+  display: flex;
+}
+
+.flt-ba-tilt-wrap {
+  width: 100%;
+  display: flex;
+}
+
+.flt-ba-service-card {
+  position: relative;
+  width: 100%;
+  min-height: 146px;
+  padding: 18px 20px 18px 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 140, 0, 0.56);
+  background:
+    radial-gradient(ellipse 88% 92% at 68% 48%, rgba(255, 140, 0, 0.25) 0%, rgba(164, 70, 11, 0.26) 48%, rgba(26, 15, 10, 0.95) 100%),
+    linear-gradient(135deg, #2d170b 0%, #170e09 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 150, 0.16),
+    inset 0 0 28px rgba(255, 115, 0, 0.1),
+    0 12px 28px rgba(0, 0, 0, 0.48);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.flt-ba-service-card:hover {
+  border-color: rgba(255, 193, 7, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 196, 0.28),
+    inset 0 0 34px rgba(255, 140, 0, 0.24),
+    0 16px 36px rgba(255, 107, 0, 0.24);
+}
+
+.flt-ba-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flt-ba-card-text h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #ffffff;
+}
+
+.flt-ba-card-bar {
+  width: 36px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffc107, #ff6b00);
+  opacity: 0.88;
+}
+
+.flt-ba-card-illus {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 120px;
+}
+
+.flt-ba-card-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 120px;
+  display: block;
+  object-fit: contain;
+  object-position: right center;
+}
+
+/* ==========================================================================
+   SECTION 3: PROCESS FLOW (DOCUMENTATION -> ENGINE -> WORKFLOW)
+   ========================================================================== */
+.flt-ba-flow-section {
+  position: relative;
+  padding: 10px 0 8px;
+}
+
+.flt-ba-flow-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flt-ba-flow-svg {
+  width: 100%;
+  max-width: 1060px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
+}
+
+.flt-ba-flow-labels {
+  width: 100%;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+  gap: 16px;
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff3c4;
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   SECTION 4: BUSINESS OUTCOMES (4 CARDS IN HORIZONTAL ROW)
+   ========================================================================== */
+.flt-ba-outcomes-section {
+  position: relative;
+  padding: 14px 0 32px;
+}
+
+.flt-ba-section-heading--outcomes {
+  margin-bottom: 14px;
+}
+
+.flt-ba-outcomes-subtitle {
+  margin: 0 auto 30px;
+  max-width: 680px;
+  text-align: center;
+  font-size: 0.98rem;
+  line-height: 1.58;
+  color: #e5e5e5;
+}
+
+.flt-ba-outcomes-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  position: relative;
+}
+
+.flt-ba-outcome-item {
+  position: relative;
+  display: flex;
+}
+
+/* Glowing Dotted Connector between Adjacent Cards on Desktop */
+.flt-ba-outcome-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  width: 22px;
+  height: 2px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(90deg, #ffc107 0 4px, transparent 4px 8px);
+  box-shadow: 0 0 8px rgba(255, 193, 7, 0.55);
+  pointer-events: none;
+}
+
+.flt-ba-outcome-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 16px;
+  border-radius: 999px 18px 18px 999px;
+  border: 1.4px solid rgba(255, 140, 0, 0.54);
+  background: linear-gradient(135deg, rgba(60, 31, 12, 0.88) 0%, rgba(28, 17, 11, 0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 150, 0.14),
+    0 10px 26px rgba(0, 0, 0, 0.45);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  box-sizing: border-box;
+}
+
+.flt-ba-outcome-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 193, 7, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 196, 0.24),
+    0 14px 30px rgba(255, 107, 0, 0.22);
+}
+
+.flt-ba-outcome-icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.flt-ba-outcome-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.flt-ba-outcome-label {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   SECTION 5: FINAL AUTOMATION SCENE + CTA + RELATED NAV
+   ========================================================================== */
+.flt-ba-final-section {
+  position: relative;
+  padding: 6px 0 42px;
+}
+
+.flt-ba-final-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.flt-ba-final-scene-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flt-ba-final-svg {
+  width: 100%;
+  max-width: 1120px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.flt-ba-cta-overlay {
+  position: relative;
+  margin-top: clamp(20px, 2.8vw, 32px);
+  display: flex;
+  justify-content: center;
+  z-index: 3;
+}
+
+.flt-ba-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 42px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff6b00 0%, #ff9800 50%, #ffc107 100%);
+  color: #160c04;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow:
+    0 0 34px rgba(255, 140, 0, 0.48),
+    0 12px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, filter 0.24s ease;
+}
+
+.flt-ba-primary-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 44px rgba(255, 193, 7, 0.65),
+    0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.flt-ba-bottom-nav {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 140, 0, 0.22);
+  background: rgba(25, 15, 10, 0.68);
+  backdrop-filter: blur(8px);
+}
+
+.flt-ba-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff3c4;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.flt-ba-back-link:hover {
+  color: #ffc107;
+  transform: translateX(-2px);
+}
+
+.flt-ba-related-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.flt-ba-related-label {
+  font-size: 0.84rem;
+  color: #d6c8b8;
+  margin-right: 4px;
+}
+
+.flt-ba-related-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 140, 0, 0.38);
+  background: rgba(255, 107, 0, 0.12);
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.flt-ba-related-pill:hover {
+  border-color: #ffc107;
+  background: rgba(255, 140, 0, 0.24);
+  color: #fff3c4;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .flt-ba-outcomes-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .flt-ba-outcome-item:not(:last-child)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .flt-ba-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-ba-hero-desc {
+    max-width: 640px;
+  }
+
+  .flt-ba-hero-svg {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 768px) {
+  .flt-ba-container {
+    padding: 0 18px;
+  }
+
+  .flt-ba-hero {
+    padding: 24px 0 36px;
+  }
+
+  .flt-ba-services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-ba-service-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .flt-ba-card-illus {
+    justify-content: center;
+    height: 140px;
+  }
+
+  .flt-ba-card-svg {
+    object-position: center;
+    max-height: 140px;
+  }
+
+  .flt-ba-flow-labels {
+    font-size: 0.78rem;
+  }
+
+  .flt-ba-outcomes-row {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-ba-cta-overlay {
+    margin-top: 20px;
+    width: 100%;
+  }
+
+  .flt-ba-primary-cta {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 1rem;
+  }
+
+  .flt-ba-bottom-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .flt-ba-section-heading {
+    gap: 10px;
+  }
+
+  .flt-ba-heading-line {
+    max-width: 34px;
+  }
+
+  .flt-ba-flow-labels {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .flt-ba-outcome-card {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .flt-ba-outcome-icon {
+    width: 44px;
+    height: 44px;
+  }
+}

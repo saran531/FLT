@@ -1,0 +1,566 @@
+/* ==========================================================================
+   Faithandlifetech - AI & Innovation Page Stylesheet (Isolated)
+   Theme: Dark Black/Deep Brown (#151515 / #24130D) + Orange (#FF6B00)
+          + Golden Yellow (#FFC107)
+   ========================================================================== */
+
+.flt-ai-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-x: clip;
+  color: var(--color-white);
+  background:
+    radial-gradient(ellipse 68% 40% at 72% 14%, rgba(255, 140, 0, 0.25) 0%, rgba(255, 107, 0, 0.08) 45%, transparent 74%),
+    radial-gradient(ellipse 56% 36% at 16% 52%, rgba(255, 107, 0, 0.14) 0%, transparent 72%),
+    radial-gradient(ellipse 60% 34% at 84% 72%, rgba(255, 193, 7, 0.12) 0%, transparent 72%),
+    linear-gradient(180deg, #151515 0%, #24130D 52%, #15120F 100%);
+}
+
+.flt-ai-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   SECTION 1 – AI & INNOVATION HERO
+   ========================================================================== */
+.flt-ai-hero {
+  position: relative;
+  padding-top: clamp(24px, 3vw, 36px);
+  padding-bottom: clamp(44px, 5vw, 68px);
+}
+
+.flt-ai-breadcrumbs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #D2CCC4;
+  margin-bottom: clamp(22px, 3vw, 32px);
+}
+
+.flt-ai-crumb-home,
+.flt-ai-crumb-link {
+  display: inline-flex;
+  align-items: center;
+  color: #D2CCC4;
+  transition: color var(--transition-fast);
+}
+
+.flt-ai-crumb-home:hover,
+.flt-ai-crumb-link:hover {
+  color: var(--color-golden-yellow);
+}
+
+.flt-ai-crumb-sep {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.flt-ai-crumb-active {
+  color: var(--color-golden-yellow);
+  font-weight: 700;
+}
+
+.flt-ai-hero-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 56px);
+}
+
+.flt-ai-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.flt-ai-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FFE082;
+}
+
+.flt-ai-eyebrow-line {
+  width: 22px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FF6B00, #FFC107);
+}
+
+.flt-ai-hero-title {
+  font-size: clamp(2.2rem, 3.9vw, 3.45rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--color-white);
+}
+
+.flt-ai-gold-accent {
+  background: linear-gradient(135deg, #FFC107 0%, #FFB300 55%, #FF8C00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.flt-ai-hero-desc {
+  font-size: clamp(0.95rem, 1.08vw, 1.04rem);
+  color: #E5E5E5;
+  line-height: 1.68;
+  max-width: 46ch;
+}
+
+.flt-ai-hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flt-ai-hero-svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+}
+
+.flt-ai-hero-img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 24px;
+  -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 76% 74% at 50% 50%, #000 58%, transparent 100%);
+  filter: drop-shadow(0 18px 42px rgba(255, 140, 0, 0.22));
+}
+
+.flt-ai-hero-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  height: 92px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flt-ai-hero-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   SECTION 2 – EXPLORE AI & INNOVATION TOPICS (2 + 3 + 2 Arrangement)
+   ========================================================================== */
+.flt-ai-topics-section {
+  position: relative;
+  padding-top: clamp(24px, 3vw, 40px);
+  padding-bottom: clamp(32px, 4vw, 48px);
+}
+
+.flt-ai-section-heading-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: clamp(28px, 3.5vw, 40px);
+}
+
+.flt-ai-heading-rule {
+  height: 1.5px;
+  width: clamp(40px, 8vw, 110px);
+  background: linear-gradient(90deg, transparent, rgba(255, 193, 7, 0.75), transparent);
+}
+
+.flt-ai-section-heading {
+  font-size: clamp(1.6rem, 2.7vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+  text-align: center;
+}
+
+.flt-ai-topics-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.flt-ai-slot--wide-top-left,
+.flt-ai-slot--wide-top-right {
+  grid-column: span 3;
+}
+
+.flt-ai-slot--mid {
+  grid-column: span 2;
+}
+
+.flt-ai-slot--wide-bot-left {
+  grid-column: 1 / span 3;
+  margin-left: clamp(0px, 3vw, 44px);
+}
+
+.flt-ai-slot--wide-bot-right {
+  grid-column: 4 / span 3;
+  margin-right: clamp(0px, 3vw, 44px);
+}
+
+.flt-ai-card-tilt {
+  height: 100%;
+}
+
+.flt-ai-topic-card {
+  height: 100%;
+  min-height: 160px;
+  background: linear-gradient(155deg, rgba(64, 34, 14, 0.72) 0%, rgba(20, 12, 8, 0.92) 100%);
+  border: 1.5px solid rgba(255, 140, 0, 0.55);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 213, 79, 0.2),
+    0 0 24px rgba(255, 107, 0, 0.14);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.flt-ai-topic-card:hover,
+.flt-ai-topic-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--color-golden-yellow);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 213, 79, 0.35),
+    0 0 28px rgba(255, 140, 0, 0.28);
+  outline: none;
+}
+
+.flt-ai-topic-card:focus-visible {
+  outline: 2px solid var(--color-golden-yellow);
+  outline-offset: 2px;
+}
+
+.flt-ai-card-illus {
+  width: 170px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-fast);
+}
+
+.flt-ai-slot--mid .flt-ai-card-illus {
+  width: 135px;
+}
+
+.flt-ai-topic-card:hover .flt-ai-card-illus {
+  transform: scale(1.04);
+}
+
+.flt-ai-card-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.flt-ai-card-right {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 112px;
+}
+
+.flt-ai-card-title {
+  font-size: clamp(1.04rem, 1.35vw, 1.24rem);
+  font-weight: 800;
+  line-height: 1.26;
+  color: var(--color-white);
+}
+
+.flt-ai-card-arrow-btn {
+  align-self: flex-end;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6B00 0%, #FFB300 100%);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.42);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.flt-ai-topic-card:hover .flt-ai-card-arrow-btn {
+  transform: translateX(3px);
+  box-shadow: 0 6px 18px rgba(255, 140, 0, 0.56);
+}
+
+/* Preserved Notice & Links Bar */
+.flt-ai-preserved-footer {
+  margin-top: clamp(28px, 3.5vw, 40px);
+  padding: 18px 22px;
+  background: rgba(25, 16, 10, 0.78);
+  border: 1px solid rgba(255, 193, 7, 0.24);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  backdrop-filter: blur(8px);
+}
+
+.flt-ai-commitment-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: #E5E5E5;
+  line-height: 1.55;
+}
+
+.flt-ai-notice-icon {
+  color: var(--color-golden-yellow);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.flt-ai-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.flt-ai-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #FF6B00 0%, #FF8C00 60%, #FFB300 100%);
+  color: var(--color-white);
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(255, 107, 0, 0.3);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.flt-ai-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(255, 107, 0, 0.4);
+  color: var(--color-white);
+}
+
+.flt-ai-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 193, 7, 0.32);
+  color: #FFF3C4;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.flt-ai-btn-outline:hover {
+  background: rgba(255, 193, 7, 0.12);
+  border-color: var(--color-golden-yellow);
+}
+
+.flt-ai-related-strip {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.flt-ai-related-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #D2CCC4;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.flt-ai-related-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.flt-ai-related-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 107, 0, 0.12);
+  border: 1px solid rgba(255, 140, 0, 0.32);
+  color: #FFE082;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.flt-ai-related-pill:hover {
+  background: rgba(255, 140, 0, 0.24);
+  border-color: var(--color-golden-yellow);
+}
+
+/* ==========================================================================
+   SECTION 3 – BOTTOM AI INNOVATION VISUAL
+   ========================================================================== */
+.flt-ai-bottom-visual-section {
+  position: relative;
+  padding-top: clamp(12px, 2vw, 24px);
+  padding-bottom: clamp(44px, 5.5vw, 72px);
+}
+
+.flt-ai-bottom-visual-wrap {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 140, 0, 0.28);
+  background: radial-gradient(ellipse 70% 80% at 50% 60%, rgba(255, 140, 0, 0.14) 0%, rgba(21, 15, 10, 0.9) 76%);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
+}
+
+.flt-ai-bottom-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.flt-ai-bottom-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.flt-ai-bottom-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 88px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flt-ai-bottom-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .flt-ai-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .flt-ai-topics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flt-ai-slot--wide-top-left,
+  .flt-ai-slot--wide-top-right,
+  .flt-ai-slot--mid,
+  .flt-ai-slot--wide-bot-left,
+  .flt-ai-slot--wide-bot-right {
+    grid-column: auto;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .flt-ai-slot--wide-bot-right {
+    grid-column: 1 / span 2;
+    max-width: 520px;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .flt-ai-card-illus,
+  .flt-ai-slot--mid .flt-ai-card-illus {
+    width: 132px;
+  }
+}
+
+@media (max-width: 768px) {
+  .flt-ai-topics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-ai-slot--wide-bot-right {
+    grid-column: auto;
+    max-width: none;
+  }
+
+  .flt-ai-heading-rule {
+    width: 30px;
+  }
+
+  .flt-ai-action-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .flt-ai-btn-primary,
+  .flt-ai-btn-outline {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .flt-ai-topic-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .flt-ai-card-illus,
+  .flt-ai-slot--mid .flt-ai-card-illus {
+    width: 104px;
+  }
+
+  .flt-ai-card-right {
+    min-height: 92px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flt-ai-topic-card,
+  .flt-ai-card-illus,
+  .flt-ai-card-arrow-btn,
+  .flt-ai-btn-primary,
+  .flt-ai-btn-outline {
+    transition: none;
+  }
+}

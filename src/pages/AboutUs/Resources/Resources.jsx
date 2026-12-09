@@ -1,25 +1,44 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  Globe,
-  Bot,
-  TrendingUp,
-  FileDown,
-  HelpCircle,
-  ArrowRight,
-  Sparkles,
-  Send,
-  CheckCircle2,
-} from 'lucide-react'
+import { ArrowRight, Send, CheckCircle2 } from 'lucide-react'
 import { RESOURCE_CATEGORIES } from '../../../data/resourcesData'
 import DigitalUniverseBackground from '../../../components/effects/DigitalUniverseBackground'
-import DigitalBlueprintGrid from '../../../components/effects/DigitalBlueprintGrid'
 import TiltCard from '../../../components/effects/TiltCard'
 import ScrollReveal from '../../../components/effects/ScrollReveal'
-import CinematicDivider from '../../../components/effects/CinematicDivider'
-import '../../../styles/resources.css'
+import resourcesHeroImg from '../../../assets/resources/resources-hero.webp'
+import techInsightsImg from '../../../assets/resources/technology-insights.webp'
+import aiInnovationImg from '../../../assets/resources/ai-innovation.webp'
+import businessGrowthImg from '../../../assets/resources/business-growth.webp'
+import guidesDownloadsImg from '../../../assets/resources/guides-downloads.webp'
+import resourcesFaqsImg from '../../../assets/resources/resources-faqs.webp'
+import resourcesSubscribeCtaImg from '../../../assets/resources/resources-subscribe-cta.webp'
+import '../../../styles/resourcesMain.css'
+
+const CATEGORY_IMAGES = {
+  'technology-insights': {
+    src: techInsightsImg,
+    alt: 'Laptop displaying golden ascending analytics bars and a translucent glowing cloud icon',
+  },
+  'ai-innovation': {
+    src: aiInnovationImg,
+    alt: 'Metallic gold 3D AI processor chip with glowing circuit pathways',
+  },
+  'business-growth': {
+    src: businessGrowthImg,
+    alt: 'Glowing golden ascending bar chart and upward growth arrow on a lit pedestal',
+  },
+  'guides-downloads': {
+    src: guidesDownloadsImg,
+    alt: 'Stacked books paired with a guide document and orange download badge',
+  },
+  faqs: {
+    src: resourcesFaqsImg,
+    alt: 'Golden orange 3D question mark speech bubble alongside a cream message bubble',
+  },
+}
 
 function Resources() {
+  const [showSubscribeForm, setShowSubscribeForm] = useState(false)
   const [subscribedEmail, setSubscribedEmail] = useState('')
   const [isSubmitted, setIsSubmitted] = useState(false)
 
@@ -30,323 +49,236 @@ function Resources() {
     }
   }
 
-  const categoryIcons = {
-    'technology-insights': Globe,
-    'ai-innovation': Bot,
-    'business-growth': TrendingUp,
-    'guides-downloads': FileDown,
-    faqs: HelpCircle,
-  }
-
   return (
-    <div className="flt-resources-page">
+    <div className="flt-res-main-page">
+      <DigitalUniverseBackground variant="dark" nodeCount={34} />
+
+      {/* Subtle Warm Amber Wave Backdrop */}
+      <div className="flt-res-ambient-waves" aria-hidden="true">
+        <svg viewBox="0 0 1440 420" fill="none" preserveAspectRatio="none" className="flt-res-wave-svg">
+          <path
+            d="M0 160 C320 60, 560 280, 920 150 C1180 55, 1320 190, 1440 130"
+            stroke="url(#resWaveGrad)"
+            strokeWidth="2"
+            opacity="0.45"
+          />
+          <path
+            d="M0 240 C360 120, 680 340, 1020 200 C1240 110, 1360 240, 1440 190"
+            stroke="url(#resWaveGrad)"
+            strokeWidth="1.4"
+            opacity="0.3"
+          />
+          <defs>
+            <linearGradient id="resWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#FF6B00" stopOpacity="0.2" />
+              <stop offset="50%" stopColor="#FFC107" stopOpacity="0.8" />
+              <stop offset="100%" stopColor="#FF8C00" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
       {/* =====================================================================
-          SECTION 01 – RESOURCES HERO (Digital Universe Experience)
+          SECTION 1 – RESOURCES HERO
           ===================================================================== */}
-      <section className="flt-resources-hero" aria-label="Resources Hero" style={{ position: 'relative', overflow: 'hidden' }}>
-        <DigitalUniverseBackground variant="hero" nodeCount={36} />
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div className="flt-resources-hero-grid">
-            <ScrollReveal animation="fade-up" className="flt-resources-hero-content">
-              <div className="flt-res-badge">
-                <span className="flt-res-badge-dot"></span>
-                <span>Knowledge &amp; Learning Hub</span>
+      <section className="flt-res-main-hero" aria-label="Resources Hero">
+        <div className="container flt-res-main-inner">
+          <div className="flt-res-main-hero-grid">
+            <ScrollReveal animation="fade-up" className="flt-res-main-hero-content">
+              <div className="flt-res-eyebrow">
+                <span className="flt-res-eyebrow-line" aria-hidden="true" />
+                <span>RESOURCES</span>
               </div>
 
-              <h1 className="flt-resources-hero-headline">
-                Knowledge <span className="flt-text-orange">Today.</span>{' '}
-                Opportunities <span className="flt-text-gradient">Tomorrow.</span>
+              <h1 className="flt-res-main-hero-title">
+                Knowledge Today.
+                <br />
+                <span className="flt-res-gold-accent">
+                  Opportunities
+                  <br />
+                  Tomorrow.
+                </span>
               </h1>
 
-              <p className="flt-resources-hero-lead">
+              <p className="flt-res-main-hero-lead">
                 Technology is changing the way we live, work and do business.
               </p>
 
-              <p className="flt-resources-hero-body">
-                We believe knowledge should be shared and opportunities should be accessible.
-                Explore practical insights, emerging technology updates, business growth ideas
-                and learning resources designed to help you stay informed and move forward.
+              <p className="flt-res-main-hero-body">
+                We believe knowledge should be shared and opportunities should be
+                accessible. Explore practical insights, emerging technology updates,
+                business growth ideas and learning resources designed to help you stay
+                informed and move forward.
               </p>
-
-              <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginTop: '8px' }}>
-                <a href="#resource-categories" className="flt-res-btn-primary">
-                  <span>Explore Resource Categories</span>
-                  <ArrowRight size={18} />
-                </a>
-                <a href="#knowledge-subscription" className="flt-res-btn-secondary">
-                  <span>Subscribe to Updates</span>
-                </a>
-              </div>
             </ScrollReveal>
 
-            {/* Knowledge Hub Technology Visual */}
-            <ScrollReveal animation="scale-up" delay={150} className="flt-resources-hero-visual-wrapper">
-              <div className="flt-resources-hero-visual-box">
-                <div className="flt-resources-hero-glow"></div>
-
-                <div style={{ position: 'relative', width: '100%', height: '100%' }} role="region" aria-label="Knowledge Hub Resources Orbit">
-                  {/* Static Ambient Orbit Rings */}
-                  <svg
-                    viewBox="0 0 440 440"
-                    fill="none"
-                    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none', zIndex: 1 }}
-                    aria-hidden="true"
-                  >
-                    <circle
-                      cx="220"
-                      cy="220"
-                      r="146"
-                      stroke="#FFC107"
-                      strokeWidth="1.5"
-                      strokeDasharray="4 6"
-                      opacity="0.4"
-                    />
-                    <circle
-                      cx="220"
-                      cy="220"
-                      r="98"
-                      stroke="#FF6B00"
-                      strokeWidth="1.5"
-                      strokeDasharray="6 6"
-                      opacity="0.3"
-                    />
-                  </svg>
-
-                  {/* Rotating Orbital Track: Circuit Lines + 5 Orbit Nodes */}
-                  <div className="flt-orbit-track">
-                    <svg
-                      viewBox="0 0 440 440"
-                      fill="none"
-                      style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none' }}
-                      aria-hidden="true"
-                    >
-                      {/* Radial Connectors */}
-                      <line x1="220" y1="220" x2="220" y2="74" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-                      <line x1="220" y1="220" x2="358.85" y2="174.88" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-                      <line x1="220" y1="220" x2="305.82" y2="338.12" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
-                      <line x1="220" y1="220" x2="134.18" y2="338.12" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
-                      <line x1="220" y1="220" x2="81.15" y2="174.88" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-
-                      {/* Regular Pentagon Perimeter */}
-                      <line x1="220" y1="74" x2="358.85" y2="174.88" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                      <line x1="358.85" y1="174.88" x2="305.82" y2="338.12" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                      <line x1="305.82" y1="338.12" x2="134.18" y2="338.12" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                      <line x1="134.18" y1="338.12" x2="81.15" y2="174.88" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                      <line x1="81.15" y1="174.88" x2="220" y2="74" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                    </svg>
-
-                    {/* Outer Resource Category Nodes */}
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-1">
-                      <div className="flt-res-canvas-node" tabIndex={0} role="button" aria-label="Tech Insights" title="Tech Insights">
-                        <Globe size={16} color="#FF6B00" />
-                        <span>Tech Insights</span>
-                      </div>
-                    </div>
-
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-2">
-                      <div className="flt-res-canvas-node" tabIndex={0} role="button" aria-label="AI & Innovation" title="AI & Innovation">
-                        <Bot size={16} color="#FF6B00" />
-                        <span>AI &amp; Innovation</span>
-                      </div>
-                    </div>
-
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-3">
-                      <div className="flt-res-canvas-node" tabIndex={0} role="button" aria-label="Business Growth" title="Business Growth">
-                        <TrendingUp size={16} color="#FF6B00" />
-                        <span>Business Growth</span>
-                      </div>
-                    </div>
-
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-4">
-                      <div className="flt-res-canvas-node" tabIndex={0} role="button" aria-label="Guides & Downloads" title="Guides & Downloads">
-                        <FileDown size={16} color="#FF6B00" />
-                        <span>Guides &amp; Downloads</span>
-                      </div>
-                    </div>
-
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-5">
-                      <div className="flt-res-canvas-node" tabIndex={0} role="button" aria-label="FAQs" title="FAQs">
-                        <HelpCircle size={16} color="#FF6B00" />
-                        <span>FAQs</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Central Hub (Fixed stationary) */}
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '50%',
-                      left: '50%',
-                      transform: 'translate(-50%, -50%)',
-                      width: '120px',
-                      height: '120px',
-                      borderRadius: '50%',
-                      background: 'var(--gradient-brand)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: 'white',
-                      boxShadow: '0 0 32px rgba(255, 107, 0, 0.45)',
-                      zIndex: 5,
-                      textAlign: 'center',
-                      userSelect: 'none',
-                    }}
-                    aria-label="Knowledge Central Hub"
-                  >
-                    <Sparkles size={26} />
-                    <span style={{ fontSize: '0.74rem', fontWeight: 800, letterSpacing: '0.08em', marginTop: '4px' }}>
-                      KNOWLEDGE
-                    </span>
-                  </div>
-                </div>
-              </div>
+            <ScrollReveal animation="scale-up" delay={100} className="flt-res-main-hero-visual">
+              <img
+                src={resourcesHeroImg}
+                alt="Glowing golden globe above an illuminated open book, lightbulb with brain filament, and orbiting digital resource panels"
+                className="flt-res-hero-img"
+              />
             </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* Cinematic Transition */}
-      <CinematicDivider type="beam" tag="KNOWLEDGE EXPLORATION ARCHITECTURE" />
-
       {/* =====================================================================
-          SECTION 02 – RESOURCE CATEGORIES
+          SECTION 2 – EXPLORE OUR RESOURCES (5 Cards: 3 Top + 2 Wider Bottom)
           ===================================================================== */}
-      <section id="resource-categories" className="flt-res-section" aria-label="Resource Categories" style={{ position: 'relative' }}>
-        <DigitalBlueprintGrid variant="light" codeStamp="SYS.FLT // KNOWLEDGE.CAT" />
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+      <section
+        id="resource-categories"
+        className="flt-res-explore-section"
+        aria-label="Explore Our Resources"
+      >
+        <div className="container flt-res-main-inner">
           <ScrollReveal animation="fade-up">
-            <div className="flt-res-header">
-              <div className="flt-res-badge">
-                <span className="flt-res-badge-dot"></span>
-                <span>Explore by Subject</span>
-              </div>
-              <h2 className="flt-res-title">
-                Resource <span className="flt-text-gradient">Categories.</span>
+            <div className="flt-res-explore-heading-wrap">
+              <span className="flt-res-heading-rule" aria-hidden="true" />
+              <h2 className="flt-res-explore-heading">
+                Explore Our <span className="flt-res-gold-accent">Resources</span>
               </h2>
-              <p className="flt-res-intro-text">
-                Practical analysis, tool guides, strategic playbooks and reference answers
-                curated for professionals, entrepreneurs and organisations.
-              </p>
+              <span className="flt-res-heading-rule" aria-hidden="true" />
             </div>
           </ScrollReveal>
 
-          <div className="flt-res-cat-wrap">
-            {RESOURCE_CATEGORIES.map((cat, rIdx) => {
-              const IconComp = categoryIcons[cat.id] || Globe
-              const previewItems = cat.topics || cat.resources || cat.faqCategories || []
+          <div className="flt-res-cards-grid">
+            {RESOURCE_CATEGORIES.map((cat, idx) => {
+              const catImg = CATEGORY_IMAGES[cat.id] || CATEGORY_IMAGES['technology-insights']
+              const isBottomRow = idx >= 3
 
               return (
-                <div key={cat.id} className="flt-res-cat-card-item">
-                  <TiltCard delay={rIdx * 50}>
-                    <div className="flt-res-cat-card" style={{ height: '100%' }}>
-                      <div className="flt-res-cat-top">
-                        <div className="flt-res-cat-icon">
-                          <IconComp size={26} />
-                        </div>
-                        <span className="flt-res-cat-num">{cat.number}</span>
+                <ScrollReveal
+                  key={cat.id}
+                  animation="fade-up"
+                  delay={idx * 55}
+                  className={`flt-res-card-slot ${isBottomRow ? 'flt-res-card-slot--wide' : ''}`}
+                >
+                  <TiltCard maxTilt={4} scale={1.015} className="flt-res-card-tilt">
+                    <Link
+                      to={cat.route}
+                      className="flt-res-category-card"
+                      aria-label={`Explore ${cat.title}`}
+                    >
+                      <div className="flt-res-card-illus">
+                        <img
+                          src={catImg.src}
+                          alt={catImg.alt}
+                          className="flt-res-card-img"
+                          loading="lazy"
+                        />
                       </div>
-
-                      <h3 className="flt-res-cat-title">{cat.title}</h3>
-                      <div className="flt-res-cat-heading">{cat.heading}</div>
-
-                      <p className="flt-res-cat-desc">{cat.content}</p>
-
-                      <div className="flt-res-cat-preview">
-                        <span className="flt-res-preview-label">Suggested Topics:</span>
-                        <div className="flt-res-tags">
-                          {previewItems.slice(0, 3).map((item, iIdx) => (
-                            <span key={iIdx} className="flt-res-tag">
-                              {item.replace('.', '')}
-                            </span>
-                          ))}
-                          {previewItems.length > 3 && (
-                            <span className="flt-res-tag" style={{ color: 'var(--color-primary-orange)', fontWeight: 700 }}>
-                              +{previewItems.length - 3} more
-                            </span>
-                          )}
-                        </div>
+                      <div className="flt-res-card-right">
+                        <h3 className="flt-res-card-title">{cat.title}</h3>
+                        <span className="flt-res-card-arrow-btn" aria-hidden="true">
+                          <ArrowRight size={17} />
+                        </span>
                       </div>
-
-                      <Link to={cat.route} className="flt-res-cat-cta">
-                        <span>Explore Resources</span>
-                        <ArrowRight size={16} />
-                      </Link>
-                    </div>
+                    </Link>
                   </TiltCard>
-                </div>
+                </ScrollReveal>
               )
             })}
           </div>
         </div>
+
+        {/* Subtle Glowing Wave Pattern Near Bottom of Resource Cards */}
+        <div className="flt-res-bottom-wave" aria-hidden="true">
+          <svg viewBox="0 0 1440 140" fill="none" preserveAspectRatio="none">
+            <path
+              d="M0 95 C260 20, 480 135, 760 72 C1040 10, 1240 120, 1440 52"
+              stroke="url(#resBottomWave)"
+              strokeWidth="2"
+              opacity="0.55"
+            />
+            <path
+              d="M0 118 C320 55, 580 145, 900 85 C1160 36, 1320 115, 1440 82"
+              stroke="url(#resBottomWave)"
+              strokeWidth="1.2"
+              strokeDasharray="4 6"
+              opacity="0.45"
+            />
+            <defs>
+              <linearGradient id="resBottomWave" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#FF6B00" stopOpacity="0.3" />
+                <stop offset="50%" stopColor="#FFC107" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#FF6B00" stopOpacity="0.3" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
       </section>
 
-      {/* Cinematic Transition */}
-      <CinematicDivider type="gradient" tag="COMMUNICATION &amp; CURATED INSIGHTS" />
-
       {/* =====================================================================
-          SECTION 03 – KNOWLEDGE SUBSCRIPTION
+          SECTION 3 – STAY CURIOUS. STAY INFORMED.
           ===================================================================== */}
-      <section id="knowledge-subscription" className="flt-subscription-section" aria-label="Knowledge Subscription" style={{ position: 'relative', overflow: 'hidden' }}>
-        <DigitalUniverseBackground variant="hero" nodeCount={28} />
-        <div className="flt-subscription-mesh"></div>
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <ScrollReveal animation="scale-up" className="flt-subscription-box">
-            <div className="flt-res-badge flt-res-badge--dark">
-              <span className="flt-res-badge-dot"></span>
-              <span>Curated Communication</span>
-            </div>
+      <section
+        id="knowledge-subscription"
+        className="flt-res-banner-section"
+        aria-label="Stay Curious. Stay Informed."
+      >
+        <div className="container flt-res-main-inner">
+          <ScrollReveal animation="scale-up">
+            <div className="flt-res-subscribe-banner">
+              <div className="flt-res-subscribe-left">
+                <h2 className="flt-res-subscribe-title">
+                  Stay Curious.{' '}
+                  <span className="flt-res-orange-accent">Stay Informed.</span>
+                </h2>
 
-            <h2 className="flt-subscription-title">
-              Stay Curious.{' '}
-              <span className="flt-text-gradient">Stay Informed.</span>
-            </h2>
+                <p className="flt-res-subscribe-desc">
+                  Get useful insights, technology updates and business knowledge delivered
+                  through our approved communication channels.
+                </p>
 
-            <p className="flt-subscription-desc">
-              Get useful insights, technology updates and business knowledge delivered through
-              our approved communication channels.
-            </p>
-
-            {isSubmitted ? (
-              <div
-                style={{
-                  padding: '16px 28px',
-                  borderRadius: 'var(--radius-md)',
-                  background: 'rgba(255, 107, 0, 0.15)',
-                  border: '1px solid rgba(255, 193, 7, 0.4)',
-                  color: 'var(--color-golden-yellow)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                  fontSize: '0.95rem',
-                  fontWeight: 700,
-                }}
-              >
-                <CheckCircle2 size={20} color="var(--color-golden-yellow)" />
-                <span>Thank you for your interest! Updates will be shared through official channels.</span>
+                {isSubmitted ? (
+                  <div className="flt-res-subscribe-success" role="status">
+                    <CheckCircle2 size={20} aria-hidden="true" />
+                    <span>
+                      Thank you for your interest! Updates will be shared through official
+                      channels.
+                    </span>
+                  </div>
+                ) : showSubscribeForm ? (
+                  <form onSubmit={handleSubscribe} className="flt-res-subscribe-form">
+                    <input
+                      type="email"
+                      required
+                      placeholder="Enter your business email address..."
+                      value={subscribedEmail}
+                      onChange={(e) => setSubscribedEmail(e.target.value)}
+                      className="flt-res-subscribe-input"
+                      aria-label="Email address for knowledge subscription"
+                      autoFocus
+                    />
+                    <button type="submit" className="flt-res-subscribe-cta">
+                      <span>Subscribe to Updates</span>
+                      <Send size={15} aria-hidden="true" />
+                    </button>
+                  </form>
+                ) : (
+                  <div>
+                    <button
+                      type="button"
+                      className="flt-res-subscribe-cta"
+                      onClick={() => setShowSubscribeForm(true)}
+                    >
+                      <span>Subscribe to Updates</span>
+                      <ArrowRight size={17} aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
               </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="flt-subscription-form">
-                <input
-                  type="email"
-                  required
-                  placeholder="Enter your business email address..."
-                  value={subscribedEmail}
-                  onChange={(e) => setSubscribedEmail(e.target.value)}
-                  className="flt-subscription-input"
-                  aria-label="Email address for knowledge subscription"
-                />
-                <button type="submit" className="flt-res-btn-primary">
-                  <span>Subscribe to Updates</span>
-                  <Send size={16} />
-                </button>
-              </form>
-            )}
 
-            <p className="flt-subscription-note">
-              No spam. Delivered exclusively through approved communication channels.
-            </p>
+              <div className="flt-res-subscribe-right">
+                <img
+                  src={resourcesSubscribeCtaImg}
+                  alt="Golden open envelope with emerging newsletter document, notification bell badge, and stacked books on an illuminated circular dais"
+                  className="flt-res-sub-img"
+                  loading="lazy"
+                />
+              </div>
+            </div>
           </ScrollReveal>
         </div>
       </section>

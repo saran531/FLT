@@ -1,0 +1,987 @@
+/* ==========================================================================
+   Faithandlifetech - Request Consultation UI Redesign Stylesheet
+   Theme: Obsidian (#101010 / #151515) + Deep Brown (#24130D) +
+          Orange (#FF6B00 / #FF8C00) + Golden Yellow (#FFC107 / #FFF3C4)
+   Strictly scoped to .flt-rc-page.
+   ========================================================================== */
+
+.flt-rc-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: #101010;
+  color: #FFFFFF;
+  font-family: var(--font-sans, inherit);
+}
+
+.flt-rc-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 44px;
+}
+
+@media (max-width: 992px) {
+  .flt-rc-container {
+    padding-inline: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .flt-rc-container {
+    padding-inline: 18px;
+  }
+}
+
+/* Badges & Flanking Lines matching Image 2 */
+.flt-rc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px;
+  border-radius: 9999px;
+  background: rgba(36, 19, 13, 0.88);
+  border: 1px solid rgba(255, 193, 7, 0.45);
+  color: #FFF3C4;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  width: fit-content;
+  box-shadow: 0 0 18px rgba(255, 107, 0, 0.16);
+}
+
+.flt-rc-badge--dark {
+  background-color: rgba(255, 193, 7, 0.14);
+  border-color: rgba(255, 193, 7, 0.45);
+  color: #FFC107;
+}
+
+.flt-rc-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 55%, #FFC107 100%);
+  box-shadow: 0 0 8px rgba(255, 193, 7, 0.85);
+}
+
+.flt-rc-flanked-badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+}
+
+.flt-rc-flanked-line {
+  width: 52px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(255, 193, 7, 0), rgba(255, 193, 7, 0.88));
+  flex-shrink: 0;
+}
+
+.flt-rc-flanked-line--right {
+  background: linear-gradient(90deg, rgba(255, 193, 7, 0.88), rgba(255, 193, 7, 0));
+}
+
+@media (max-width: 520px) {
+  .flt-rc-flanked-line {
+    width: 20px;
+  }
+}
+
+.flt-rc-highlight-orange {
+  color: #FFC107;
+  font-weight: 700;
+}
+
+.flt-rc-gradient-text {
+  background: linear-gradient(135deg, #FFF3C4 0%, #FFC107 42%, #FF8C00 80%, #FF6B00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline;
+}
+
+/* Buttons */
+.flt-rc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 28px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 60%, #FFA000 100%);
+  color: #150C06;
+  font-size: 0.96rem;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 26px rgba(255, 107, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.flt-rc-btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 32px rgba(255, 140, 0, 0.56);
+  color: #150C06;
+}
+
+.flt-rc-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  background: rgba(24, 15, 10, 0.86);
+  color: #FFFFFF;
+  font-size: 0.94rem;
+  font-weight: 700;
+  border: 1.5px solid rgba(255, 193, 7, 0.42);
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition: all 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.flt-rc-btn-secondary:hover {
+  background-color: rgba(45, 24, 12, 0.96);
+  border-color: #FFC107;
+  color: #FFC107;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   SECTION 01 – CONSULTATION HERO
+   ========================================================================== */
+.flt-rc-hero {
+  position: relative;
+  padding-block: clamp(54px, 7vw, 94px) clamp(58px, 7.5vw, 96px);
+  background:
+    radial-gradient(circle at 78% 36%, rgba(255, 120, 0, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 14% 72%, rgba(255, 107, 0, 0.16) 0%, transparent 44%),
+    linear-gradient(160deg, #101010 0%, #1C1009 55%, #120B08 100%);
+  border-bottom: 1px solid rgba(255, 140, 0, 0.22);
+  overflow: hidden;
+}
+
+.flt-rc-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 4.5vw, 56px);
+}
+
+@media (max-width: 960px) {
+  .flt-rc-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+}
+
+.flt-rc-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.flt-rc-hero-headline {
+  font-size: clamp(2.15rem, 3.85vw, 3.45rem);
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.flt-rc-hero-lead {
+  font-size: clamp(1.05rem, 1.3vw, 1.18rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.flt-rc-hero-body {
+  font-size: clamp(0.96rem, 1.15vw, 1.06rem);
+  color: #E5E5E5;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.flt-rc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.flt-rc-hero-visual-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flt-rc-hero-illus-svg {
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.55));
+}
+
+/* ==========================================================================
+   SECTION 02 – WHAT CAN WE DISCUSS? (8 Dark Glowing Cards)
+   ========================================================================== */
+.flt-rc-discuss-section {
+  position: relative;
+  padding-block: clamp(58px, 7vw, 94px);
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255, 120, 0, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 12% 72%, rgba(255, 107, 0, 0.12) 0%, transparent 42%),
+    linear-gradient(180deg, #131110 0%, #1C100A 52%, #131110 100%);
+  border-bottom: 1px solid rgba(255, 140, 0, 0.2);
+  overflow: hidden;
+}
+
+.flt-rc-section-header {
+  text-align: center;
+  max-width: 800px;
+  margin-inline: auto;
+  margin-bottom: clamp(34px, 4.5vw, 52px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.flt-rc-section-title {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 850;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.flt-rc-section-desc {
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  color: #E5E5E5;
+  line-height: 1.68;
+  margin: 0;
+}
+
+.flt-rc-topics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1120px) {
+  .flt-rc-topics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .flt-rc-topics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flt-rc-topic-card {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(255, 140, 0, 0.16) 0%, transparent 55%),
+    linear-gradient(155deg, rgba(46, 22, 11, 0.94) 0%, rgba(19, 12, 8, 0.98) 100%);
+  border: 1px solid rgba(255, 140, 0, 0.45);
+  border-radius: 16px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 193, 7, 0.16);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.flt-rc-topic-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 14px 36px rgba(255, 107, 0, 0.28),
+    inset 0 1px 0 rgba(255, 193, 7, 0.36);
+  border-color: #FFC107;
+}
+
+.flt-rc-topic-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flt-rc-topic-icon-wrap {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.24) 0%, rgba(255, 193, 7, 0.18) 100%);
+  border: 1px solid rgba(255, 193, 7, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFC107;
+  box-shadow: 0 0 16px rgba(255, 140, 0, 0.24);
+}
+
+.flt-rc-topic-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #FFC107;
+  background: rgba(255, 193, 7, 0.12);
+  border: 1px solid rgba(255, 193, 7, 0.35);
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.flt-rc-topic-title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.38;
+  margin: 0;
+}
+
+.flt-rc-topic-desc {
+  font-size: 0.87rem;
+  color: #D8D0C8;
+  line-height: 1.58;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION 03 – TELL US ABOUT YOUR REQUIREMENTS (Dark Stage + Cream Form Card)
+   ========================================================================== */
+.flt-rc-form-section {
+  position: relative;
+  padding-block: clamp(64px, 8vw, 104px);
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 120, 0, 0.18) 0%, transparent 55%),
+    radial-gradient(circle at 12% 80%, rgba(255, 107, 0, 0.14) 0%, transparent 45%),
+    linear-gradient(180deg, #101010 0%, #1C0F08 55%, #120D0A 100%);
+  border-bottom: 1px solid rgba(255, 140, 0, 0.22);
+  overflow: hidden;
+}
+
+.flt-rc-form-showcase {
+  max-width: 1080px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 140, 0, 0.78);
+  box-shadow:
+    0 0 46px rgba(255, 107, 0, 0.28),
+    0 24px 60px rgba(0, 0, 0, 0.58);
+  background: #FFFFFF;
+}
+
+@media (max-width: 1024px) {
+  .flt-rc-form-showcase {
+    grid-template-columns: 1fr;
+    max-width: 920px;
+  }
+}
+
+.flt-rc-form-wing {
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 193, 7, 0.42) 0%, transparent 65%),
+    linear-gradient(180deg, #7A2E07 0%, #3A1504 52%, #1E0B03 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px;
+  border-right: 1px solid rgba(255, 140, 0, 0.35);
+}
+
+@media (max-width: 1024px) {
+  .flt-rc-form-wing {
+    display: none;
+  }
+}
+
+.flt-rc-form-clipboard-svg {
+  width: 100%;
+  max-width: 196px;
+  height: auto;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.48));
+}
+
+.flt-rc-form-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
+  padding: clamp(26px, 4.2vw, 48px);
+  color: #222222;
+}
+
+.flt-rc-form-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.flt-rc-form-card-accent {
+  width: 4px;
+  height: 28px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #FF6B00 0%, #FFC107 100%);
+  flex-shrink: 0;
+}
+
+.flt-rc-form-card-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 850;
+  color: #1A1A1A;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.flt-rc-form-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: 12px;
+  background: #FFF8E7;
+  border: 1px solid #FFC107;
+  color: #6B3800;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.flt-rc-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .flt-rc-form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+.flt-rc-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flt-rc-field-group--full {
+  grid-column: 1 / -1;
+}
+
+.flt-rc-label {
+  font-size: 0.91rem;
+  font-weight: 700;
+  color: #1F1F1F;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flt-rc-req-mark {
+  color: #FF6B00;
+  margin-left: 3px;
+}
+
+.flt-rc-opt-text {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #777777;
+}
+
+.flt-rc-input,
+.flt-rc-select,
+.flt-rc-textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 9px;
+  background-color: #FFFFFF;
+  border: 1.5px solid #DED6C7;
+  color: #222222;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.flt-rc-input:focus,
+.flt-rc-select:focus,
+.flt-rc-textarea:focus {
+  border-color: #FF6B00;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.16);
+  background-color: #FFFDF8;
+}
+
+.flt-rc-input--error,
+.flt-rc-select--error,
+.flt-rc-textarea--error {
+  border-color: #E53935 !important;
+  background-color: #FFFBFB;
+}
+
+.flt-rc-input--error:focus,
+.flt-rc-select--error:focus,
+.flt-rc-textarea--error:focus {
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.16) !important;
+}
+
+.flt-phone-input-wrap:focus-within .flt-phone-input-box {
+  border-color: #FF6B00 !important;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.16) !important;
+  background-color: #FFFDF8 !important;
+}
+
+.flt-phone-input-wrap--error .flt-phone-input-box {
+  border-color: #E53935 !important;
+  background-color: #FFFBFB !important;
+}
+
+.flt-phone-input-wrap--error:focus-within .flt-phone-input-box {
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.16) !important;
+}
+
+.flt-rc-error-msg {
+  font-size: 0.82rem;
+  color: #D32F2F;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.flt-rc-textarea {
+  resize: vertical;
+  min-height: 112px;
+  line-height: 1.6;
+}
+
+.flt-rc-subtext {
+  font-size: 0.8rem;
+  color: #6B6258;
+  line-height: 1.45;
+}
+
+/* Radio Contact Preferences */
+.flt-rc-radios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 500px) {
+  .flt-rc-radios {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flt-rc-radio-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 14px;
+  border: 1.5px solid #DED6C7;
+  border-radius: 9px;
+  background: #FFFFFF;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333333;
+  transition: all 0.2s ease;
+}
+
+.flt-rc-radio-card:hover {
+  border-color: #FF8C00;
+  background: #FFFDF8;
+}
+
+.flt-rc-radio-card--active {
+  border-color: #FF6B00;
+  background: #FFF7E4;
+  color: #8C4700;
+  font-weight: 750;
+}
+
+.flt-rc-radio-card input {
+  accent-color: #FF6B00;
+  width: 16px;
+  height: 16px;
+}
+
+/* Checkbox */
+.flt-rc-checkbox-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.flt-rc-checkbox-wrap input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: #FF6B00;
+  margin-top: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.flt-rc-checkbox-label {
+  font-size: 0.89rem;
+  color: #4A4A4A;
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.flt-rc-policy-link {
+  color: #FF6B00;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.flt-rc-policy-link:hover {
+  color: #FF8C00;
+}
+
+/* Submit Button */
+.flt-rc-submit-area {
+  margin-top: 18px;
+}
+
+.flt-rc-submit-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 32px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 65%, #FFA000 100%);
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(255, 107, 0, 0.36);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.flt-rc-submit-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 34px rgba(255, 107, 0, 0.46);
+}
+
+.flt-rc-submit-btn:focus-visible {
+  outline: 3px solid #FF6B00;
+  outline-offset: 2px;
+}
+
+/* Submission Handoff Banner */
+.flt-rc-handoff-banner {
+  margin-top: 26px;
+  padding: 24px;
+  border-radius: 12px;
+  background: #FFF9EC;
+  border: 1.5px solid #FFC107;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fltRcFadeIn 0.3s ease;
+}
+
+@keyframes fltRcFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.flt-rc-handoff-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #8C4700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flt-rc-handoff-text {
+  font-size: 0.92rem;
+  color: #333333;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.flt-rc-handoff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ==========================================================================
+   SECTION 04 – WHAT HAPPENS NEXT? (4 Dark Cards with Connecting Arrows)
+   ========================================================================== */
+.flt-rc-next-section {
+  position: relative;
+  padding-block: clamp(58px, 7vw, 94px);
+  background:
+    radial-gradient(circle at 50% 15%, rgba(255, 120, 0, 0.16) 0%, transparent 48%),
+    linear-gradient(180deg, #131110 0%, #1C100A 52%, #131110 100%);
+  border-bottom: 1px solid rgba(255, 140, 0, 0.2);
+  overflow: hidden;
+}
+
+.flt-rc-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .flt-rc-timeline {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 580px) {
+  .flt-rc-timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flt-rc-step-cell {
+  position: relative;
+  height: 100%;
+}
+
+/* Golden connecting arrow between step cards on desktop */
+@media (min-width: 1025px) {
+  .flt-rc-step-cell:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -19px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #FFC107;
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-shadow: 0 0 12px rgba(255, 140, 0, 0.75);
+    z-index: 4;
+    pointer-events: none;
+  }
+}
+
+.flt-rc-step-card {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 140, 0, 0.16) 0%, transparent 58%),
+    linear-gradient(155deg, rgba(44, 21, 10, 0.94) 0%, rgba(19, 12, 8, 0.98) 100%);
+  border: 1px solid rgba(255, 140, 0, 0.45);
+  border-radius: 16px;
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 193, 7, 0.16);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  height: 100%;
+}
+
+.flt-rc-step-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 14px 36px rgba(255, 107, 0, 0.28),
+    inset 0 1px 0 rgba(255, 193, 7, 0.36);
+  border-color: #FFC107;
+}
+
+.flt-rc-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.flt-rc-step-num {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #FFC107;
+  letter-spacing: -0.02em;
+}
+
+.flt-rc-step-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.24) 0%, rgba(255, 193, 7, 0.18) 100%);
+  border: 1px solid rgba(255, 193, 7, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFC107;
+  box-shadow: 0 0 14px rgba(255, 140, 0, 0.25);
+}
+
+.flt-rc-step-title {
+  font-size: 1.12rem;
+  font-weight: 850;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.flt-rc-step-desc {
+  font-size: 0.88rem;
+  color: #D8D0C8;
+  line-height: 1.58;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION 05 – REASSURANCE / FINAL CTA (Full Width Dark + Glowing Comms Art)
+   ========================================================================== */
+.flt-rc-reassurance-section {
+  position: relative;
+  padding-block: clamp(64px, 8vw, 98px);
+  background:
+    radial-gradient(circle at 76% 50%, rgba(255, 120, 0, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 12% 80%, rgba(255, 107, 0, 0.14) 0%, transparent 45%),
+    linear-gradient(155deg, #101010 0%, #1D1009 55%, #120B08 100%);
+  color: #FFFFFF;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 140, 0, 0.25);
+}
+
+.flt-rc-reassurance-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(32px, 4.5vw, 56px);
+}
+
+@media (max-width: 960px) {
+  .flt-rc-reassurance-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    text-align: center;
+  }
+}
+
+.flt-rc-reassurance-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+@media (max-width: 960px) {
+  .flt-rc-reassurance-content {
+    align-items: center;
+  }
+}
+
+.flt-rc-reassurance-title {
+  font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+  font-weight: 850;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.flt-rc-reassurance-text {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  color: #E5E5E5;
+  line-height: 1.72;
+  max-width: 600px;
+  margin: 0;
+}
+
+.flt-rc-reassurance-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+@media (max-width: 960px) {
+  .flt-rc-reassurance-cta-row {
+    justify-content: center;
+  }
+}
+
+.flt-rc-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 9999px;
+  background: rgba(24, 15, 10, 0.86);
+  color: #FFFFFF;
+  font-size: 0.96rem;
+  font-weight: 700;
+  border: 1.5px solid rgba(255, 193, 7, 0.42);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.flt-rc-ghost-btn:hover {
+  background: rgba(45, 24, 12, 0.96);
+  border-color: #FFC107;
+  color: #FFC107;
+  transform: translateY(-2px);
+}
+
+.flt-rc-closing-visual-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flt-rc-closing-illus-svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flt-rc-topic-card,
+  .flt-rc-step-card,
+  .flt-rc-btn-primary,
+  .flt-rc-btn-secondary,
+  .flt-rc-submit-btn {
+    transition: none !important;
+  }
+}

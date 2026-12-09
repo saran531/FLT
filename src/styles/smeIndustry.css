@@ -1,0 +1,519 @@
+/* ==========================================================================
+   SMALL & MEDIUM BUSINESSES PAGE (ISOLATED STYLES)
+   Brand Palette: #FF6B00, #FF8C00, #FFC107, #FFF3C4, #151515, #24130D
+   ========================================================================== */
+
+.flt-sm-page {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 75% 42% at 72% 8%, rgba(255, 140, 0, 0.24) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 45% at 50% 48%, rgba(255, 107, 0, 0.14) 0%, transparent 68%),
+    radial-gradient(ellipse 84% 38% at 50% 94%, rgba(255, 140, 0, 0.26) 0%, transparent 64%),
+    linear-gradient(180deg, #13110f 0%, #1d120c 38%, #15110e 72%, #1d1009 100%);
+  color: #ffffff;
+  overflow-x: hidden;
+  padding-top: 84px;
+}
+
+.flt-sm-universe-bg {
+  position: fixed !important;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.56;
+}
+
+.flt-sm-glow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(88px);
+}
+
+.flt-sm-glow--top {
+  top: 32px;
+  left: 68%;
+  width: 600px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(255, 165, 20, 0.24) 0%, rgba(255, 107, 0, 0.06) 58%, transparent 76%);
+}
+
+.flt-sm-glow--mid {
+  top: 50%;
+  width: 680px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(255, 140, 0, 0.14) 0%, transparent 72%);
+}
+
+.flt-sm-glow--bottom {
+  bottom: 0;
+  width: 840px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(255, 130, 0, 0.28) 0%, transparent 74%);
+}
+
+.flt-sm-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 28px;
+  box-sizing: border-box;
+}
+
+.flt-sm-gold-text {
+  background: linear-gradient(135deg, #ffc107 0%, #ff9800 58%, #ff6b00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==========================================================================
+   SECTION 1: HERO
+   ========================================================================== */
+.flt-sm-hero {
+  position: relative;
+  padding: 36px 0 36px;
+}
+
+.flt-sm-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.flt-sm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f3ede5;
+  margin-bottom: 16px;
+}
+
+.flt-sm-eyebrow-bar {
+  display: inline-block;
+  width: 30px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffc107, #ff6b00);
+  box-shadow: 0 0 10px rgba(255, 193, 7, 0.65);
+}
+
+.flt-sm-hero-title {
+  margin: 0 0 20px;
+  font-size: clamp(2.1rem, 3.8vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.09;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.flt-sm-hero-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 450px;
+}
+
+.flt-sm-hero-desc p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: #e5e5e5;
+}
+
+.flt-sm-hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flt-sm-hero-svg {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.58));
+}
+
+.flt-sm-wave-divider {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 70px;
+  margin-top: 2px;
+  pointer-events: none;
+}
+
+.flt-sm-wave-divider svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.flt-sm-wave-divider--subtle {
+  height: 58px;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   SECTION 2: SME SOLUTIONS (EXACT 3 + 2 + 3 GRID USING 24-COLUMN LAYOUT)
+   Row 1: 10 + 7 + 7 | Row 2: 12 + 12 | Row 3: 8 + 8 + 8
+   ========================================================================== */
+.flt-sm-solutions-section {
+  position: relative;
+  padding: 12px 0 32px;
+}
+
+.flt-sm-solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.flt-sm-grid-item {
+  display: flex;
+}
+
+.flt-sm-grid-item--r1-wide {
+  grid-column: span 10;
+}
+
+.flt-sm-grid-item--r1-compact {
+  grid-column: span 7;
+}
+
+.flt-sm-grid-item--r2-wide {
+  grid-column: span 12;
+}
+
+.flt-sm-grid-item--r3-compact {
+  grid-column: span 8;
+}
+
+.flt-sm-tilt-wrap {
+  width: 100%;
+  display: flex;
+}
+
+.flt-sm-solution-card {
+  position: relative;
+  width: 100%;
+  min-height: 152px;
+  padding: 18px 16px 18px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 140, 0, 0.56);
+  background:
+    radial-gradient(ellipse 88% 92% at 64% 48%, rgba(255, 140, 0, 0.25) 0%, rgba(164, 70, 11, 0.26) 48%, rgba(26, 15, 10, 0.95) 100%),
+    linear-gradient(135deg, #2d170b 0%, #170e09 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 150, 0.16),
+    inset 0 0 28px rgba(255, 115, 0, 0.1),
+    0 12px 28px rgba(0, 0, 0, 0.48);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.flt-sm-solution-card--compact {
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  padding: 18px 14px 18px 18px;
+}
+
+.flt-sm-solution-card:hover {
+  border-color: rgba(255, 193, 7, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 196, 0.28),
+    inset 0 0 34px rgba(255, 140, 0, 0.24),
+    0 16px 36px rgba(255, 107, 0, 0.24);
+}
+
+.flt-sm-card-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.flt-sm-card-left h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.flt-sm-solution-card--compact .flt-sm-card-left h2 {
+  font-size: 1.02rem;
+}
+
+.flt-sm-card-bar {
+  width: 34px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffc107, #ff6b00);
+  opacity: 0.9;
+}
+
+.flt-sm-card-arrow {
+  margin-top: 2px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffc107 0%, #ff8c00 100%);
+  color: #160c04;
+  box-shadow: 0 4px 12px rgba(255, 140, 0, 0.45);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.flt-sm-solution-card:hover .flt-sm-card-arrow {
+  transform: translateX(4px);
+  box-shadow: 0 6px 16px rgba(255, 193, 7, 0.68);
+}
+
+.flt-sm-card-illus {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 118px;
+}
+
+.flt-sm-card-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 118px;
+  display: block;
+}
+
+/* ==========================================================================
+   SECTION 3: CONNECTED SMALL BUSINESS ECOSYSTEM
+   ========================================================================== */
+.flt-sm-ecosystem-section {
+  position: relative;
+  padding: 6px 0 6px;
+}
+
+.flt-sm-eco-svg {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
+}
+
+/* ==========================================================================
+   SECTION 4: FINAL BUSINESS CTA + PRESERVED INDUSTRIES NAV
+   ========================================================================== */
+.flt-sm-final-section {
+  position: relative;
+  padding: 16px 0 44px;
+}
+
+.flt-sm-final-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.flt-sm-final-copy {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.flt-sm-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px 38px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff6b00 0%, #ff9800 50%, #ffc107 100%);
+  color: #160c04;
+  font-size: 1.14rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow:
+    0 0 34px rgba(255, 140, 0, 0.48),
+    0 12px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, filter 0.24s ease;
+}
+
+.flt-sm-primary-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 44px rgba(255, 193, 7, 0.65),
+    0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.flt-sm-final-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flt-sm-final-svg {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.58));
+}
+
+.flt-sm-bottom-nav {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 140, 0, 0.22);
+  background: rgba(25, 15, 10, 0.68);
+  backdrop-filter: blur(8px);
+}
+
+.flt-sm-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff3c4;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.flt-sm-back-link:hover {
+  color: #ffc107;
+  transform: translateX(-2px);
+}
+
+.flt-sm-related-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.flt-sm-related-label {
+  font-size: 0.84rem;
+  color: #d6c8b8;
+  margin-right: 4px;
+}
+
+.flt-sm-related-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 140, 0, 0.38);
+  background: rgba(255, 107, 0, 0.12);
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.flt-sm-related-pill:hover {
+  border-color: #ffc107;
+  background: rgba(255, 140, 0, 0.24);
+  color: #fff3c4;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .flt-sm-solutions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flt-sm-grid-item--r1-wide,
+  .flt-sm-grid-item--r1-compact,
+  .flt-sm-grid-item--r2-wide,
+  .flt-sm-grid-item--r3-compact {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .flt-sm-hero-grid,
+  .flt-sm-final-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-sm-hero-desc {
+    max-width: 640px;
+  }
+
+  .flt-sm-hero-svg,
+  .flt-sm-final-svg {
+    max-width: 560px;
+  }
+
+  .flt-sm-final-copy {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .flt-sm-container {
+    padding: 0 18px;
+  }
+
+  .flt-sm-hero {
+    padding: 24px 0 30px;
+  }
+
+  .flt-sm-solutions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-sm-solution-card,
+  .flt-sm-solution-card--compact {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .flt-sm-card-illus {
+    justify-content: center;
+    height: 116px;
+  }
+
+  .flt-sm-primary-cta {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 1rem;
+  }
+
+  .flt-sm-bottom-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

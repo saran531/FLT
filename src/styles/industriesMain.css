@@ -1,0 +1,520 @@
+/* ==========================================================================
+   INDUSTRIES PAGE (ISOLATED STYLES)
+   Brand Palette: #FF6B00, #FF8C00, #FFC107, #FFF3C4, #151515, #24130D
+   ========================================================================== */
+
+.flt-in-page {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 75% 42% at 72% 8%, rgba(255, 140, 0, 0.24) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 45% at 50% 48%, rgba(255, 107, 0, 0.14) 0%, transparent 68%),
+    radial-gradient(ellipse 84% 38% at 50% 94%, rgba(255, 140, 0, 0.26) 0%, transparent 64%),
+    linear-gradient(180deg, #13110f 0%, #1d120c 38%, #15110e 72%, #1d1009 100%);
+  color: #ffffff;
+  overflow-x: hidden;
+  padding-top: 84px;
+}
+
+.flt-in-universe-bg {
+  position: fixed !important;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.56;
+}
+
+.flt-in-glow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(88px);
+}
+
+.flt-in-glow--top {
+  top: 32px;
+  left: 68%;
+  width: 600px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(255, 165, 20, 0.24) 0%, rgba(255, 107, 0, 0.06) 58%, transparent 76%);
+}
+
+.flt-in-glow--mid {
+  top: 50%;
+  width: 680px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(255, 140, 0, 0.14) 0%, transparent 72%);
+}
+
+.flt-in-glow--bottom {
+  bottom: 0;
+  width: 840px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(255, 130, 0, 0.28) 0%, transparent 74%);
+}
+
+.flt-in-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 28px;
+  box-sizing: border-box;
+}
+
+.flt-in-gold-text {
+  background: linear-gradient(135deg, #ffc107 0%, #ff9800 58%, #ff6b00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==========================================================================
+   SECTION 1: HERO
+   ========================================================================== */
+.flt-in-hero {
+  position: relative;
+  padding: 36px 0 36px;
+}
+
+.flt-in-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.flt-in-hero-title {
+  margin: 0 0 20px;
+  font-size: clamp(2.1rem, 3.7vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.09;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.flt-in-hero-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 455px;
+}
+
+.flt-in-hero-desc p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: #e5e5e5;
+}
+
+.flt-in-hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flt-in-hero-illus-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+}
+
+.flt-in-hero-svg-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.58));
+}
+
+.flt-in-hero-center-emblem {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: 16%;
+  aspect-ratio: 1;
+  border-radius: 22px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, rgba(64, 32, 12, 0.94) 0%, rgba(24, 13, 8, 0.96) 100%);
+  border: 2px solid rgba(255, 193, 7, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 196, 0.3),
+    0 0 32px rgba(255, 140, 0, 0.52);
+  pointer-events: none;
+}
+
+.flt-in-hero-center-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.flt-in-wave-divider {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 70px;
+  margin-top: 2px;
+  pointer-events: none;
+}
+
+.flt-in-wave-divider svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.flt-in-wave-divider--subtle {
+  height: 58px;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   SECTION 2: INDUSTRY CATEGORY CARDS (2 WIDE + 3 COMPACT)
+   ========================================================================== */
+.flt-in-cards-section {
+  position: relative;
+  padding: 12px 0 28px;
+}
+
+.flt-in-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.flt-in-grid-item {
+  display: flex;
+}
+
+.flt-in-grid-item--wide {
+  grid-column: span 3;
+}
+
+.flt-in-grid-item--compact {
+  grid-column: span 2;
+}
+
+.flt-in-tilt-wrap {
+  width: 100%;
+  display: flex;
+}
+
+.flt-in-industry-card {
+  position: relative;
+  width: 100%;
+  min-height: 152px;
+  padding: 20px 54px 20px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 140, 0, 0.56);
+  background:
+    radial-gradient(ellipse 88% 92% at 64% 48%, rgba(255, 140, 0, 0.25) 0%, rgba(164, 70, 11, 0.26) 48%, rgba(26, 15, 10, 0.95) 100%),
+    linear-gradient(135deg, #2d170b 0%, #170e09 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 150, 0.16),
+    inset 0 0 28px rgba(255, 115, 0, 0.1),
+    0 12px 28px rgba(0, 0, 0, 0.48);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.flt-in-industry-card--wide {
+  min-height: 162px;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  padding: 22px 60px 22px 28px;
+}
+
+.flt-in-industry-card:hover {
+  border-color: rgba(255, 193, 7, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 196, 0.28),
+    inset 0 0 34px rgba(255, 140, 0, 0.24),
+    0 16px 36px rgba(255, 107, 0, 0.24);
+}
+
+.flt-in-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flt-in-card-text h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.flt-in-industry-card--wide .flt-in-card-text h2 {
+  font-size: 1.32rem;
+}
+
+.flt-in-card-bar {
+  width: 36px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffc107, #ff6b00);
+  opacity: 0.9;
+}
+
+.flt-in-card-illus {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 118px;
+}
+
+.flt-in-industry-card--wide .flt-in-card-illus {
+  height: 128px;
+}
+
+.flt-in-card-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 128px;
+  display: block;
+}
+
+.flt-in-card-arrow {
+  position: absolute;
+  right: 16px;
+  bottom: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffc107 0%, #ff8c00 100%);
+  color: #160c04;
+  box-shadow: 0 4px 14px rgba(255, 140, 0, 0.5);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.flt-in-industry-card:hover .flt-in-card-arrow {
+  transform: translateX(4px);
+  box-shadow: 0 6px 18px rgba(255, 193, 7, 0.72);
+}
+
+/* ==========================================================================
+   SECTION 3: CONNECTED INDUSTRY ECOSYSTEM STRIP
+   ========================================================================== */
+.flt-in-ecosystem-section {
+  position: relative;
+  padding: 6px 0 8px;
+}
+
+.flt-in-eco-strip-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.flt-in-eco-strip-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
+}
+
+.flt-in-strip-center-emblem {
+  position: absolute;
+  left: 42.1%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: 8.2%;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, rgba(64, 32, 12, 0.94) 0%, rgba(24, 13, 8, 0.96) 100%);
+  border: 2px solid rgba(255, 193, 7, 0.88);
+  box-shadow: 0 0 28px rgba(255, 140, 0, 0.52);
+  pointer-events: none;
+}
+
+.flt-in-strip-center-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   SECTION 4: FINAL BUSINESS CTA
+   ========================================================================== */
+.flt-in-final-section {
+  position: relative;
+  padding: 16px 0 46px;
+}
+
+.flt-in-final-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.flt-in-final-copy h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.85rem, 3.3vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.flt-in-final-copy p {
+  margin: 0 0 26px;
+  max-width: 470px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #e5e5e5;
+}
+
+.flt-in-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 38px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff6b00 0%, #ff9800 50%, #ffc107 100%);
+  color: #160c04;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow:
+    0 0 34px rgba(255, 140, 0, 0.48),
+    0 12px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, filter 0.24s ease;
+}
+
+.flt-in-primary-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 44px rgba(255, 193, 7, 0.65),
+    0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.flt-in-final-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flt-in-final-svg {
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 38px rgba(0, 0, 0, 0.58));
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .flt-in-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flt-in-grid-item--wide,
+  .flt-in-grid-item--compact {
+    grid-column: span 1;
+  }
+
+  .flt-in-grid-item--compact:last-child {
+    grid-column: span 2;
+  }
+
+  .flt-in-industry-card--wide .flt-in-card-text h2 {
+    font-size: 1.16rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .flt-in-hero-grid,
+  .flt-in-final-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-in-hero-desc,
+  .flt-in-final-copy p {
+    max-width: 640px;
+  }
+
+  .flt-in-hero-illus-wrap,
+  .flt-in-final-svg {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 768px) {
+  .flt-in-container {
+    padding: 0 18px;
+  }
+
+  .flt-in-hero {
+    padding: 24px 0 30px;
+  }
+
+  .flt-in-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-in-grid-item--wide,
+  .flt-in-grid-item--compact,
+  .flt-in-grid-item--compact:last-child {
+    grid-column: span 1;
+  }
+
+  .flt-in-industry-card,
+  .flt-in-industry-card--wide {
+    grid-template-columns: 1fr;
+    padding: 18px 50px 18px 20px;
+    gap: 12px;
+  }
+
+  .flt-in-card-illus,
+  .flt-in-industry-card--wide .flt-in-card-illus {
+    justify-content: center;
+    height: 116px;
+  }
+
+  .flt-in-primary-cta {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .flt-in-hero-center-emblem {
+    border-radius: 14px;
+    padding: 6px;
+  }
+
+  .flt-in-strip-center-emblem {
+    border-radius: 10px;
+    padding: 4px;
+  }
+}

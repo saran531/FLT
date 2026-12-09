@@ -1,29 +1,25 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Sparkles,
   ArrowRight,
-  ChevronRight,
-  Eye,
-  Target,
   ShieldCheck,
   Lightbulb,
   HeartHandshake,
   BookOpen,
   Award,
   Zap,
-  Users,
-  TrendingUp,
-  Bot,
-  Cpu,
-  Layers,
   CheckCircle2,
   Check,
+  Code2,
+  Cpu,
+  Palette,
+  Megaphone,
+  GraduationCap,
+  User,
+  Sparkles,
 } from 'lucide-react'
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground'
-import DigitalBlueprintGrid from '../../components/effects/DigitalBlueprintGrid'
 import TiltCard from '../../components/effects/TiltCard'
-import CinematicDivider from '../../components/effects/CinematicDivider'
 import AboutWallIntro from '../../components/aboutIntro/AboutWallIntro'
 import CrackHeading from '../../components/aboutIntro/CrackHeading'
 import SequentialSection, {
@@ -31,35 +27,40 @@ import SequentialSection, {
   SectionSupport,
 } from '../../components/aboutIntro/SequentialSection'
 import { useIntro } from '../../context/IntroContext'
+import aboutHero3dImg from '../../assets/about/about-hero-3d.jpg'
+import aboutGlobe3dImg from '../../assets/about/about-globe-3d.jpg'
+import whyCore3dImg from '../../assets/home/why-core-3d.jpg'
+import aboutOurStoryImg from '../../assets/about/about-our-story.webp'
+import aboutOurVisionImg from '../../assets/about/about-our-vision.webp'
+import aboutOurMissionImg from '../../assets/about/about-our-mission.webp'
+import aboutOurPhilosophyImg from '../../assets/about/about-our-philosophy.webp'
+import aboutOurCommitmentImg from '../../assets/about/about-our-commitment.webp'
+import aboutFinalCtaImg from '../../assets/about/about-final-cta.webp'
 import '../../styles/about.css'
 
 const HERO_HEADING_SEGMENTS = [
   { text: 'Empowering', tone: 'base' },
-  { text: 'People.', tone: 'orange' },
+  { text: 'People.', tone: 'base' },
   { text: 'Enabling', tone: 'base' },
-  { text: 'Businesses.', tone: 'yellow' },
-  { text: 'Enriching', tone: 'base' },
+  { text: 'Businesses.', tone: 'base' },
+  { text: 'Enriching', tone: 'gradient' },
   { text: 'Lives.', tone: 'gradient' },
-]
-
-const EXPLORE_HEADING_SEGMENTS = [
-  { text: 'Discover Our Story, Pillars &', tone: 'base' },
-  { text: 'Leadership.', tone: 'gradient' },
 ]
 
 const WHO_HEADING_SEGMENTS = [
   { text: 'A Partner in Your Digital and', tone: 'base' },
-  { text: 'Business Growth Journey.', tone: 'gradient' },
+  { text: 'Business Growth Journey.', tone: 'base' },
 ]
 
 const STORY_HEADING_SEGMENTS = [
-  { text: 'Built on Knowledge. Driven by Innovation.', tone: 'base' },
+  { text: 'Built on Knowledge.', tone: 'base' },
+  { text: 'Driven by Innovation.', tone: 'base' },
   { text: 'Inspired by Possibilities.', tone: 'gradient' },
 ]
 
 const VALUES_HEADING_SEGMENTS = [
-  { text: 'The Principles That', tone: 'base' },
-  { text: 'Guide Us.', tone: 'gradient' },
+  { text: 'The Principles', tone: 'base' },
+  { text: 'That Guide Us.', tone: 'base' },
 ]
 
 const PHILO_HEADING_SEGMENTS = [
@@ -69,17 +70,73 @@ const PHILO_HEADING_SEGMENTS = [
 
 const FOUNDER_HEADING_SEGMENTS = [
   { text: 'Leadership Driven by Business Understanding', tone: 'base' },
-  { text: 'and Innovation.', tone: 'gradient' },
+  { text: 'and Innovation.', tone: 'base' },
 ]
 
 const COMMIT_HEADING_SEGMENTS = [
   { text: 'Your Growth Is the Purpose', tone: 'base' },
-  { text: 'Behind Our Work.', tone: 'gradient' },
+  { text: 'Behind Our Work.', tone: 'base' },
 ]
 
 const CTA_HEADING_SEGMENTS = [
   { text: "Let's Build Something", tone: 'base' },
   { text: 'Meaningful Together.', tone: 'gradient' },
+]
+
+const CORE_VALUES_LEFT = [
+  {
+    icon: ShieldCheck,
+    title: 'Integrity',
+    description: 'We believe in honesty, transparency and responsible business practices.',
+  },
+  {
+    icon: HeartHandshake,
+    title: 'Customer Commitment',
+    description:
+      'We place customer objectives and real business needs at the centre of our approach.',
+  },
+  {
+    icon: Award,
+    title: 'Excellence',
+    description: 'We strive for quality, consistency and continuous improvement.',
+  },
+]
+
+const CORE_VALUES_RIGHT = [
+  {
+    icon: Lightbulb,
+    title: 'Innovation',
+    description: 'We continuously explore new ideas and technologies to create better solutions.',
+  },
+  {
+    icon: BookOpen,
+    title: 'Knowledge & Learning',
+    description:
+      'We believe continuous learning is essential for individual and organisational growth.',
+  },
+  {
+    icon: Zap,
+    title: 'Empowerment',
+    description: 'We aim to make technology and knowledge useful, accessible and impactful.',
+  },
+]
+
+const FOUNDER_HIGHLIGHTS = [
+  'Retail Branch Banking',
+  'Team Management',
+  'Project Management & Consultant in IT & ITES',
+  'E-Commerce & Social Media Manager',
+  'Google Workspace & Microsoft Admin Console Management',
+  'Industrial & Financial Trainer',
+]
+
+const FOUNDER_AFFILIATIONS = [
+  'Founder of Faithandlifetech and MyIncome.Care.',
+  'Business Process Automation Consultant and Enabler.',
+  'Training Partner of EDII-TN.',
+  'Provisional Zone Trainer associated with JCI Madurai Central.',
+  'Founding Trustee of Income Care Trust.',
+  'Former banking professional with over seven years of experience.',
 ]
 
 function AboutUs() {
@@ -137,10 +194,10 @@ function AboutUs() {
   return (
     <div className="flt-about" style={{ position: 'relative' }}>
       {/* =====================================================================
-          SECTION 01 – ABOUT HERO (Wall-Breaking & Letter Emergence Stage)
+          SECTION 1 – ABOUT US HERO (Preserves Existing Wall-Breaking Intro)
           ===================================================================== */}
       <section
-        className={`flt-about-hero${introStage !== 'complete' ? ' flt-about-hero--wall-active' : ''}`}
+        className={`flt-about-hero${introStage !== 'complete' ? ' flt-about-hero--wall-active' : ''}${heroSupportRevealed ? ' flt-about-hero--revealed' : ''}`}
         aria-label="About Us Hero"
         style={{ position: 'relative', overflow: 'hidden' }}
       >
@@ -155,7 +212,8 @@ function AboutUs() {
           />
         )}
 
-        <DigitalUniverseBackground variant="subtle" nodeCount={36} />
+        <DigitalUniverseBackground variant="dark" nodeCount={34} />
+        <div className="flt-about-hero-ambient" aria-hidden="true" />
         <div
           className="container"
           style={{ position: 'relative', zIndex: introStage !== 'complete' ? 'auto' : 2 }}
@@ -164,13 +222,13 @@ function AboutUs() {
             className="flt-about-hero-grid"
             style={{ pointerEvents: heroSupportRevealed ? 'auto' : 'none' }}
           >
-            {/* Content Column */}
+            {/* Left Side: Label, CrackHeading, Copy & Value Pills */}
             <div className="flt-about-hero-content">
               <div
-                className={`flt-about-badge ${heroSupportRevealed ? 'flt-about-hero-support-revealed' : 'flt-about-hero-support-hidden'}`}
+                className={`flt-about-eyebrow ${heroSupportRevealed ? 'flt-about-hero-support-revealed' : 'flt-about-hero-support-hidden'}`}
               >
-                <span className="flt-about-badge-dot"></span>
-                <span>About Faithandlifetech</span>
+                <span className="flt-about-eyebrow-line" aria-hidden="true" />
+                <span>ABOUT US</span>
               </div>
 
               <CrackHeading
@@ -204,1002 +262,666 @@ function AboutUs() {
                 className={`flt-about-hero-pills ${heroSupportRevealed ? 'flt-about-hero-support-revealed' : 'flt-about-hero-support-hidden'}`}
               >
                 <div className="flt-about-pill-item">
-                  <CheckCircle2 size={16} className="flt-about-pill-icon" />
+                  <CheckCircle2 size={15} className="flt-about-pill-icon" aria-hidden="true" />
                   <span>We understand your business</span>
                 </div>
                 <div className="flt-about-pill-item">
-                  <CheckCircle2 size={16} className="flt-about-pill-icon" />
+                  <CheckCircle2 size={15} className="flt-about-pill-icon" aria-hidden="true" />
                   <span>Technology that works for you</span>
                 </div>
                 <div className="flt-about-pill-item">
-                  <CheckCircle2 size={16} className="flt-about-pill-icon" />
+                  <CheckCircle2 size={15} className="flt-about-pill-icon" aria-hidden="true" />
                   <span>Practical solutions for meaningful progress</span>
                 </div>
               </div>
             </div>
 
-            {/* Visual Column */}
+            {/* Right Side: Premium Human/Technology Illustration */}
             <div
               className={`flt-about-hero-visual-wrapper ${heroSupportRevealed ? 'flt-about-hero-visual-revealed' : 'flt-about-hero-visual-hidden'}`}
             >
-              <div className="flt-about-hero-visual-box">
-                <div className="flt-about-hero-glow"></div>
-
-                <div className="flt-about-hero-orbit-canvas" role="region" aria-label="About Us Capabilities Ecosystem Orbit">
-                  {/* Static Ambient Orbit Rings */}
-                  <svg
-                    viewBox="0 0 440 440"
-                    fill="none"
-                    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none', zIndex: 1 }}
-                    aria-hidden="true"
-                  >
-                    <circle
-                      cx="220"
-                      cy="220"
-                      r="146"
-                      stroke="#FFC107"
-                      strokeWidth="1.5"
-                      strokeDasharray="4 6"
-                      opacity="0.45"
-                    />
-                    <circle
-                      cx="220"
-                      cy="220"
-                      r="98"
-                      stroke="#FF6B00"
-                      strokeWidth="1.5"
-                      strokeDasharray="6 6"
-                      opacity="0.35"
-                    />
-                  </svg>
-
-                  {/* Rotating Orbital Track: Circuit Lines + 5 Orbit Nodes */}
-                  <div className="flt-orbit-track">
-                    <svg
-                      viewBox="0 0 440 440"
-                      fill="none"
-                      style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none' }}
-                      aria-hidden="true"
-                    >
-                      {/* Radial Connectors */}
-                      <line x1="220" y1="220" x2="220" y2="74" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-                      <line x1="220" y1="220" x2="358.85" y2="174.88" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-                      <line x1="220" y1="220" x2="305.82" y2="338.12" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
-                      <line x1="220" y1="220" x2="134.18" y2="338.12" stroke="#FFC107" strokeWidth="2" strokeOpacity="0.4" />
-                      <line x1="220" y1="220" x2="81.15" y2="174.88" stroke="#FF8C00" strokeWidth="2" strokeOpacity="0.4" />
-
-                      {/* Inter-node perimeter lines */}
-                      <line x1="220" y1="74" x2="358.85" y2="174.88" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                      <line x1="358.85" y1="174.88" x2="305.82" y2="338.12" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                      <line x1="305.82" y1="338.12" x2="134.18" y2="338.12" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                      <line x1="134.18" y1="338.12" x2="81.15" y2="174.88" stroke="#FFC107" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                      <line x1="81.15" y1="174.88" x2="220" y2="74" stroke="#FF6B00" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                    </svg>
-
-                    {/* Orbiting Capability Nodes */}
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-1">
-                      <div className="flt-about-orbit-card" tabIndex={0} role="button" aria-label="Connected People" title="Connected People">
-                        <Users size={16} color="#FF6B00" />
-                        <span>Connected People</span>
-                      </div>
-                    </div>
-
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-2">
-                      <div className="flt-about-orbit-card" tabIndex={0} role="button" aria-label="Business Growth" title="Business Growth">
-                        <TrendingUp size={16} color="#FF6B00" />
-                        <span>Business Growth</span>
-                      </div>
-                    </div>
-
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-3">
-                      <div className="flt-about-orbit-card" tabIndex={0} role="button" aria-label="AI & Innovation" title="AI & Innovation">
-                        <Bot size={16} color="#FF6B00" />
-                        <span>AI &amp; Innovation</span>
-                      </div>
-                    </div>
-
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-4">
-                      <div className="flt-about-orbit-card" tabIndex={0} role="button" aria-label="Digital Systems" title="Digital Systems">
-                        <Cpu size={16} color="#FF6B00" />
-                        <span>Digital Systems</span>
-                      </div>
-                    </div>
-
-                    <div className="flt-orbit-node-holder flt-orbit-node-holder--5-5">
-                      <div className="flt-about-orbit-card" tabIndex={0} role="button" aria-label="Knowledge Hub" title="Knowledge Hub">
-                        <BookOpen size={16} color="#FF6B00" />
-                        <span>Knowledge Hub</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Center Node (Fixed stationary) */}
-                  <div className="flt-about-center-badge" style={{ zIndex: 5 }} aria-label="Faith & Life Core">
-                    <Sparkles size={28} />
-                    <span>FAITH &amp; LIFE</span>
-                  </div>
-                </div>
-              </div>
+              <div className="flt-about-hero-visual-glow" aria-hidden="true" />
+              <img
+                src={aboutHero3dImg}
+                alt="Technology professional interacting with floating analytics, laptop, team, and globe UI modules beside a glowing digital globe"
+                className="flt-about-hero-img"
+              />
             </div>
           </div>
         </div>
       </section>
 
       <div className={belowVisible ? 'flt-about-below-visible' : 'flt-about-below-hidden'}>
-      {/* Cinematic Transition */}
-      <CinematicDivider type="beam" tag="CORPORATE PILLARS &amp; ARCHITECTURE" />
+        {/* =====================================================================
+            SECTION 2 – A PARTNER IN YOUR DIGITAL AND BUSINESS GROWTH JOURNEY
+            ===================================================================== */}
+        <SequentialSection
+          order={1}
+          unlockedOrder={unlockedOrder}
+          belowVisible={belowVisible}
+          forceAll={forceAll}
+          reducedMotion={reducedMotion}
+          onVisible={handleSectionVisible}
+          onComplete={handleSectionComplete}
+        >
+          <section
+            id="who-we-are"
+            className="flt-about-partner-section"
+            aria-label="A Partner in Your Digital and Business Growth Journey"
+          >
+            <div className="flt-about-light-glow" aria-hidden="true" />
+            <div className="container flt-about-inner">
+              <div className="flt-about-partner-grid">
+                {/* Left: Central Glowing Digital Globe + 5 Capability Cards */}
+                <SectionSupport className="flt-about-globe-hub" delay={1}>
+                  <div className="flt-about-globe-center">
+                    <img
+                      src={aboutGlobe3dImg}
+                      alt="Glowing golden digital globe on a holographic pedestal"
+                      className="flt-about-globe-img"
+                      loading="lazy"
+                    />
+                  </div>
 
-      {/* =====================================================================
-          ABOUT US SUBPAGE EXPLORATION CARDS
-          ===================================================================== */}
-      <SequentialSection
-        order={1}
-        unlockedOrder={unlockedOrder}
-        belowVisible={belowVisible}
-        forceAll={forceAll}
-        reducedMotion={reducedMotion}
-        onVisible={handleSectionVisible}
-        onComplete={handleSectionComplete}
-      >
-        <section className="flt-about-subnav-section" aria-label="About Us Sections">
-          <div className="container">
-            <div className="flt-about-header" style={{ marginBottom: '32px' }}>
-              <SectionSupport className="flt-about-badge">
-                <span className="flt-about-badge-dot"></span>
-                <span>Explore About Us</span>
-              </SectionSupport>
-              <SectionCrackHeading
-                as="h2"
-                className="flt-about-title"
-                style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.2rem)' }}
-                segments={EXPLORE_HEADING_SEGMENTS}
-              />
+                  <div className="flt-about-cap-chip flt-about-cap-chip--top">
+                    <span className="flt-about-cap-chip-icon">
+                      <Cpu size={18} aria-hidden="true" />
+                    </span>
+                    <span className="flt-about-cap-chip-label">AI</span>
+                  </div>
+
+                  <div className="flt-about-cap-chip flt-about-cap-chip--upper-left">
+                    <span className="flt-about-cap-chip-icon">
+                      <Code2 size={18} aria-hidden="true" />
+                    </span>
+                    <span className="flt-about-cap-chip-label">Technology</span>
+                  </div>
+
+                  <div className="flt-about-cap-chip flt-about-cap-chip--upper-right">
+                    <span className="flt-about-cap-chip-icon">
+                      <Palette size={18} aria-hidden="true" />
+                    </span>
+                    <span className="flt-about-cap-chip-label">Creativity</span>
+                  </div>
+
+                  <div className="flt-about-cap-chip flt-about-cap-chip--lower-left">
+                    <span className="flt-about-cap-chip-icon">
+                      <Megaphone size={18} aria-hidden="true" />
+                    </span>
+                    <span className="flt-about-cap-chip-label">Digital Marketing</span>
+                  </div>
+
+                  <div className="flt-about-cap-chip flt-about-cap-chip--lower-right">
+                    <span className="flt-about-cap-chip-icon">
+                      <GraduationCap size={18} aria-hidden="true" />
+                    </span>
+                    <span className="flt-about-cap-chip-label">Professional Development</span>
+                  </div>
+                </SectionSupport>
+
+                {/* Right: Heading + Existing Content */}
+                <div className="flt-about-partner-content">
+                  <SectionCrackHeading
+                    as="h2"
+                    className="flt-about-heading flt-about-heading--accent-bar"
+                    segments={WHO_HEADING_SEGMENTS}
+                  />
+
+                  <SectionSupport as="p" className="flt-about-body-p">
+                    Faithandlifetech is a business enablement and digital transformation
+                    company focused on helping startups, SMEs, professionals, educational
+                    institutions and organisations embrace technology and achieve their
+                    business objectives.
+                  </SectionSupport>
+
+                  <SectionSupport as="p" className="flt-about-body-p" delay={1}>
+                    We bring together technology solutions, digital marketing, creative
+                    services, AI adoption, business automation and professional development.
+                  </SectionSupport>
+
+                  <SectionSupport as="p" className="flt-about-body-p" delay={1}>
+                    Our approach goes beyond delivering individual services. We seek to
+                    understand the bigger picture of every business and identify
+                    opportunities where technology and knowledge can create meaningful
+                    improvements.
+                  </SectionSupport>
+
+                  <SectionSupport as="p" className="flt-about-body-p flt-about-body-p--strong" delay={2}>
+                    We aim to make digital transformation practical, approachable and
+                    valuable.
+                  </SectionSupport>
+                </div>
+              </div>
             </div>
+          </section>
+        </SequentialSection>
 
-            <SectionSupport className="flt-about-subnav-grid">
-            <TiltCard>
-              <a href="#who-we-are" className="flt-about-subnav-card" style={{ height: '100%' }}>
-                <div>
-                  <div className="flt-about-subnav-card-top">
-                    <div className="flt-about-subnav-icon">
-                      <Layers size={22} />
-                    </div>
-                    <ChevronRight size={16} color="var(--color-primary-orange)" />
-                  </div>
-                  <h3 className="flt-about-subnav-title" style={{ marginTop: '16px' }}>
-                    Company Overview
-                  </h3>
-                  <p className="flt-about-subnav-desc">
-                    Learn about our origins, foundational pillars, and commitment to accessible technology.
-                  </p>
-                </div>
-                <span className="flt-about-subnav-link">
-                  <span>View Overview</span>
-                  <ArrowRight size={14} />
-                </span>
-              </a>
-            </TiltCard>
+        {/* =====================================================================
+            SECTION 3 – OUR STORY (Dark Section)
+            ===================================================================== */}
+        <SequentialSection
+          order={2}
+          unlockedOrder={unlockedOrder}
+          belowVisible={belowVisible}
+          forceAll={forceAll}
+          reducedMotion={reducedMotion}
+          onVisible={handleSectionVisible}
+          onComplete={handleSectionComplete}
+        >
+          <section className="flt-about-story-section" aria-label="Our Story">
+            <DigitalUniverseBackground variant="dark" nodeCount={26} />
+            <div className="flt-about-dark-glow" aria-hidden="true" />
+            <div className="container flt-about-inner">
+              <div className="flt-about-story-grid">
+                <div className="flt-about-story-left">
+                  <SectionSupport className="flt-about-eyebrow">
+                    <span className="flt-about-eyebrow-line" aria-hidden="true" />
+                    <span>Our Story</span>
+                  </SectionSupport>
 
-            <TiltCard delay={50}>
-              <a href="#vision-mission" className="flt-about-subnav-card" style={{ height: '100%' }}>
-                <div>
-                  <div className="flt-about-subnav-card-top">
-                    <div className="flt-about-subnav-icon">
-                      <Eye size={22} />
-                    </div>
-                    <ChevronRight size={16} color="var(--color-primary-orange)" />
-                  </div>
-                  <h3 className="flt-about-subnav-title" style={{ marginTop: '16px' }}>
-                    Vision, Mission &amp; Values
-                  </h3>
-                  <p className="flt-about-subnav-desc">
-                    Explore our future aspiration, driving purpose, and the six core principles that guide us.
-                  </p>
+                  <SectionCrackHeading
+                    as="h2"
+                    className="flt-about-heading flt-about-heading--white"
+                    segments={STORY_HEADING_SEGMENTS}
+                  />
                 </div>
-                <span className="flt-about-subnav-link">
-                  <span>View Principles</span>
-                  <ArrowRight size={14} />
-                </span>
-              </a>
-            </TiltCard>
 
-            <TiltCard delay={100}>
-              <a href="#founder-leadership" className="flt-about-subnav-card" style={{ height: '100%' }}>
-                <div>
-                  <div className="flt-about-subnav-card-top">
-                    <div className="flt-about-subnav-icon">
-                      <Award size={22} />
-                    </div>
-                    <ChevronRight size={16} color="var(--color-primary-orange)" />
-                  </div>
-                  <h3 className="flt-about-subnav-title" style={{ marginTop: '16px' }}>
-                    Leadership
-                  </h3>
-                  <p className="flt-about-subnav-desc">
-                    Meet our leadership, professional background spanning banking, automation and training.
+                <SectionSupport className="flt-about-story-copy">
+                  <p className="flt-about-dark-p">
+                    Every business journey begins with a belief that something can be
+                    better.
                   </p>
-                </div>
-                <span className="flt-about-subnav-link">
-                  <span>View Leadership</span>
-                  <ArrowRight size={14} />
-                </span>
-              </a>
-            </TiltCard>
+                  <p className="flt-about-dark-p">
+                    Faithandlifetech is built around the belief that technology should not
+                    be limited to large organisations or those with extensive resources.
+                    Businesses of different sizes, professionals and emerging entrepreneurs
+                    should also have the opportunity to benefit from digital innovation.
+                  </p>
+                  <p className="flt-about-dark-p">
+                    We bring together business understanding, technology and a passion for
+                    knowledge to help people and organisations navigate their growth
+                    journey.
+                  </p>
+                  <p className="flt-about-dark-p flt-about-dark-p--highlight">
+                    Our journey is driven by a simple idea: when people gain access to the
+                    right knowledge, tools and support, possibilities become opportunities.
+                  </p>
+                </SectionSupport>
 
-            <TiltCard delay={150}>
-              <a href="#our-commitment" className="flt-about-subnav-card" style={{ height: '100%' }}>
-                <div>
-                  <div className="flt-about-subnav-card-top">
-                    <div className="flt-about-subnav-icon">
-                      <ShieldCheck size={22} />
-                    </div>
-                    <ChevronRight size={16} color="var(--color-primary-orange)" />
+                <SectionSupport className="flt-about-story-media" delay={1}>
+                  <img
+                    src={aboutOurStoryImg}
+                    alt="Stacked books topped with an analytics laptop, glowing lightbulb, and an illuminated golden mountain pathway leading toward a flag at sunrise"
+                    className="flt-about-recreated-img flt-about-recreated-img--story"
+                    loading="lazy"
+                  />
+                </SectionSupport>
+              </div>
+
+              {/* Preserved Foundational Pillars Strip */}
+              <SectionSupport className="flt-story-pillars-strip" delay={2}>
+                <div className="flt-story-pillar-pill">
+                  <BookOpen size={18} className="flt-story-pillar-pill-icon" aria-hidden="true" />
+                  <div>
+                    <strong>Knowledge:</strong> Built on a deep understanding of business
+                    operations and continuous learning.
                   </div>
-                  <h3 className="flt-about-subnav-title" style={{ marginTop: '16px' }}>
-                    Why Us
-                  </h3>
-                  <p className="flt-about-subnav-desc">
-                    Discover our commitment to your growth, integrated capabilities and practical approach.
-                  </p>
                 </div>
-                <span className="flt-about-subnav-link">
-                  <span>Why Choose Us</span>
-                  <ArrowRight size={14} />
-                </span>
-              </a>
-            </TiltCard>
+                <div className="flt-story-pillar-pill">
+                  <Lightbulb size={18} className="flt-story-pillar-pill-icon" aria-hidden="true" />
+                  <div>
+                    <strong>Innovation:</strong> Driven by practical technologies that solve
+                    real challenges and simplify processes.
+                  </div>
+                </div>
+                <div className="flt-story-pillar-pill">
+                  <Sparkles size={18} className="flt-story-pillar-pill-icon" aria-hidden="true" />
+                  <div>
+                    <strong>Possibilities:</strong> Inspired by the belief that with the
+                    right tools, potential turns into measurable growth.
+                  </div>
+                </div>
               </SectionSupport>
             </div>
           </section>
-      </SequentialSection>
+        </SequentialSection>
 
-      {/* Cinematic Transition */}
-      <CinematicDivider type="glow-line" tag="SYS.FLT // WHO WE ARE" />
+        {/* =====================================================================
+            SECTION 4 – OUR VISION AND OUR MISSION
+            ===================================================================== */}
+        <SequentialSection
+          order={3}
+          unlockedOrder={unlockedOrder}
+          belowVisible={belowVisible}
+          forceAll={forceAll}
+          reducedMotion={reducedMotion}
+          hasHeading={false}
+          onVisible={handleSectionVisible}
+          onComplete={handleSectionComplete}
+        >
+          <section
+            id="vision-mission"
+            className="flt-about-vm-section"
+            aria-label="Our Vision and Our Mission"
+          >
+            <div className="container flt-about-inner">
+              <SectionSupport className="flt-about-vm-grid">
+                <TiltCard className="flt-about-vm-panel" maxTilt={4} scale={1.01}>
+                  <div className="flt-about-vm-panel-content">
+                    <h2 className="flt-about-vm-title">Our Vision</h2>
+                    <p className="flt-about-body-p">
+                      To empower businesses and individuals through accessible technology,
+                      knowledge and innovation, creating opportunities for sustainable
+                      growth and a better future.
+                    </p>
+                  </div>
+                  <div className="flt-about-vm-panel-art">
+                    <img
+                      src={aboutOurVisionImg}
+                      alt="Sunlit mountain peak with a glowing golden-orange concentric target and arrow at the summit"
+                      className="flt-about-recreated-img flt-about-recreated-img--vm"
+                      loading="lazy"
+                    />
+                  </div>
+                </TiltCard>
 
-      {/* =====================================================================
-          SECTION 02 – WHO WE ARE (Digital Blueprint Grid)
-          ===================================================================== */}
-      <SequentialSection
-        order={2}
-        unlockedOrder={unlockedOrder}
-        belowVisible={belowVisible}
-        forceAll={forceAll}
-        reducedMotion={reducedMotion}
-        onVisible={handleSectionVisible}
-        onComplete={handleSectionComplete}
-      >
-        <section id="who-we-are" className="flt-about-section flt-about-section--subtle" aria-label="Who We Are" style={{ position: 'relative' }}>
-          <DigitalBlueprintGrid variant="light" codeStamp="SYS.FLT // IDENTITY.01" />
-          <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-            <div className="flt-who-grid">
-              <div className="flt-who-content">
-                <SectionSupport className="flt-about-badge">
-                  <span className="flt-about-badge-dot"></span>
-                  <span>Who We Are</span>
-                </SectionSupport>
+                <TiltCard className="flt-about-vm-panel" maxTilt={4} scale={1.01}>
+                  <div className="flt-about-vm-panel-content">
+                    <h2 className="flt-about-vm-title">Our Mission</h2>
+                    <p className="flt-about-body-p">
+                      To deliver practical, reliable and innovative technology and business
+                      solutions that help our customers strengthen their digital presence,
+                      improve efficiency, develop capabilities and achieve meaningful
+                      progress.
+                    </p>
+                  </div>
+                  <div className="flt-about-vm-panel-art">
+                    <img
+                      src={aboutOurMissionImg}
+                      alt="Gleaming 3D golden mechanical gear hovering over an illuminated concentric circular platform"
+                      className="flt-about-recreated-img flt-about-recreated-img--vm"
+                      loading="lazy"
+                    />
+                  </div>
+                </TiltCard>
+              </SectionSupport>
+            </div>
+          </section>
+        </SequentialSection>
 
-                <SectionCrackHeading
-                  as="h2"
-                  className="flt-about-title"
-                  segments={WHO_HEADING_SEGMENTS}
-                />
+        {/* =====================================================================
+            SECTION 5 – OUR CORE VALUES (Dark Hub-and-Spoke Section)
+            ===================================================================== */}
+        <SequentialSection
+          order={4}
+          unlockedOrder={unlockedOrder}
+          belowVisible={belowVisible}
+          forceAll={forceAll}
+          reducedMotion={reducedMotion}
+          onVisible={handleSectionVisible}
+          onComplete={handleSectionComplete}
+        >
+          <section className="flt-about-values-section" aria-label="Our Core Values">
+            <DigitalUniverseBackground variant="dark" nodeCount={26} />
+            <div className="flt-about-dark-glow flt-about-dark-glow--center" aria-hidden="true" />
+            <div className="container flt-about-inner">
+              <div className="flt-about-values-layout">
+                <div className="flt-about-values-intro">
+                  <SectionSupport className="flt-about-eyebrow">
+                    <span className="flt-about-eyebrow-line" aria-hidden="true" />
+                    <span>Our Core Values</span>
+                  </SectionSupport>
 
-                <SectionSupport as="p" className="flt-who-p">
-                  Faithandlifetech is a business enablement and digital transformation company
-                  focused on helping startups, SMEs, professionals, educational institutions and
-                  organisations embrace technology and achieve their business objectives.
-                </SectionSupport>
+                  <SectionCrackHeading
+                    as="h2"
+                    className="flt-about-heading flt-about-heading--white"
+                    segments={VALUES_HEADING_SEGMENTS}
+                  />
+                </div>
 
-                <SectionSupport as="p" className="flt-who-p" delay={1}>
-                  We bring together technology solutions, digital marketing, creative services,
-                  AI adoption, business automation and professional development.
-                </SectionSupport>
+                <SectionSupport className="flt-about-values-hub">
+                  {/* Connector Lines Behind Hub */}
+                  <svg
+                    className="flt-about-values-connectors"
+                    viewBox="0 0 900 420"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M450 210 L235 72" stroke="url(#valLineGrad)" strokeWidth="1.4" strokeDasharray="4 4" />
+                    <path d="M450 210 L215 210" stroke="url(#valLineGrad)" strokeWidth="1.4" strokeDasharray="4 4" />
+                    <path d="M450 210 L235 348" stroke="url(#valLineGrad)" strokeWidth="1.4" strokeDasharray="4 4" />
+                    <path d="M450 210 L665 72" stroke="url(#valLineGrad)" strokeWidth="1.4" strokeDasharray="4 4" />
+                    <path d="M450 210 L685 210" stroke="url(#valLineGrad)" strokeWidth="1.4" strokeDasharray="4 4" />
+                    <path d="M450 210 L665 348" stroke="url(#valLineGrad)" strokeWidth="1.4" strokeDasharray="4 4" />
+                    <defs>
+                      <linearGradient id="valLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#FF6B00" stopOpacity="0.65" />
+                        <stop offset="100%" stopColor="#FFC107" stopOpacity="0.65" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
 
-                <SectionSupport as="p" className="flt-who-p" delay={1}>
-                  Our approach goes beyond delivering individual services. We seek to
-                  understand the bigger picture of every business and identify opportunities where
-                  technology and knowledge can create meaningful improvements.
-                </SectionSupport>
+                  {/* Left 3 Value Cards */}
+                  <div className="flt-about-values-col flt-about-values-col--left">
+                    {CORE_VALUES_LEFT.map((val) => {
+                      const IconComp = val.icon
+                      return (
+                        <div key={val.title} className="flt-about-value-pill">
+                          <div className="flt-about-value-circle" aria-hidden="true">
+                            <IconComp size={20} />
+                          </div>
+                          <div>
+                            <h3 className="flt-about-value-title">{val.title}</h3>
+                            <p className="flt-about-value-desc">{val.description}</p>
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
 
-                <SectionSupport className="flt-who-quote" delay={2}>
-                  We aim to make digital transformation practical, approachable and valuable.
+                  {/* Center Glowing Golden Cube */}
+                  <div className="flt-about-values-core">
+                    <div className="flt-about-values-core-glow" aria-hidden="true" />
+                    <img
+                      src={whyCore3dImg}
+                      alt="Glowing golden isometric technology cube core"
+                      className="flt-about-values-core-img"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  {/* Right 3 Value Cards */}
+                  <div className="flt-about-values-col flt-about-values-col--right">
+                    {CORE_VALUES_RIGHT.map((val) => {
+                      const IconComp = val.icon
+                      return (
+                        <div key={val.title} className="flt-about-value-pill">
+                          <div className="flt-about-value-circle" aria-hidden="true">
+                            <IconComp size={20} />
+                          </div>
+                          <div>
+                            <h3 className="flt-about-value-title">{val.title}</h3>
+                            <p className="flt-about-value-desc">{val.description}</p>
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
                 </SectionSupport>
               </div>
+            </div>
+          </section>
+        </SequentialSection>
 
-              {/* Visual Composition */}
-              <SectionSupport delay={1}>
-                <div className="flt-who-visual-card">
-                  <div className="flt-who-visual-header">
-                    <span className="flt-who-visual-title">Integrated Capabilities</span>
-                    <span className="flt-about-badge">Core Domains</span>
-                  </div>
-
-                  <div className="flt-who-caps-list">
-                    <div className="flt-who-cap-item">
-                      <div className="flt-who-cap-icon">
-                        <Cpu size={22} />
-                      </div>
-                      <span className="flt-who-cap-text">Technology Solutions</span>
-                    </div>
-
-                    <div className="flt-who-cap-item">
-                      <div className="flt-who-cap-icon">
-                        <TrendingUp size={22} />
-                      </div>
-                      <span className="flt-who-cap-text">Digital Marketing &amp; Creative Services</span>
-                    </div>
-
-                    <div className="flt-who-cap-item">
-                      <div className="flt-who-cap-icon">
-                        <Bot size={22} />
-                      </div>
-                      <span className="flt-who-cap-text">AI Adoption &amp; Automation</span>
-                    </div>
-
-                    <div className="flt-who-cap-item">
-                      <div className="flt-who-cap-icon">
-                        <Layers size={22} />
-                      </div>
-                      <span className="flt-who-cap-text">Business Automation &amp; Systems</span>
-                    </div>
-
-                    <div className="flt-who-cap-item">
-                      <div className="flt-who-cap-icon">
-                        <BookOpen size={22} />
-                      </div>
-                      <span className="flt-who-cap-text">Professional Development &amp; Training</span>
-                    </div>
-                  </div>
+        {/* =====================================================================
+            SECTION 6 – OUR PHILOSOPHY (3-Column Light Layout)
+            ===================================================================== */}
+        <SequentialSection
+          order={5}
+          unlockedOrder={unlockedOrder}
+          belowVisible={belowVisible}
+          forceAll={forceAll}
+          reducedMotion={reducedMotion}
+          onVisible={handleSectionVisible}
+          onComplete={handleSectionComplete}
+        >
+          <section className="flt-about-philo-section" aria-label="Our Philosophy">
+            <div className="container flt-about-inner">
+              <div className="flt-about-three-col">
+                <div className="flt-about-three-col-left">
+                  <SectionSupport className="flt-about-kicker">Our Philosophy</SectionSupport>
+                  <SectionCrackHeading
+                    as="h2"
+                    className="flt-about-heading"
+                    segments={PHILO_HEADING_SEGMENTS}
+                  />
                 </div>
-              </SectionSupport>
-            </div>
-          </div>
-        </section>
-      </SequentialSection>
 
-      {/* Cinematic Transition */}
-      <CinematicDivider type="glow-line" tag="FOUNDATIONAL PILLARS" />
+                <SectionSupport className="flt-about-three-col-center" delay={1}>
+                  <img
+                    src={aboutOurPhilosophyImg}
+                    alt="Business executive standing before a glowing golden holographic world globe flanked by floating technology UI panels"
+                    className="flt-about-recreated-img flt-about-recreated-img--feature"
+                    loading="lazy"
+                  />
+                </SectionSupport>
 
-      {/* =====================================================================
-          SECTION 03 – OUR STORY
-          ===================================================================== */}
-      <SequentialSection
-        order={3}
-        unlockedOrder={unlockedOrder}
-        belowVisible={belowVisible}
-        forceAll={forceAll}
-        reducedMotion={reducedMotion}
-        onVisible={handleSectionVisible}
-        onComplete={handleSectionComplete}
-      >
-        <section className="flt-about-section" aria-label="Our Story" style={{ position: 'relative' }}>
-          <DigitalBlueprintGrid variant="light" codeStamp="SYS.FLT // PILLARS.03" />
-          <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-            <div className="flt-about-header">
-              <SectionSupport className="flt-about-badge">
-                <span className="flt-about-badge-dot"></span>
-                <span>Our Story</span>
-              </SectionSupport>
-              <SectionCrackHeading
-                as="h2"
-                className="flt-about-title"
-                segments={STORY_HEADING_SEGMENTS}
-              />
-            </div>
-
-            <div className="flt-story-grid">
-              <SectionSupport className="flt-story-text-block">
-                <p className="flt-story-p">
-                  Every business journey begins with a belief that something can be better.
-                </p>
-
-                <p className="flt-story-p">
-                  Faithandlifetech is built around the belief that technology should not be
-                  limited to large organisations or those with extensive resources. Businesses
-                  of different sizes, professionals and emerging entrepreneurs should also have
-                  the opportunity to benefit from digital innovation.
-                </p>
-
-                <p className="flt-story-p">
-                  We bring together business understanding, technology and a passion for
-                  knowledge to help people and organisations navigate their growth journey.
-                </p>
-
-                <p className="flt-story-p" style={{ fontWeight: 600, color: 'var(--color-primary-text)' }}>
-                  Our journey is driven by a simple idea: when people gain access to the right
-                  knowledge, tools and support, possibilities become opportunities.
-                </p>
-              </SectionSupport>
-
-              {/* Three Foundational Pillars */}
-              <SectionSupport className="flt-story-pillars-row" delay={1}>
-              <TiltCard>
-                <div className="flt-story-pillar-card" style={{ height: '100%' }}>
-                  <div className="flt-story-pillar-icon">
-                    <BookOpen size={26} />
-                  </div>
-                  <h3 className="flt-story-pillar-title">Knowledge</h3>
-                  <p className="flt-story-pillar-tagline">
-                    Built on a deep understanding of business operations and continuous learning.
+                <SectionSupport className="flt-about-three-col-right" delay={1}>
+                  <p className="flt-about-body-p">
+                    We do not see technology as an end in itself.
                   </p>
-                </div>
-              </TiltCard>
-
-              <TiltCard delay={60}>
-                <div className="flt-story-pillar-card" style={{ height: '100%' }}>
-                  <div className="flt-story-pillar-icon">
-                    <Lightbulb size={26} />
-                  </div>
-                  <h3 className="flt-story-pillar-title">Innovation</h3>
-                  <p className="flt-story-pillar-tagline">
-                    Driven by practical technologies that solve real challenges and simplify processes.
+                  <p className="flt-about-body-p">
+                    We see it as a way to simplify work, unlock opportunities, improve
+                    productivity and help people achieve more.
                   </p>
-                </div>
-              </TiltCard>
-
-              <TiltCard delay={120}>
-                <div className="flt-story-pillar-card" style={{ height: '100%' }}>
-                  <div className="flt-story-pillar-icon">
-                    <Sparkles size={26} />
-                  </div>
-                  <h3 className="flt-story-pillar-title">Possibilities</h3>
-                  <p className="flt-story-pillar-tagline">
-                    Inspired by the belief that with the right tools, potential turns into measurable growth.
+                  <p className="flt-about-body-p">
+                    Our philosophy is to combine technological possibilities with human
+                    understanding and business knowledge.
                   </p>
-                </div>
-              </TiltCard>
-              </SectionSupport>
+                  <p className="flt-about-body-p">
+                    Because true progress is not measured only by the technology we
+                    implement, but by the positive difference it creates.
+                  </p>
+                </SectionSupport>
+              </div>
             </div>
-          </div>
-        </section>
-      </SequentialSection>
+          </section>
+        </SequentialSection>
 
-      {/* Cinematic Transition */}
-      <CinematicDivider type="beam" tag="PURPOSE &amp; ASPIRATION" />
+        {/* =====================================================================
+            SECTION 7 – FOUNDER PROFILE
+            ===================================================================== */}
+        <SequentialSection
+          order={6}
+          unlockedOrder={unlockedOrder}
+          belowVisible={belowVisible}
+          forceAll={forceAll}
+          reducedMotion={reducedMotion}
+          onVisible={handleSectionVisible}
+          onComplete={handleSectionComplete}
+        >
+          <section
+            id="founder-leadership"
+            className="flt-about-founder-section"
+            aria-label="Founder Profile"
+          >
+            <div className="container flt-about-inner">
+              <div className="flt-about-founder-layout">
+                {/* Col 1: Section Label & Heading */}
+                <div className="flt-about-founder-intro">
+                  <SectionSupport className="flt-about-eyebrow flt-about-eyebrow--light">
+                    <span className="flt-about-eyebrow-line" aria-hidden="true" />
+                    <span>Founder Profile</span>
+                  </SectionSupport>
 
-      {/* =====================================================================
-          SECTIONS 04 & 05 – OUR VISION & OUR MISSION
-          ===================================================================== */}
-      <SequentialSection
-        order={4}
-        unlockedOrder={unlockedOrder}
-        belowVisible={belowVisible}
-        forceAll={forceAll}
-        reducedMotion={reducedMotion}
-        hasHeading={false}
-        onVisible={handleSectionVisible}
-        onComplete={handleSectionComplete}
-      >
-        <section id="vision-mission" className="flt-about-section flt-about-section--subtle" aria-label="Vision and Mission">
-          <div className="container">
-            <SectionSupport className="flt-vm-grid">
-              {/* SECTION 04 – OUR VISION */}
-              <TiltCard>
-                <div className="flt-vm-card flt-vm-card--vision" style={{ height: '100%' }}>
-                  <div className="flt-vm-card-top">
-                    <div className="flt-vm-icon-box">
-                      <Eye size={28} />
-                    </div>
-                    <div>
-                      <div className="flt-about-badge" style={{ marginBottom: '6px' }}>
-                        <span className="flt-about-badge-dot"></span>
-                        <span>Future Aspiration</span>
+                  <SectionCrackHeading
+                    as="h2"
+                    className="flt-about-heading"
+                    segments={FOUNDER_HEADING_SEGMENTS}
+                  />
+                </div>
+
+                {/* Col 2: Dedicated Founder Photo Placeholder */}
+                <SectionSupport className="flt-about-founder-photo-col" delay={1}>
+                  <div
+                    className="flt-founder-photo-frame"
+                    role="img"
+                    aria-label="Founder photograph placeholder for JFM R. Gokulnath"
+                  >
+                    <div className="flt-founder-photo-accent" aria-hidden="true" />
+                    <div className="flt-founder-photo-card">
+                      <div className="flt-founder-photo-icon-ring" aria-hidden="true">
+                        <User size={44} strokeWidth={1.6} />
                       </div>
-                      <h3 className="flt-vm-card-title">Our Vision</h3>
+                      <span className="flt-founder-photo-label">Founder Photo</span>
+                      <span className="flt-founder-photo-sub">(Add Your Photo)</span>
                     </div>
                   </div>
-                  <p className="flt-vm-card-text">
-                    To empower businesses and individuals through accessible technology, knowledge
-                    and innovation, creating opportunities for sustainable growth and a better
-                    future.
+                </SectionSupport>
+
+                {/* Col 3: Name, Designation & Existing Bio */}
+                <SectionSupport className="flt-about-founder-bio" delay={1}>
+                  <div className="flt-founder-identity">
+                    <h3 className="flt-founder-name">JFM R. Gokulnath</h3>
+                    <div className="flt-founder-designation">Founder – Faithandlifetech</div>
+                  </div>
+
+                  <p className="flt-about-body-p">
+                    JFM R. Gokulnath is an entrepreneur, business process automation
+                    consultant and technology enabler with a professional background
+                    spanning banking, business operations, entrepreneurship and training.
                   </p>
-                </div>
-              </TiltCard>
-
-              {/* SECTION 05 – OUR MISSION */}
-              <TiltCard delay={80}>
-                <div className="flt-vm-card flt-vm-card--mission" style={{ height: '100%' }}>
-                  <div className="flt-vm-card-top">
-                    <div className="flt-vm-icon-box">
-                      <Target size={28} />
-                    </div>
-                    <div>
-                      <div className="flt-about-badge" style={{ marginBottom: '6px' }}>
-                        <span className="flt-about-badge-dot"></span>
-                        <span>Purpose in Action</span>
-                      </div>
-                      <h3 className="flt-vm-card-title">Our Mission</h3>
-                    </div>
-                  </div>
-                  <p className="flt-vm-card-text">
-                    To deliver practical, reliable and innovative technology and business solutions
-                    that help our customers strengthen their digital presence, improve efficiency,
-                    develop capabilities and achieve meaningful progress.
+                  <p className="flt-about-body-p">
+                    With over seven years of banking experience and involvement in
+                    supporting more than 25 companies across India and Malaysia, he brings
+                    practical business understanding to technology adoption and operational
+                    improvement.
                   </p>
-                </div>
-              </TiltCard>
-            </SectionSupport>
-          </div>
-        </section>
-      </SequentialSection>
-
-      {/* Cinematic Transition */}
-      <CinematicDivider type="gradient" tag="GUIDING PRINCIPLES" />
-
-      {/* =====================================================================
-          SECTION 06 – OUR CORE VALUES
-          ===================================================================== */}
-      <SequentialSection
-        order={5}
-        unlockedOrder={unlockedOrder}
-        belowVisible={belowVisible}
-        forceAll={forceAll}
-        reducedMotion={reducedMotion}
-        onVisible={handleSectionVisible}
-        onComplete={handleSectionComplete}
-      >
-        <section className="flt-about-section" aria-label="Our Core Values" style={{ position: 'relative' }}>
-          <DigitalBlueprintGrid variant="light" codeStamp="SYS.FLT // ETHICS.06" />
-          <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-            <div className="flt-about-header">
-              <SectionSupport className="flt-about-badge">
-                <span className="flt-about-badge-dot"></span>
-                <span>Core Values</span>
-              </SectionSupport>
-              <SectionCrackHeading
-                as="h2"
-                className="flt-about-title"
-                segments={VALUES_HEADING_SEGMENTS}
-              />
-            </div>
-
-            <SectionSupport className="flt-values-grid">
-            {/* Value 1: Integrity */}
-            <TiltCard>
-              <div className="flt-value-card" style={{ height: '100%' }}>
-                <div className="flt-value-card-top">
-                  <div className="flt-value-icon">
-                    <ShieldCheck size={24} />
-                  </div>
-                  <span className="flt-value-num">01</span>
-                </div>
-                <h3 className="flt-value-title">1. Integrity</h3>
-                <p className="flt-value-desc">
-                  We believe in honesty, transparency and responsible business practices.
-                </p>
-              </div>
-            </TiltCard>
-
-            {/* Value 2: Innovation */}
-            <TiltCard delay={40}>
-              <div className="flt-value-card" style={{ height: '100%' }}>
-                <div className="flt-value-card-top">
-                  <div className="flt-value-icon">
-                    <Lightbulb size={24} />
-                  </div>
-                  <span className="flt-value-num">02</span>
-                </div>
-                <h3 className="flt-value-title">2. Innovation</h3>
-                <p className="flt-value-desc">
-                  We continuously explore new ideas and technologies to create better solutions.
-                </p>
-              </div>
-            </TiltCard>
-
-            {/* Value 3: Customer Commitment */}
-            <TiltCard delay={80}>
-              <div className="flt-value-card" style={{ height: '100%' }}>
-                <div className="flt-value-card-top">
-                  <div className="flt-value-icon">
-                    <HeartHandshake size={24} />
-                  </div>
-                  <span className="flt-value-num">03</span>
-                </div>
-                <h3 className="flt-value-title">3. Customer Commitment</h3>
-                <p className="flt-value-desc">
-                  We place customer objectives and real business needs at the centre of our approach.
-                </p>
-              </div>
-            </TiltCard>
-
-            {/* Value 4: Knowledge & Learning */}
-            <TiltCard delay={120}>
-              <div className="flt-value-card" style={{ height: '100%' }}>
-                <div className="flt-value-card-top">
-                  <div className="flt-value-icon">
-                    <BookOpen size={24} />
-                  </div>
-                  <span className="flt-value-num">04</span>
-                </div>
-                <h3 className="flt-value-title">4. Knowledge &amp; Learning</h3>
-                <p className="flt-value-desc">
-                  We believe continuous learning is essential for individual and organisational growth.
-                </p>
-              </div>
-            </TiltCard>
-
-            {/* Value 5: Excellence */}
-            <TiltCard delay={160}>
-              <div className="flt-value-card" style={{ height: '100%' }}>
-                <div className="flt-value-card-top">
-                  <div className="flt-value-icon">
-                    <Award size={24} />
-                  </div>
-                  <span className="flt-value-num">05</span>
-                </div>
-                <h3 className="flt-value-title">5. Excellence</h3>
-                <p className="flt-value-desc">
-                  We strive for quality, consistency and continuous improvement.
-                </p>
-              </div>
-            </TiltCard>
-
-            {/* Value 6: Empowerment */}
-            <TiltCard delay={200}>
-              <div className="flt-value-card" style={{ height: '100%' }}>
-                <div className="flt-value-card-top">
-                  <div className="flt-value-icon">
-                    <Zap size={24} />
-                  </div>
-                  <span className="flt-value-num">06</span>
-                </div>
-                <h3 className="flt-value-title">6. Empowerment</h3>
-                <p className="flt-value-desc">
-                  We aim to make technology and knowledge useful, accessible and impactful.
-                </p>
-              </div>
-            </TiltCard>
-            </SectionSupport>
-          </div>
-        </section>
-      </SequentialSection>
-
-      {/* Cinematic Transition */}
-      <CinematicDivider type="beam" tag="TRANSFORMATION PHILOSOPHY" />
-
-      {/* =====================================================================
-          SECTION 07 – OUR PHILOSOPHY
-          ===================================================================== */}
-      <SequentialSection
-        order={6}
-        unlockedOrder={unlockedOrder}
-        belowVisible={belowVisible}
-        forceAll={forceAll}
-        reducedMotion={reducedMotion}
-        onVisible={handleSectionVisible}
-        onComplete={handleSectionComplete}
-      >
-        <section className="flt-about-section flt-about-section--dark flt-philo-section" aria-label="Our Philosophy" style={{ position: 'relative' }}>
-          <DigitalBlueprintGrid variant="dark" codeStamp="SYS.FLT // PHILO.01" />
-          <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-            <div className="flt-philo-grid">
-              <div className="flt-philo-content">
-                <SectionSupport className="flt-about-badge flt-about-badge--dark">
-                  <span className="flt-about-badge-dot"></span>
-                  <span>Our Philosophy</span>
+                  <p className="flt-about-body-p">
+                    His professional journey also includes entrepreneurship, training,
+                    community development and business enablement initiatives.
+                  </p>
+                  <p className="flt-about-body-p">
+                    As the Founder of Faithandlifetech, he is committed to helping
+                    businesses and individuals leverage technology, knowledge and
+                    innovation to create meaningful opportunities.
+                  </p>
                 </SectionSupport>
 
-                <SectionCrackHeading
-                  as="h2"
-                  className="flt-about-title"
-                  segments={PHILO_HEADING_SEGMENTS}
-                />
-
-                <SectionSupport as="p" className="flt-philo-lead">
-                  We do not see technology as an end in itself.
-                </SectionSupport>
-
-                <SectionSupport as="p" className="flt-philo-p" delay={1}>
-                  We see it as a way to simplify work, unlock opportunities, improve productivity
-                  and help people achieve more.
-                </SectionSupport>
-
-                <SectionSupport as="p" className="flt-philo-p" delay={1}>
-                  Our philosophy is to combine technological possibilities with human
-                  understanding and business knowledge.
-                </SectionSupport>
-
-                <SectionSupport className="flt-philo-quote-box" delay={2}>
-                  Because true progress is not measured only by the technology we implement, but
-                  by the positive difference it creates.
+                {/* Col 4: Profile Highlights Card */}
+                <SectionSupport className="flt-about-founder-highlights-col" delay={2}>
+                  <div className="flt-founder-highlights-card">
+                    <h4 className="flt-founder-highlights-heading">Profile Highlights</h4>
+                    <ul className="flt-founder-highlights-list">
+                      {FOUNDER_HIGHLIGHTS.map((item) => (
+                        <li key={item} className="flt-founder-highlight-row">
+                          <span className="flt-founder-check-badge" aria-hidden="true">
+                            <Check size={12} strokeWidth={3} />
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </SectionSupport>
               </div>
 
-              {/* Right Visual Breakdown */}
-              <SectionSupport delay={1}>
-                <div className="flt-philo-visual-card">
-                  <div className="flt-philo-equation-item">
-                    <div className="flt-philo-eq-icon">
-                      <Cpu size={22} />
-                    </div>
-                    <div>
-                      <div className="flt-philo-eq-title">Technological Possibilities</div>
-                      <div className="flt-philo-eq-desc">Modern tools, platforms &amp; AI architectures</div>
-                    </div>
+              {/* Preserved Existing Founder Credentials & Affiliations */}
+              <SectionSupport className="flt-founder-affiliations-bar" delay={2}>
+                {FOUNDER_AFFILIATIONS.map((item) => (
+                  <div key={item} className="flt-founder-affiliation-pill">
+                    <CheckCircle2
+                      size={15}
+                      className="flt-founder-affiliation-icon"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
                   </div>
-
-                  <div style={{ textAlign: 'center', color: 'var(--color-golden-yellow)', fontWeight: 800, fontSize: '1.2rem' }}>
-                    +
-                  </div>
-
-                  <div className="flt-philo-equation-item">
-                    <div className="flt-philo-eq-icon">
-                      <Users size={22} />
-                    </div>
-                    <div>
-                      <div className="flt-philo-eq-title">Human Understanding</div>
-                      <div className="flt-philo-eq-desc">Empathy, people needs &amp; practical workflows</div>
-                    </div>
-                  </div>
-
-                  <div style={{ textAlign: 'center', color: 'var(--color-golden-yellow)', fontWeight: 800, fontSize: '1.2rem' }}>
-                    +
-                  </div>
-
-                  <div className="flt-philo-equation-item">
-                    <div className="flt-philo-eq-icon">
-                      <TrendingUp size={22} />
-                    </div>
-                    <div>
-                      <div className="flt-philo-eq-title">Business Knowledge</div>
-                      <div className="flt-philo-eq-desc">Operational reality &amp; sustainable strategy</div>
-                    </div>
-                  </div>
-
-                  <div style={{ textAlign: 'center', color: 'var(--color-primary-orange)', fontWeight: 800, fontSize: '1.2rem' }}>
-                    =
-                  </div>
-
-                  <div className="flt-philo-equation-item" style={{ borderColor: 'rgba(255, 193, 7, 0.4)', background: 'rgba(255, 107, 0, 0.1)' }}>
-                    <div className="flt-philo-eq-icon" style={{ background: 'var(--gradient-brand)', color: 'white' }}>
-                      <Sparkles size={22} />
-                    </div>
-                    <div>
-                      <div className="flt-philo-eq-title" style={{ color: 'var(--color-golden-yellow)' }}>Meaningful Progress</div>
-                      <div className="flt-philo-eq-desc" style={{ color: '#E0E0E0' }}>Empowerment &amp; real-world business outcomes</div>
-                    </div>
-                  </div>
-                </div>
+                ))}
               </SectionSupport>
             </div>
-          </div>
-        </section>
-      </SequentialSection>
+          </section>
+        </SequentialSection>
 
-      {/* Cinematic Transition */}
-      <CinematicDivider type="glow-line" tag="FOUNDER LEADERSHIP" />
-
-      {/* =====================================================================
-          SECTION 08 – FOUNDER PROFILE
-          ===================================================================== */}
-      <SequentialSection
-        order={7}
-        unlockedOrder={unlockedOrder}
-        belowVisible={belowVisible}
-        forceAll={forceAll}
-        reducedMotion={reducedMotion}
-        onVisible={handleSectionVisible}
-        onComplete={handleSectionComplete}
-      >
-        <section id="founder-leadership" className="flt-about-section" aria-label="Founder Profile" style={{ position: 'relative' }}>
-          <DigitalBlueprintGrid variant="light" codeStamp="SYS.FLT // LEADERSHIP.01" />
-          <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-            <div className="flt-about-header">
-              <SectionSupport className="flt-about-badge">
-                <span className="flt-about-badge-dot"></span>
-                <span>Founder Leadership</span>
-              </SectionSupport>
-              <SectionCrackHeading
-                as="h2"
-                className="flt-about-title"
-                segments={FOUNDER_HEADING_SEGMENTS}
-              />
-            </div>
-
-            <SectionSupport className="flt-founder-grid">
-              {/* Left Side: Profile Card */}
-              <TiltCard>
-                <div className="flt-founder-card-side" style={{ height: '100%' }}>
-                  <div className="flt-founder-avatar-placeholder">
-                    <span className="flt-founder-initials">JRG</span>
-                  </div>
-                  <h3 className="flt-founder-name">JFM R. Gokulnath</h3>
-                  <div className="flt-founder-designation">Founder – Faithandlifetech</div>
-                </div>
-              </TiltCard>
-
-              {/* Right Side: Biography and Highlights */}
-              <div className="flt-founder-bio-side">
-              <p className="flt-founder-p">
-                JFM R. Gokulnath is an entrepreneur, business process automation consultant and
-                technology enabler with a professional background spanning banking, business
-                operations, entrepreneurship and training.
-              </p>
-
-              <p className="flt-founder-p">
-                With over seven years of banking experience and involvement in supporting more
-                than 25 companies across India and Malaysia, he brings practical business
-                understanding to technology adoption and operational improvement.
-              </p>
-
-              <p className="flt-founder-p">
-                His professional journey also includes entrepreneurship, training, community
-                development and business enablement initiatives.
-              </p>
-
-              <p className="flt-founder-p">
-                As the Founder of Faithandlifetech, he is committed to helping businesses and
-                individuals leverage technology, knowledge and innovation to create meaningful
-                opportunities.
-              </p>
-
-              {/* Additional Profile Highlights */}
-              <div className="flt-founder-highlights-box">
-                <div className="flt-founder-highlights-title">
-                  <Sparkles size={18} color="#FF6B00" />
-                  <span>Profile Highlights</span>
+        {/* =====================================================================
+            SECTION 8 – OUR COMMITMENT (3-Part Light Layout)
+            ===================================================================== */}
+        <SequentialSection
+          order={7}
+          unlockedOrder={unlockedOrder}
+          belowVisible={belowVisible}
+          forceAll={forceAll}
+          reducedMotion={reducedMotion}
+          onVisible={handleSectionVisible}
+          onComplete={handleSectionComplete}
+        >
+          <section
+            id="our-commitment"
+            className="flt-about-commit-section"
+            aria-label="Our Commitment"
+          >
+            <div className="container flt-about-inner">
+              <div className="flt-about-three-col">
+                <div className="flt-about-three-col-left">
+                  <SectionSupport className="flt-about-kicker">Our Commitment</SectionSupport>
+                  <SectionCrackHeading
+                    as="h2"
+                    className="flt-about-heading"
+                    segments={COMMIT_HEADING_SEGMENTS}
+                  />
                 </div>
 
-                <div className="flt-founder-highlight-item">
-                  <Check size={18} className="flt-founder-check-icon" />
-                  <span>Founder of Faithandlifetech and MyIncome.Care.</span>
-                </div>
-
-                <div className="flt-founder-highlight-item">
-                  <Check size={18} className="flt-founder-check-icon" />
-                  <span>Business Process Automation Consultant and Enabler.</span>
-                </div>
-
-                <div className="flt-founder-highlight-item">
-                  <Check size={18} className="flt-founder-check-icon" />
-                  <span>Training Partner of EDII-TN.</span>
-                </div>
-
-                <div className="flt-founder-highlight-item">
-                  <Check size={18} className="flt-founder-check-icon" />
-                  <span>Provisional Zone Trainer associated with JCI Madurai Central.</span>
-                </div>
-
-                <div className="flt-founder-highlight-item">
-                  <Check size={18} className="flt-founder-check-icon" />
-                  <span>Founding Trustee of Income Care Trust.</span>
-                </div>
-
-                <div className="flt-founder-highlight-item">
-                  <Check size={18} className="flt-founder-check-icon" />
-                  <span>Former banking professional with over seven years of experience.</span>
-                </div>
-              </div>
-              </div>
-            </SectionSupport>
-          </div>
-        </section>
-      </SequentialSection>
-
-      {/* Cinematic Transition */}
-      <CinematicDivider type="gradient" tag="OUR SHARED JOURNEY" />
-
-      {/* =====================================================================
-          SECTION 09 – OUR COMMITMENT
-          ===================================================================== */}
-      <SequentialSection
-        order={8}
-        unlockedOrder={unlockedOrder}
-        belowVisible={belowVisible}
-        forceAll={forceAll}
-        reducedMotion={reducedMotion}
-        onVisible={handleSectionVisible}
-        onComplete={handleSectionComplete}
-      >
-        <section id="our-commitment" className="flt-about-section flt-about-section--subtle" aria-label="Our Commitment" style={{ position: 'relative' }}>
-          <DigitalBlueprintGrid variant="light" codeStamp="SYS.FLT // COMMITMENT.01" />
-          <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-            <div className="flt-commit-box">
-              <div className="flt-commit-content">
-                <SectionSupport className="flt-about-badge">
-                  <span className="flt-about-badge-dot"></span>
-                  <span>Our Commitment</span>
+                <SectionSupport className="flt-about-three-col-center" delay={1}>
+                  <img
+                    src={aboutOurCommitmentImg}
+                    alt="Four business professionals looking toward a sunlit city skyline beneath a rising golden upward growth arrow"
+                    className="flt-about-recreated-img flt-about-recreated-img--commitment"
+                    loading="lazy"
+                  />
                 </SectionSupport>
 
-                <SectionCrackHeading
-                  as="h2"
-                  className="flt-about-title"
-                  segments={COMMIT_HEADING_SEGMENTS}
-                />
-
-                <SectionSupport as="p" className="flt-commit-p">
-                  We understand that every business has a story, every entrepreneur has a dream
-                  and every organisation has a vision.
-                </SectionSupport>
-
-                <SectionSupport as="p" className="flt-commit-p" delay={1}>
-                  We are committed to understanding those aspirations and exploring how
-                  technology, creativity and knowledge can help turn them into reality.
-                </SectionSupport>
-
-                <SectionSupport className="flt-commit-quote-accent" delay={2}>
-                  We want to grow alongside the businesses and people we empower.
+                <SectionSupport className="flt-about-three-col-right" delay={1}>
+                  <p className="flt-about-body-p">
+                    We understand that every business has a story, every entrepreneur has a
+                    dream and every organisation has a vision.
+                  </p>
+                  <p className="flt-about-body-p">
+                    We are committed to understanding those aspirations and exploring how
+                    technology, creativity and knowledge can help turn them into reality.
+                  </p>
+                  <p className="flt-about-body-p flt-about-body-p--strong">
+                    We want to grow alongside the businesses and people we empower.
+                  </p>
                 </SectionSupport>
               </div>
+            </div>
+          </section>
+        </SequentialSection>
 
-              {/* Visual Callout */}
-              <SectionSupport delay={1}>
-                <div className="flt-commit-visual-card">
-                  <div className="flt-commit-visual-stat">
-                    <div className="flt-commit-stat-icon">
-                      <Users size={22} />
-                    </div>
-                    <span className="flt-commit-stat-text">Every business has a story</span>
-                  </div>
+        {/* =====================================================================
+            SECTION 9 – FINAL CTA (Dark Section with Digital Handshake)
+            ===================================================================== */}
+        <SequentialSection
+          order={8}
+          unlockedOrder={unlockedOrder}
+          belowVisible={belowVisible}
+          forceAll={forceAll}
+          reducedMotion={reducedMotion}
+          onVisible={handleSectionVisible}
+          onComplete={handleSectionComplete}
+        >
+          <section className="flt-about-cta-section" aria-label="Final Call to Action">
+            <DigitalUniverseBackground variant="dark" nodeCount={30} />
+            <div className="flt-about-cta-glow" aria-hidden="true" />
+            <div className="container flt-about-inner">
+              <div className="flt-about-cta-grid">
+                <div className="flt-about-cta-left">
+                  <SectionCrackHeading
+                    as="h2"
+                    className="flt-about-cta-title"
+                    segments={CTA_HEADING_SEGMENTS}
+                  />
 
-                  <div className="flt-commit-visual-stat">
-                    <div className="flt-commit-stat-icon">
-                      <Lightbulb size={22} />
-                    </div>
-                    <span className="flt-commit-stat-text">Every entrepreneur has a dream</span>
-                  </div>
-
-                  <div className="flt-commit-visual-stat">
-                    <div className="flt-commit-stat-icon">
-                      <Target size={22} />
-                    </div>
-                    <span className="flt-commit-stat-text">Every organisation has a vision</span>
-                  </div>
-
-                  <div className="flt-commit-visual-stat" style={{ background: 'var(--color-surface-subtle)', borderColor: 'var(--color-primary-orange)' }}>
-                    <div className="flt-commit-stat-icon" style={{ background: 'var(--gradient-brand)', color: 'white' }}>
-                      <TrendingUp size={22} />
-                    </div>
-                    <span className="flt-commit-stat-text" style={{ color: 'var(--color-primary-orange)' }}>Growing together towards meaningful success</span>
-                  </div>
+                  <SectionSupport delay={1} className="flt-about-cta-action">
+                    <Link to="/contact" className="flt-about-btn-primary">
+                      <span>Connect With Us</span>
+                      <ArrowRight size={18} aria-hidden="true" />
+                    </Link>
+                  </SectionSupport>
                 </div>
-              </SectionSupport>
+
+                <SectionSupport className="flt-about-cta-right" delay={1}>
+                  <img
+                    src={aboutFinalCtaImg}
+                    alt="Close-up of two business professionals shaking hands illuminated by glowing golden wireframe digital network lines"
+                    className="flt-about-recreated-img flt-about-recreated-img--cta"
+                    loading="lazy"
+                  />
+                </SectionSupport>
+              </div>
             </div>
-          </div>
-        </section>
-      </SequentialSection>
-
-      {/* Cinematic Transition */}
-      <CinematicDivider type="beam" tag="CONNECT WITH FAITHANDLIFETECH" />
-
-      {/* =====================================================================
-          SECTION 10 – FINAL CTA
-          ===================================================================== */}
-      <SequentialSection
-        order={9}
-        unlockedOrder={unlockedOrder}
-        belowVisible={belowVisible}
-        forceAll={forceAll}
-        reducedMotion={reducedMotion}
-        onVisible={handleSectionVisible}
-        onComplete={handleSectionComplete}
-      >
-        <section className="flt-about-final-cta-section" aria-label="Final Call to Action" style={{ position: 'relative', overflow: 'hidden' }}>
-          <DigitalUniverseBackground variant="hero" nodeCount={32} />
-          <div className="flt-about-final-cta-mesh"></div>
-          <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-            <div className="flt-about-final-cta-box">
-              <SectionSupport className="flt-about-badge flt-about-badge--dark">
-                <span className="flt-about-badge-dot"></span>
-                <span>Let's Explore the Possibilities</span>
-              </SectionSupport>
-
-              <SectionCrackHeading
-                as="h2"
-                className="flt-about-final-cta-title"
-                segments={CTA_HEADING_SEGMENTS}
-              />
-
-              <SectionSupport delay={1} style={{ marginTop: '12px' }}>
-                <Link to="/contact" className="flt-about-btn-primary">
-                  <span>Connect With Us</span>
-                  <ArrowRight size={18} />
-                </Link>
-              </SectionSupport>
-            </div>
-          </div>
-        </section>
-      </SequentialSection>
+          </section>
+        </SequentialSection>
       </div>
     </div>
   )

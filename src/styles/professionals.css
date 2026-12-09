@@ -1,0 +1,546 @@
+/* ==========================================================================
+   PROFESSIONALS & CONSULTANTS PAGE (ISOLATED STYLES)
+   Brand Palette: #FF6B00, #FF8C00, #FFC107, #FFF3C4, #151515, #24130D
+   ========================================================================== */
+
+.flt-pr-page {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 75% 42% at 72% 8%, rgba(255, 140, 0, 0.24) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 45% at 50% 48%, rgba(255, 107, 0, 0.14) 0%, transparent 68%),
+    radial-gradient(ellipse 84% 38% at 50% 94%, rgba(255, 140, 0, 0.26) 0%, transparent 64%),
+    linear-gradient(180deg, #13110f 0%, #1d120c 38%, #15110e 72%, #1d1009 100%);
+  color: #ffffff;
+  overflow-x: hidden;
+  padding-top: 84px;
+}
+
+.flt-pr-universe-bg {
+  position: fixed !important;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.56;
+}
+
+.flt-pr-glow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(88px);
+}
+
+.flt-pr-glow--top {
+  top: 32px;
+  left: 68%;
+  width: 600px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(255, 165, 20, 0.24) 0%, rgba(255, 107, 0, 0.06) 58%, transparent 76%);
+}
+
+.flt-pr-glow--mid {
+  top: 50%;
+  width: 680px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(255, 140, 0, 0.14) 0%, transparent 72%);
+}
+
+.flt-pr-glow--bottom {
+  bottom: 0;
+  width: 840px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(255, 130, 0, 0.28) 0%, transparent 74%);
+}
+
+.flt-pr-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 28px;
+  box-sizing: border-box;
+}
+
+.flt-pr-gold-text {
+  background: linear-gradient(135deg, #ffc107 0%, #ff9800 58%, #ff6b00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==========================================================================
+   SECTION 1: HERO
+   ========================================================================== */
+.flt-pr-hero {
+  position: relative;
+  padding: 36px 0 36px;
+}
+
+.flt-pr-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.flt-pr-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f3ede5;
+  margin-bottom: 16px;
+}
+
+.flt-pr-eyebrow-bar {
+  display: inline-block;
+  width: 30px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffc107, #ff6b00);
+  box-shadow: 0 0 10px rgba(255, 193, 7, 0.65);
+}
+
+.flt-pr-hero-title {
+  margin: 0 0 20px;
+  font-size: clamp(2.1rem, 3.8vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.09;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.flt-pr-hero-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 455px;
+}
+
+.flt-pr-hero-desc p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: #e5e5e5;
+}
+
+.flt-pr-hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flt-pr-hero-illus-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+}
+
+.flt-pr-hero-svg-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.58));
+}
+
+.flt-pr-hero-brand-logo {
+  position: absolute;
+  left: 33.4%;
+  top: 7.4%;
+  width: 5.5%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.flt-pr-wave-divider {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 70px;
+  margin-top: 2px;
+  pointer-events: none;
+}
+
+.flt-pr-wave-divider svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.flt-pr-wave-divider--subtle {
+  height: 58px;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   SECTION 2: PROFESSIONAL SOLUTION CARDS (EXACT 3 + 4 GRID)
+   ========================================================================== */
+.flt-pr-solutions-section {
+  position: relative;
+  padding: 12px 0 28px;
+}
+
+.flt-pr-solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.flt-pr-grid-item {
+  display: flex;
+}
+
+.flt-pr-grid-item--r1 {
+  grid-column: span 4;
+}
+
+.flt-pr-grid-item--r2 {
+  grid-column: span 3;
+}
+
+.flt-pr-tilt-wrap {
+  width: 100%;
+  display: flex;
+}
+
+.flt-pr-solution-card {
+  position: relative;
+  width: 100%;
+  min-height: 148px;
+  padding: 16px 14px 16px 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 140, 0, 0.56);
+  background:
+    radial-gradient(ellipse 88% 92% at 64% 48%, rgba(255, 140, 0, 0.25) 0%, rgba(164, 70, 11, 0.26) 48%, rgba(26, 15, 10, 0.95) 100%),
+    linear-gradient(135deg, #2d170b 0%, #170e09 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 150, 0.16),
+    inset 0 0 28px rgba(255, 115, 0, 0.1),
+    0 12px 28px rgba(0, 0, 0, 0.48);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.flt-pr-solution-card--r2 {
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  padding: 16px 12px 16px 16px;
+}
+
+.flt-pr-solution-card:hover {
+  border-color: rgba(255, 193, 7, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 196, 0.28),
+    inset 0 0 34px rgba(255, 140, 0, 0.24),
+    0 16px 36px rgba(255, 107, 0, 0.24);
+}
+
+.flt-pr-card-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.flt-pr-card-left h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.flt-pr-solution-card--r2 .flt-pr-card-left h2 {
+  font-size: 0.98rem;
+}
+
+.flt-pr-card-bar {
+  width: 34px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffc107, #ff6b00);
+  opacity: 0.9;
+}
+
+.flt-pr-card-illus {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 112px;
+}
+
+.flt-pr-card-illus-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.flt-pr-card-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 112px;
+  display: block;
+}
+
+.flt-pr-c1-logo {
+  position: absolute;
+  left: 44%;
+  top: 22%;
+  width: 16%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   SECTION 3: CONNECTED PROFESSIONAL IDENTITY ECOSYSTEM
+   ========================================================================== */
+.flt-pr-ecosystem-section {
+  position: relative;
+  padding: 6px 0 6px;
+}
+
+.flt-pr-eco-illus-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.flt-pr-eco-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
+}
+
+.flt-pr-eco-brand-logo {
+  position: absolute;
+  left: 11.4%;
+  top: 66.2%;
+  width: 3.4%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   SECTION 4: FINAL CTA + PRESERVED INDUSTRIES NAV
+   ========================================================================== */
+.flt-pr-final-section {
+  position: relative;
+  padding: 16px 0 44px;
+}
+
+.flt-pr-final-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.flt-pr-final-copy {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.flt-pr-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px 38px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff6b00 0%, #ff9800 50%, #ffc107 100%);
+  color: #160c04;
+  font-size: 1.14rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow:
+    0 0 34px rgba(255, 140, 0, 0.48),
+    0 12px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, filter 0.24s ease;
+}
+
+.flt-pr-primary-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 44px rgba(255, 193, 7, 0.65),
+    0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.flt-pr-final-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flt-pr-final-svg {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.58));
+}
+
+.flt-pr-bottom-nav {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 140, 0, 0.22);
+  background: rgba(25, 15, 10, 0.68);
+  backdrop-filter: blur(8px);
+}
+
+.flt-pr-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff3c4;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.flt-pr-back-link:hover {
+  color: #ffc107;
+  transform: translateX(-2px);
+}
+
+.flt-pr-related-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.flt-pr-related-label {
+  font-size: 0.84rem;
+  color: #d6c8b8;
+  margin-right: 4px;
+}
+
+.flt-pr-related-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 140, 0, 0.38);
+  background: rgba(255, 107, 0, 0.12);
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.flt-pr-related-pill:hover {
+  border-color: #ffc107;
+  background: rgba(255, 140, 0, 0.24);
+  color: #fff3c4;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .flt-pr-solutions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flt-pr-grid-item--r1,
+  .flt-pr-grid-item--r2 {
+    grid-column: span 1;
+  }
+
+  .flt-pr-grid-item--r2:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 1024px) {
+  .flt-pr-hero-grid,
+  .flt-pr-final-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-pr-hero-desc {
+    max-width: 640px;
+  }
+
+  .flt-pr-hero-illus-wrap,
+  .flt-pr-final-svg {
+    max-width: 560px;
+  }
+
+  .flt-pr-final-copy {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .flt-pr-container {
+    padding: 0 18px;
+  }
+
+  .flt-pr-hero {
+    padding: 24px 0 30px;
+  }
+
+  .flt-pr-solutions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-pr-grid-item--r1,
+  .flt-pr-grid-item--r2,
+  .flt-pr-grid-item--r2:last-child {
+    grid-column: span 1;
+  }
+
+  .flt-pr-solution-card,
+  .flt-pr-solution-card--r2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .flt-pr-card-illus {
+    justify-content: center;
+    height: 112px;
+  }
+
+  .flt-pr-primary-cta {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 1rem;
+  }
+
+  .flt-pr-bottom-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
