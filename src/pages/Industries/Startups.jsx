@@ -11,7 +11,6 @@ import {
   ClipboardCheck,
 } from 'lucide-react';
 import { INDUSTRIES_DATA } from '../../data/industriesData';
-import logoImg from '../../assets/logo/download.png';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
@@ -24,6 +23,7 @@ import {
   SuAiChipIllus,
   SuAutomationIllus,
   SuConsultingIllus,
+  SuEcoCenterArt,
   SuFinalGlobeRocketIllus,
 } from '../../components/services/StartupsIllustrations';
 import '../../styles/startups.css';
@@ -32,49 +32,42 @@ const SOLUTION_META = [
   {
     route: '/services/website-application-development',
     Illus: SuWebDevIllus,
-    needsLogo: false,
     Icon: Globe,
     ecoPos: 'eco-pos-1',
   },
   {
     route: '/services/branding-creative-design',
     Illus: SuBrandIllus,
-    needsLogo: true,
     Icon: Palette,
     ecoPos: 'eco-pos-2',
   },
   {
     route: '/services/cloud-email-security',
     Illus: SuEmailIllus,
-    needsLogo: false,
     Icon: Mail,
     ecoPos: 'eco-pos-3',
   },
   {
     route: '/services/digital-marketing-seo',
     Illus: SuSeoIllus,
-    needsLogo: false,
     Icon: Megaphone,
     ecoPos: 'eco-pos-4',
   },
   {
     route: '/services/ai-business-solutions',
     Illus: SuAiChipIllus,
-    needsLogo: false,
     Icon: Cpu,
     ecoPos: 'eco-pos-5',
   },
   {
     route: '/services/business-automation',
     Illus: SuAutomationIllus,
-    needsLogo: false,
     Icon: Settings,
     ecoPos: 'eco-pos-6',
   },
   {
     route: '/training-consulting',
     Illus: SuConsultingIllus,
-    needsLogo: false,
     Icon: ClipboardCheck,
     ecoPos: 'eco-pos-7',
   },
@@ -125,7 +118,7 @@ export default function Startups() {
           </ScrollReveal>
 
           <ScrollReveal animation="scale-up" delay={0.12} className="flt-su-hero-visual">
-            <SuHeroIllustration logoSrc={logoImg} />
+            <SuHeroIllustration className="flt-su-hero-art" />
           </ScrollReveal>
         </div>
 
@@ -190,11 +183,7 @@ export default function Startups() {
                       </div>
 
                       <div className="flt-su-card-illus">
-                        {meta.needsLogo ? (
-                          <Illustration logoSrc={logoImg} className="flt-su-card-svg-wrap" />
-                        ) : (
-                          <Illustration className="flt-su-card-svg" />
-                        )}
+                        <Illustration className="flt-su-card-art" />
                       </div>
                     </Link>
                   </TiltCard>
@@ -211,55 +200,31 @@ export default function Startups() {
       <section className="flt-su-ecosystem-section" aria-label="Startup Digital Ecosystem">
         <div className="flt-su-container">
           <ScrollReveal animation="scale-up" delay={0.08} className="flt-su-eco-stage">
-            {/* Background SVG Rings, Energy Lines & Central Rocket Platform */}
-            <svg className="flt-su-eco-backdrop" viewBox="0 0 1120 390" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <defs>
-                <radialGradient id="suEcoCenterAura" cx="50%" cy="56%" r="44%">
-                  <stop offset="0%" stopColor="#FFC107" stopOpacity="0.44" />
-                  <stop offset="56%" stopColor="#FF6B00" stopOpacity="0.16" />
-                  <stop offset="100%" stopColor="#151515" stopOpacity="0" />
-                </radialGradient>
-                <linearGradient id="suEcoGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#FFF3C4" />
-                  <stop offset="48%" stopColor="#FFC107" />
-                  <stop offset="100%" stopColor="#FF6B00" />
-                </linearGradient>
-              </defs>
+            {/* Background SVG Rings & Energy Lines + 3D Central Rocket */}
+            <div className="flt-su-eco-visual" aria-hidden="true">
+              <svg className="flt-su-eco-backdrop" viewBox="0 0 1120 390" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <radialGradient id="suEcoCenterAura" cx="50%" cy="56%" r="44%">
+                    <stop offset="0%" stopColor="#FFC107" stopOpacity="0.44" />
+                    <stop offset="56%" stopColor="#FF6B00" stopOpacity="0.16" />
+                    <stop offset="100%" stopColor="#151515" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
 
-              <ellipse cx="560" cy="216" rx="440" ry="150" fill="url(#suEcoCenterAura)" />
-              <ellipse cx="560" cy="235" rx="460" ry="118" fill="none" stroke="#FF8C00" strokeOpacity="0.28" strokeWidth="1.5" />
+                <ellipse cx="560" cy="216" rx="440" ry="150" fill="url(#suEcoCenterAura)" />
+                <ellipse cx="560" cy="235" rx="460" ry="118" fill="none" stroke="#FF8C00" strokeOpacity="0.28" strokeWidth="1.5" />
 
-              {/* Energy lines radiating from central rocket platform to all 7 cards */}
-              <path d="M560 226 Q380 120 265 92" fill="none" stroke="#FFC107" strokeOpacity="0.7" strokeWidth="2" />
-              <path d="M560 226 V68" fill="none" stroke="#FFC107" strokeOpacity="0.7" strokeWidth="2" />
-              <path d="M560 226 Q740 120 855 92" fill="none" stroke="#FFC107" strokeOpacity="0.7" strokeWidth="2" />
-              <path d="M560 232 Q360 198 186 196" fill="none" stroke="#FF8C00" strokeOpacity="0.7" strokeWidth="2" />
-              <path d="M560 232 Q760 198 934 196" fill="none" stroke="#FF8C00" strokeOpacity="0.7" strokeWidth="2" />
-              <path d="M560 248 Q400 295 276 318" fill="none" stroke="#FFC107" strokeOpacity="0.7" strokeWidth="2" />
-              <path d="M560 248 Q720 295 844 318" fill="none" stroke="#FFC107" strokeOpacity="0.7" strokeWidth="2" />
+                {/* Energy lines radiating from central rocket platform to all 7 cards */}
+                <path d="M560 226 Q380 120 265 92" fill="none" stroke="#FFC107" strokeOpacity="0.7" strokeWidth="2" />
+                <path d="M560 226 V68" fill="none" stroke="#FFC107" strokeOpacity="0.7" strokeWidth="2" />
+                <path d="M560 226 Q740 120 855 92" fill="none" stroke="#FFC107" strokeOpacity="0.7" strokeWidth="2" />
+                <path d="M560 232 Q360 198 186 196" fill="none" stroke="#FF8C00" strokeOpacity="0.7" strokeWidth="2" />
+                <path d="M560 232 Q760 198 934 196" fill="none" stroke="#FF8C00" strokeOpacity="0.7" strokeWidth="2" />
+                <path d="M560 248 Q400 295 276 318" fill="none" stroke="#FFC107" strokeOpacity="0.7" strokeWidth="2" />
+                <path d="M560 248 Q720 295 844 318" fill="none" stroke="#FFC107" strokeOpacity="0.7" strokeWidth="2" />
+              </svg>
 
-              {/* Central Multi-Ring Platform */}
-              <ellipse cx="560" cy="292" rx="142" ry="30" fill="#1E1008" stroke="#FF8C00" strokeWidth="2" />
-              <ellipse cx="560" cy="283" rx="112" ry="22" fill="#32180A" stroke="url(#suEcoGold)" strokeWidth="2.4" />
-              <ellipse cx="560" cy="278" rx="76" ry="13" fill="#FFC107" fillOpacity="0.28" />
-
-              {/* Launch Exhaust Cloud */}
-              <ellipse cx="560" cy="260" rx="50" ry="14" fill="#FFF3C4" fillOpacity="0.7" />
-
-              {/* Central Rocket */}
-              <g transform="translate(560, 178) rotate(12)">
-                <ellipse cx="0" cy="0" rx="22" ry="54" fill="#FFF7EB" stroke="#FF6B00" strokeWidth="2.6" />
-                <path d="M0 -54 L18 -22 H-18 Z" fill="url(#suEcoGold)" />
-                <polygon points="-20,24 -36,48 -14,42" fill="#FF6B00" />
-                <polygon points="20,24 36,48 14,42" fill="#FF6B00" />
-                <circle cx="0" cy="-8" r="9" fill="#FF8C00" stroke="#FFF3C4" strokeWidth="2.2" />
-                <path d="M-9 52 L0 78 L9 52 Z" fill="#FFC107" />
-              </g>
-            </svg>
-
-            {/* Genuine FaithAndLifeTech Emblem Integrated on Central Platform */}
-            <div className="flt-su-eco-center-emblem">
-              <img src={logoImg} alt="Faithandlifetech" className="flt-su-eco-center-logo" />
+              <SuEcoCenterArt className="flt-su-eco-center-art" />
             </div>
 
             {/* 7 Connected Orbit Solution Nodes */}
@@ -307,7 +272,7 @@ export default function Startups() {
             </ScrollReveal>
 
             <ScrollReveal animation="scale-up" delay={0.1} className="flt-su-final-visual">
-              <SuFinalGlobeRocketIllus logoSrc={logoImg} />
+              <SuFinalGlobeRocketIllus className="flt-su-final-art" />
             </ScrollReveal>
           </div>
 

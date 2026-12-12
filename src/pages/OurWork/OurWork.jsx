@@ -24,18 +24,26 @@ import DigitalUniverseBackground from '../../components/effects/DigitalUniverseB
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
 import CardDetailModal from '../../components/effects/CardDetailModal';
-import {
-  OwHeroWorkspaceIllus,
-  OwCatWebIllus,
-  OwCatAiIllus,
-  OwCatSeoIllus,
-  OwCatBrandingIllus,
-  OwCatCloudIllus,
-  OwCatTrainingIllus,
-  OwShowcaseSlideIllus,
-  OwTargetBlocksIllus,
-  OwMountainSunsetIllus,
-} from '../../components/services/OurWorkIllustrations';
+import { OwMountainSunsetIllus } from '../../components/services/OurWorkIllustrations';
+
+/* Premium 3D assets — hero, category cards, showcase slides & value illustration */
+import heroWorkspaceImg from '../../assets/services/our_work_hero.png';
+import targetValueImg from '../../assets/services/oe-process-consulting.webp';
+
+import catWebImg from '../../assets/services/wd-hero-digital-foundation.webp';
+import catAiImg from '../../assets/services/ai-hero-ecosystem.webp';
+import catSeoImg from '../../assets/services/dm-hero-ecosystem.webp';
+import catBrandingImg from '../../assets/services/br-hero-brand.webp';
+import catCloudImg from '../../assets/services/ce-hero-cloud.webp';
+import catTrainingImg from '../../assets/services/tc-hero-learning.webp';
+
+import slideWebImg from '../../assets/resources/website-digital-platforms.webp';
+import slideAiImg from '../../assets/services/ba-card-workflow.webp';
+import slideSeoImg from '../../assets/resources/growth-branding-marketing.webp';
+import slideBrandingImg from '../../assets/services/br-card-guidelines.webp';
+import slideCloudImg from '../../assets/services/ce-card-security.webp';
+import slideTrainingImg from '../../assets/services/oe-corporate-training.webp';
+
 import '../../styles/ourWorkRedesign.css';
 
 const WORK_CATEGORIES = [
@@ -44,7 +52,9 @@ const WORK_CATEGORIES = [
     title: 'Website & Application Projects.',
     modalTitle: 'Website & Application Projects',
     icon: Code2,
-    Illus: OwCatWebIllus,
+    img: catWebImg,
+    showcaseImg: slideWebImg,
+    showcaseAlt: 'Corporate website and mobile application displayed across digital devices',
     scope: 'Corporate websites, web applications, e-commerce platforms, and responsive digital interfaces.',
     frameworkExample: {
       categoryLabel: 'Website & Application Development',
@@ -56,7 +66,9 @@ const WORK_CATEGORIES = [
     title: 'AI & Automation Projects.',
     modalTitle: 'AI & Automation Projects',
     icon: Bot,
-    Illus: OwCatAiIllus,
+    img: catAiImg,
+    showcaseImg: slideAiImg,
+    showcaseAlt: 'Intelligent automation workflow connected through glowing processor nodes',
     scope: 'AI-assisted workflows, intelligent business assistants, process digitisation, and workflow automation.',
     frameworkExample: {
       categoryLabel: 'AI Business Solutions & Automation',
@@ -68,7 +80,9 @@ const WORK_CATEGORIES = [
     title: 'Digital Marketing & SEO Projects.',
     modalTitle: 'Digital Marketing & SEO Projects',
     icon: TrendingUp,
-    Illus: OwCatSeoIllus,
+    img: catSeoImg,
+    showcaseImg: slideSeoImg,
+    showcaseAlt: 'Digital marketing campaign creatives with analytics and search visibility',
     scope: 'Search engine optimisation, local business profiles, digital campaigns, and visibility strategies.',
     frameworkExample: {
       categoryLabel: 'Digital Marketing & SEO',
@@ -80,7 +94,9 @@ const WORK_CATEGORIES = [
     title: 'Branding & Creative Projects.',
     modalTitle: 'Branding & Creative Projects',
     icon: Palette,
-    Illus: OwCatBrandingIllus,
+    img: catBrandingImg,
+    showcaseImg: slideBrandingImg,
+    showcaseAlt: 'Brand guidelines book with colour palette and typography samples',
     scope: 'Brand identity systems, logo guidelines, marketing collateral, and visual communication assets.',
     frameworkExample: {
       categoryLabel: 'Branding & Creative Design',
@@ -92,7 +108,9 @@ const WORK_CATEGORIES = [
     title: 'Cloud, Email & Security Projects.',
     modalTitle: 'Cloud, Email & Security Projects',
     icon: ShieldCheck,
-    Illus: OwCatCloudIllus,
+    img: catCloudImg,
+    showcaseImg: slideCloudImg,
+    showcaseAlt: 'Secure cloud email protected by a glowing cybersecurity shield',
     scope: 'Microsoft 365, Google Workspace, cloud collaboration setups, and endpoint security protocols.',
     frameworkExample: {
       categoryLabel: 'Cloud, Email & Security Solutions',
@@ -104,7 +122,9 @@ const WORK_CATEGORIES = [
     title: 'Training & Consulting Initiatives.',
     modalTitle: 'Training & Consulting Initiatives',
     icon: GraduationCap,
-    Illus: OwCatTrainingIllus,
+    img: catTrainingImg,
+    showcaseImg: slideTrainingImg,
+    showcaseAlt: 'Digital training session with laptop, graduation cap and learning materials',
     scope: 'Corporate technology workshops, AI awareness training, executive advisory, and capability development.',
     frameworkExample: {
       categoryLabel: 'Training & Business Consulting',
@@ -149,20 +169,28 @@ export default function OurWork() {
       <DigitalUniverseBackground variant="hero" nodeCount={42} className="flt-ow-universe-bg" />
 
       {/* =================================================================
-          SECTION 1: HERO (CURVED NAVY & ORANGE COMPOSITION)
+          SECTION 1: HERO (DARK COMPOSITION + PREMIUM 3D WORKSPACE)
           ================================================================= */}
       <section className="flt-ow-hero" aria-label="Our Work Hero">
-        <svg className="flt-ow-hero-curves" viewBox="0 0 1440 480" preserveAspectRatio="none" aria-hidden="true">
+        <svg className="flt-ow-hero-curves" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="owRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#FF6B00" />
-              <stop offset="55%" stopColor="#FF8C00" />
-              <stop offset="100%" stopColor="#FFC107" />
+              <stop offset="0%" stopColor="#FF6B00" stopOpacity="0.92" />
+              <stop offset="38%" stopColor="#FF8C00" stopOpacity="0.72" />
+              <stop offset="75%" stopColor="#FFC107" stopOpacity="0.48" />
+              <stop offset="100%" stopColor="#FFC107" stopOpacity="0.12" />
+            </linearGradient>
+            <linearGradient id="owRibbonSoft" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#FF6B00" stopOpacity="0.78" />
+              <stop offset="55%" stopColor="#FF8C00" stopOpacity="0.48" />
+              <stop offset="100%" stopColor="#FFC107" stopOpacity="0.12" />
             </linearGradient>
           </defs>
-          {/* Left incoming warm orange curved ribbon */}
-          <path d="M0 300 C180 390, 420 420, 680 360 C420 440, 180 440, 0 385 Z" fill="url(#owRibbonGrad)" />
-          <path d="M0 330 C320 445, 760 440, 1440 345" fill="none" stroke="url(#owRibbonGrad)" strokeWidth="3.5" opacity="0.82" />
+          {/* Smooth lower-band orange & golden wave ribbon positioned safely below hero text and image */}
+          <path d="M-10 34 C220 96, 480 112, 760 92 C480 124, 210 118, -10 78 Z" fill="url(#owRibbonGrad)" />
+          <path d="M-10 46 C320 118, 820 116, 1450 48" fill="none" stroke="url(#owRibbonGrad)" strokeWidth="3.5" strokeLinecap="round" opacity="0.88" />
+          <path d="M-10 92 C360 146, 860 144, 1450 86" fill="none" stroke="url(#owRibbonSoft)" strokeWidth="2.2" strokeLinecap="round" opacity="0.62" />
+          <path d="M-10 124 C420 156, 980 154, 1450 118" fill="none" stroke="url(#owRibbonSoft)" strokeWidth="1.4" strokeLinecap="round" opacity="0.38" />
         </svg>
 
         <div className="flt-ow-container flt-ow-hero-grid">
@@ -191,7 +219,14 @@ export default function OurWork() {
           </ScrollReveal>
 
           <ScrollReveal animation="scale-up" delay={0.12} className="flt-ow-hero-visual">
-            <OwHeroWorkspaceIllus className="flt-ow-hero-svg" />
+            <div className="flt-ow-hero-frame">
+              <img
+                className="flt-ow-hero-img"
+                src={heroWorkspaceImg}
+                alt="Premium 3D digital project workspace with a laptop, tablet, smartphone and floating technology panels"
+              />
+              <span className="flt-ow-hero-frame-glow" aria-hidden="true" />
+            </div>
           </ScrollReveal>
         </div>
       </section>
@@ -211,7 +246,6 @@ export default function OurWork() {
 
           <div className="flt-ow-categories-row">
             {WORK_CATEGORIES.map((cat, idx) => {
-              const Illustration = cat.Illus;
               const isActive = idx === activeCategoryIndex;
 
               return (
@@ -231,7 +265,7 @@ export default function OurWork() {
                       aria-pressed={isActive}
                     >
                       <div className="flt-ow-cat-illus">
-                        <Illustration className="flt-ow-cat-svg" />
+                        <img src={cat.img} alt={`${cat.modalTitle} 3D illustration`} loading="lazy" />
                       </div>
 
                       <div className="flt-ow-cat-footer">
@@ -246,7 +280,7 @@ export default function OurWork() {
                             openCategoryModal(cat);
                           }}
                         >
-                          <ArrowRight size={14} strokeWidth={2.5} />
+                          <ArrowRight size={16} strokeWidth={2.6} />
                         </button>
                       </div>
                     </div>
@@ -282,13 +316,17 @@ export default function OurWork() {
                   className="flt-ow-carousel-btn flt-ow-carousel-btn--prev"
                   aria-label="Previous project category"
                 >
-                  <ChevronLeft size={18} strokeWidth={2.6} />
+                  <ChevronLeft size={20} strokeWidth={2.6} />
                 </button>
 
-                <OwShowcaseSlideIllus
-                  activeCategoryIndex={activeCategoryIndex}
-                  className="flt-ow-showcase-svg"
-                />
+                <div className="flt-ow-showcase-media">
+                  <img
+                    key={activeCategoryIndex}
+                    src={activeCategory.showcaseImg}
+                    alt={activeCategory.showcaseAlt}
+                    className="flt-ow-showcase-img"
+                  />
+                </div>
 
                 <button
                   type="button"
@@ -296,7 +334,7 @@ export default function OurWork() {
                   className="flt-ow-carousel-btn flt-ow-carousel-btn--next"
                   aria-label="Next project category"
                 >
-                  <ChevronRight size={18} strokeWidth={2.6} />
+                  <ChevronRight size={20} strokeWidth={2.6} />
                 </button>
               </div>
 
@@ -328,70 +366,70 @@ export default function OurWork() {
 
             <div className="flt-ow-casestudy-panel">
               <div className="flt-ow-case-row">
-                <Layers size={16} className="flt-ow-case-icon" aria-hidden="true" />
+                <Layers size={17} className="flt-ow-case-icon" aria-hidden="true" />
                 <div>
                   <strong>Project Name:</strong> [Approved project name]
                 </div>
               </div>
 
               <div className="flt-ow-case-row">
-                <Users size={16} className="flt-ow-case-icon" aria-hidden="true" />
+                <Users size={17} className="flt-ow-case-icon" aria-hidden="true" />
                 <div>
                   <strong>Client / Industry:</strong> [Client name or industry, with permission]
                 </div>
               </div>
 
               <div className="flt-ow-case-row">
-                <Target size={16} className="flt-ow-case-icon" aria-hidden="true" />
+                <Target size={17} className="flt-ow-case-icon" aria-hidden="true" />
                 <div>
                   <strong>The Challenge:</strong> What problem or requirement did the client have?
                 </div>
               </div>
 
               <div className="flt-ow-case-row">
-                <Search size={16} className="flt-ow-case-icon" aria-hidden="true" />
+                <Search size={17} className="flt-ow-case-icon" aria-hidden="true" />
                 <div>
                   <strong>Our Understanding:</strong> What did we identify during the initial assessment?
                 </div>
               </div>
 
               <div className="flt-ow-case-row">
-                <Lightbulb size={16} className="flt-ow-case-icon" aria-hidden="true" />
+                <Lightbulb size={17} className="flt-ow-case-icon" aria-hidden="true" />
                 <div>
                   <strong>The Solution:</strong> What services and technologies were implemented?
                 </div>
               </div>
 
               <div className="flt-ow-case-row">
-                <Settings size={16} className="flt-ow-case-icon" aria-hidden="true" />
+                <Settings size={17} className="flt-ow-case-icon" aria-hidden="true" />
                 <div>
                   <strong>Our Approach:</strong> How did we plan, develop and deliver the solution?
                 </div>
               </div>
 
               <div className="flt-ow-case-row">
-                <BarChart3 size={16} className="flt-ow-case-icon" aria-hidden="true" />
+                <BarChart3 size={17} className="flt-ow-case-icon" aria-hidden="true" />
                 <div>
                   <strong>The Outcome:</strong> What changed as a result of the work? Include measurable results only when verified.
                 </div>
               </div>
 
               <div className="flt-ow-case-row">
-                <Code2 size={16} className="flt-ow-case-icon" aria-hidden="true" />
+                <Code2 size={17} className="flt-ow-case-icon" aria-hidden="true" />
                 <div>
                   <strong>Technology Used:</strong> [{activeCategory.frameworkExample.techList}]
                 </div>
               </div>
 
               <div className="flt-ow-case-row">
-                <ImageIcon size={16} className="flt-ow-case-icon" aria-hidden="true" />
+                <ImageIcon size={17} className="flt-ow-case-icon" aria-hidden="true" />
                 <div>
                   <strong>Project Gallery:</strong> Screenshots, photographs and approved project visuals.
                 </div>
               </div>
 
               <div className="flt-ow-case-row flt-ow-case-row--cta">
-                <MessageSquare size={16} className="flt-ow-case-icon" aria-hidden="true" />
+                <MessageSquare size={17} className="flt-ow-case-icon" aria-hidden="true" />
                 <div>
                   <strong>CTA:</strong>{' '}
                   <Link to="/request-consultation" className="flt-ow-case-link">
@@ -412,7 +450,7 @@ export default function OurWork() {
           {/* LEFT: Every Project Is an Opportunity to Create Value */}
           <ScrollReveal animation="fade-up" className="flt-ow-value-card">
             <div className="flt-ow-value-illus">
-              <OwTargetBlocksIllus className="flt-ow-target-svg" />
+              <img src={targetValueImg} alt="Golden arrow striking a 3D target above stacked value blocks" />
             </div>
 
             <div className="flt-ow-value-divider" aria-hidden="true" />

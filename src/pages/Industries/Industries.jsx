@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { INDUSTRIES_DATA } from '../../data/industriesData';
-import logoImg from '../../assets/logo/download.png';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
@@ -63,7 +62,7 @@ export default function Industries() {
           </ScrollReveal>
 
           <ScrollReveal animation="scale-up" delay={0.12} className="flt-in-hero-visual">
-            <IndHeroEcosystemIllustration logoSrc={logoImg} />
+            <IndHeroEcosystemIllustration />
           </ScrollReveal>
         </div>
 
@@ -139,7 +138,7 @@ export default function Industries() {
       <section className="flt-in-ecosystem-section" aria-label="Connected Industry Ecosystem">
         <div className="flt-in-container">
           <ScrollReveal animation="scale-up" delay={0.08}>
-            <IndConnectedEcosystemStrip logoSrc={logoImg} />
+            <IndConnectedEcosystemStrip />
           </ScrollReveal>
         </div>
 

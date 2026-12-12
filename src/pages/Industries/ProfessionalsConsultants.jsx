@@ -59,9 +59,9 @@ export default function ProfessionalsConsultants() {
             </div>
 
             <h1 className="flt-pr-hero-title">
-              Turn Your Expertise Into a
+              Turn Your Expertise Into a{' '}
               <br />
-              Strong <span className="flt-pr-gold-text">Professional Identity.</span>
+              {' '}Strong <span className="flt-pr-gold-text">Professional Identity.</span>
             </h1>
 
             <div className="flt-pr-hero-desc">

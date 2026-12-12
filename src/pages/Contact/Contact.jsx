@@ -4,7 +4,6 @@ import {
   Mail,
   Phone,
   Globe,
-  MapPin,
   Send,
   MessageSquare,
   Sparkles,
@@ -25,8 +24,13 @@ import OfficesMap from '../../components/contact/OfficesMap'
 import CountryPhoneInput from '../../components/common/CountryPhoneInput'
 import {
   ContactWaveOverlay,
-  ContactClosingSunsetIllus,
+  ContactHeroEnergyBeam,
 } from '../../components/contact/ContactIllustrations'
+import logoImg from '../../assets/logo/download.png'
+import heroLaptopImg from '../../assets/contact/contact-hero-laptop.webp'
+import officeMalaysiaImg from '../../assets/contact/contact-office-malaysia.webp'
+import officeIndiaImg from '../../assets/contact/contact-office-india.webp'
+import closingSunsetImg from '../../assets/contact/contact-closing-sunset.webp'
 import '../../styles/contactRedesign.css'
 
 // Filter Full Name: block all numbers, symbols, and emojis immediately
@@ -429,7 +433,7 @@ function Contact() {
 
               <div className="flt-contact-hero-actions">
                 <a href="#contact-form" className="flt-contact-btn-primary">
-                  <span>Send an Enquiry</span>
+                  <span>Start a Project</span>
                   <ArrowRight size={18} />
                 </a>
                 <a href="#contact-info" className="flt-contact-btn-secondary">
@@ -438,15 +442,27 @@ function Contact() {
               </div>
             </ScrollReveal>
 
-            {/* Right Visual Card */}
+            {/* Right Visual Stage: Realistic 3D Laptop + Golden Energy Beam + Floating Contact Card */}
             <ScrollReveal animation="scale-up" delay={150}>
-              <TiltCard perspective={1200}>
-                <div className="flt-contact-hero-visual-card">
+              <div className="flt-contact-hero-visual-stage">
+                <img
+                  src={heroLaptopImg}
+                  alt=""
+                  className="flt-contact-hero-laptop-img"
+                  aria-hidden="true"
+                />
+                <ContactHeroEnergyBeam />
+                <div className="flt-contact-hero-card-float">
+                  <TiltCard perspective={1200}>
+                    <div className="flt-contact-hero-visual-card">
                     <div className="flt-contact-hero-visual-backdrop"></div>
 
                     {/* Top Badge */}
                     <div className="flt-contact-hero-card-topbar">
-                      <span className="flt-contact-hero-card-brand">Faithandlifetech Connect</span>
+                      <span className="flt-contact-hero-card-brand">
+                        <img src={logoImg} alt="" className="flt-contact-hero-brand-icon" aria-hidden="true" />
+                        <span>Faithandlifetech Connect</span>
+                      </span>
                       <span className="flt-contact-hero-card-status">
                         <Sparkles size={14} /> Open For Enquiries
                       </span>
@@ -486,9 +502,11 @@ function Contact() {
                         </div>
                         <span>Dedicated Advisory</span>
                       </div>
+                    </div>
                   </div>
+                  </TiltCard>
                 </div>
-              </TiltCard>
+              </div>
             </ScrollReveal>
           </div>
         </div>
@@ -676,144 +694,170 @@ function Contact() {
             <div className="flt-contact-offices-grid">
               {/* Malaysia Headquarters Card */}
               <TiltCard>
-                <div className="flt-contact-office-card">
-                  <div className="flt-office-card-top">
-                    <div className="flt-contact-card-icon-wrap" aria-hidden="true">
-                      <MapPin size={22} />
-                    </div>
-                    <div className="flt-office-badge">
-                      <span>Headquarters</span>
-                    </div>
+                <div className="flt-contact-office-card flt-contact-office-card--split">
+                  <div className="flt-office-photo-col">
+                    <img
+                      src={officeMalaysiaImg}
+                      alt="Kuala Lumpur Petronas Twin Towers skyline near Faithandlifetech Malaysia Headquarters"
+                      className="flt-office-landmark-img"
+                      loading="lazy"
+                    />
                   </div>
 
-                  <div className="flt-office-card-kicker">Corporate Headquarters</div>
-                  <h4 className="flt-office-heading">{COMPANY_OFFICES.malaysia.label}</h4>
-
-                  <div className="flt-office-body">
-                    <div className="flt-structured-address-list">
-                      <div className="flt-structured-row">
-                        <span className="flt-structured-key">Building No:</span>
-                        <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.buildingNo}</span>
+                  <div className="flt-office-details-col">
+                    <div className="flt-office-card-top">
+                      <div>
+                        <div className="flt-office-card-kicker">Corporate Headquarters</div>
+                        <h4 className="flt-office-heading">{COMPANY_OFFICES.malaysia.label}</h4>
                       </div>
-                      <div className="flt-structured-row">
-                        <span className="flt-structured-key">Locality:</span>
-                        <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.locality}</span>
-                      </div>
-                      <div className="flt-structured-row">
-                        <span className="flt-structured-key">City:</span>
-                        <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.city}</span>
-                      </div>
-                      <div className="flt-structured-row">
-                        <span className="flt-structured-key">District:</span>
-                        <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.district}</span>
-                      </div>
-                      <div className="flt-structured-row">
-                        <span className="flt-structured-key">State:</span>
-                        <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.state}</span>
-                      </div>
-                      <div className="flt-structured-row">
-                        <span className="flt-structured-key">PIN Code:</span>
-                        <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.pinCode}</span>
-                      </div>
-                      <div className="flt-structured-row">
-                        <span className="flt-structured-key">Country:</span>
-                        <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.country}</span>
+                      <div className="flt-office-badge">
+                        <span>Headquarters</span>
                       </div>
                     </div>
 
-                    <div className="flt-office-full-note">
-                      <span className="flt-full-note-label">Full Address:</span>
-                      <p className="flt-full-note-text">{COMPANY_OFFICES.malaysia.fullAddress}</p>
-                    </div>
-                  </div>
+                    <div className="flt-office-body">
+                      <div className="flt-structured-address-list">
+                        <div className="flt-structured-row">
+                          <span className="flt-structured-key">Building No:</span>
+                          <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.buildingNo}</span>
+                        </div>
+                        <div className="flt-structured-row">
+                          <span className="flt-structured-key">Locality:</span>
+                          <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.locality}</span>
+                        </div>
+                        <div className="flt-structured-row">
+                          <span className="flt-structured-key">City:</span>
+                          <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.city}</span>
+                        </div>
+                        <div className="flt-structured-row">
+                          <span className="flt-structured-key">District:</span>
+                          <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.district}</span>
+                        </div>
+                        <div className="flt-structured-row">
+                          <span className="flt-structured-key">State:</span>
+                          <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.state}</span>
+                        </div>
+                        <div className="flt-structured-row">
+                          <span className="flt-structured-key">PIN Code:</span>
+                          <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.pinCode}</span>
+                        </div>
+                        <div className="flt-structured-row">
+                          <span className="flt-structured-key">Country:</span>
+                          <span className="flt-structured-val">{COMPANY_OFFICES.malaysia.structured.country}</span>
+                        </div>
+                      </div>
 
-                  <div className="flt-office-footer-bar">
-                    <div className="flt-office-footer-tag">
-                      <MapPin size={14} />
-                      <span>Kuala Lumpur, Malaysia</span>
+                      <div className="flt-office-full-note">
+                        <span className="flt-full-note-label">Full Address:</span>
+                        <p className="flt-full-note-text">{COMPANY_OFFICES.malaysia.fullAddress}</p>
+                      </div>
                     </div>
-                    <a
-                      href={COMPANY_OFFICES.malaysia.googleMapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flt-office-maps-link"
-                      aria-label="Open Malaysia Headquarters in Google Maps (opens in new tab)"
-                    >
-                      <span>Google Maps</span>
-                      <ExternalLink size={13} />
-                    </a>
+
+                    <div className="flt-office-footer-bar">
+                      <a
+                        href={COMPANY_OFFICES.malaysia.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flt-office-maps-text-link"
+                        aria-label="Get Directions on Maps for Malaysia Headquarters (opens in new tab)"
+                      >
+                        <span>Get Directions on Maps</span>
+                        <ArrowRight size={14} />
+                      </a>
+                      <a
+                        href="#contact-form"
+                        className="flt-office-maps-link"
+                        aria-label="Contact Malaysia Headquarters via enquiry form"
+                      >
+                        <span>Contact Malaysia</span>
+                        <ArrowRight size={13} />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </TiltCard>
 
               {/* India Office Card */}
               <TiltCard delay={50}>
-                <div className="flt-contact-office-card">
-                  <div className="flt-office-card-top">
-                    <div className="flt-contact-card-icon-wrap" aria-hidden="true">
-                      <MapPin size={22} />
-                    </div>
-                    <div className="flt-office-badge">
-                      <span>Operations &amp; Delivery</span>
-                    </div>
+                <div className="flt-contact-office-card flt-contact-office-card--split">
+                  <div className="flt-office-photo-col">
+                    <img
+                      src={officeIndiaImg}
+                      alt="Madurai heritage temple architecture near Faithandlifetech India Office"
+                      className="flt-office-landmark-img"
+                      loading="lazy"
+                    />
                   </div>
 
-                  <div className="flt-office-card-kicker">Regional Office</div>
-                  <h4 className="flt-office-heading">{COMPANY_OFFICES.india.label}</h4>
-
-                  <div className="flt-office-body">
-                    <div className="flt-structured-address-list">
-                      <div className="flt-structured-row">
-                        <span className="flt-structured-key">Building No:</span>
-                        <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.buildingNo}</span>
+                  <div className="flt-office-details-col">
+                    <div className="flt-office-card-top">
+                      <div>
+                        <div className="flt-office-card-kicker">Regional Office</div>
+                        <h4 className="flt-office-heading">{COMPANY_OFFICES.india.label}</h4>
                       </div>
-                      <div className="flt-structured-row">
-                        <span className="flt-structured-key">Locality:</span>
-                        <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.locality}</span>
-                      </div>
-                      <div className="flt-structured-row">
-                        <span className="flt-structured-key">City:</span>
-                        <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.city}</span>
-                      </div>
-                      <div className="flt-structured-row">
-                        <span className="flt-structured-key">District:</span>
-                        <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.district}</span>
-                      </div>
-                      <div className="flt-structured-row">
-                        <span className="flt-structured-key">State:</span>
-                        <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.state}</span>
-                      </div>
-                      <div className="flt-structured-row">
-                        <span className="flt-structured-key">PIN Code:</span>
-                        <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.pinCode}</span>
-                      </div>
-                      <div className="flt-structured-row">
-                        <span className="flt-structured-key">Country:</span>
-                        <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.country}</span>
+                      <div className="flt-office-badge">
+                        <span>Operations &amp; Delivery</span>
                       </div>
                     </div>
 
-                    <div className="flt-office-full-note">
-                      <span className="flt-full-note-label">Full Address:</span>
-                      <p className="flt-full-note-text">{COMPANY_OFFICES.india.fullAddress}</p>
-                    </div>
-                  </div>
+                    <div className="flt-office-body">
+                      <div className="flt-structured-address-list">
+                        <div className="flt-structured-row">
+                          <span className="flt-structured-key">Building No:</span>
+                          <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.buildingNo}</span>
+                        </div>
+                        <div className="flt-structured-row">
+                          <span className="flt-structured-key">Locality:</span>
+                          <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.locality}</span>
+                        </div>
+                        <div className="flt-structured-row">
+                          <span className="flt-structured-key">City:</span>
+                          <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.city}</span>
+                        </div>
+                        <div className="flt-structured-row">
+                          <span className="flt-structured-key">District:</span>
+                          <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.district}</span>
+                        </div>
+                        <div className="flt-structured-row">
+                          <span className="flt-structured-key">State:</span>
+                          <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.state}</span>
+                        </div>
+                        <div className="flt-structured-row">
+                          <span className="flt-structured-key">PIN Code:</span>
+                          <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.pinCode}</span>
+                        </div>
+                        <div className="flt-structured-row">
+                          <span className="flt-structured-key">Country:</span>
+                          <span className="flt-structured-val">{COMPANY_OFFICES.india.structured.country}</span>
+                        </div>
+                      </div>
 
-                  <div className="flt-office-footer-bar">
-                    <div className="flt-office-footer-tag">
-                      <MapPin size={14} />
-                      <span>Madurai, Tamil Nadu, India</span>
+                      <div className="flt-office-full-note">
+                        <span className="flt-full-note-label">Full Address:</span>
+                        <p className="flt-full-note-text">{COMPANY_OFFICES.india.fullAddress}</p>
+                      </div>
                     </div>
-                    <a
-                      href={COMPANY_OFFICES.india.googleMapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flt-office-maps-link"
-                      aria-label="Open India Office in Google Maps (opens in new tab)"
-                    >
-                      <span>Google Maps</span>
-                      <ExternalLink size={13} />
-                    </a>
+
+                    <div className="flt-office-footer-bar">
+                      <a
+                        href={COMPANY_OFFICES.india.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flt-office-maps-text-link"
+                        aria-label="Get Directions on Maps for India Office (opens in new tab)"
+                      >
+                        <span>Get Directions on Maps</span>
+                        <ArrowRight size={14} />
+                      </a>
+                      <a
+                        href="#contact-form"
+                        className="flt-office-maps-link"
+                        aria-label="Contact India Office via enquiry form"
+                      >
+                        <span>Contact India</span>
+                        <ArrowRight size={13} />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </TiltCard>
@@ -1332,7 +1376,14 @@ function Contact() {
           ===================================================================== */}
       <section className="flt-contact-closing-section" aria-label="Closing Message">
         <DigitalUniverseBackground variant="hero" nodeCount={22} />
-        <ContactClosingSunsetIllus />
+        <img
+          src={closingSunsetImg}
+          alt=""
+          className="flt-contact-closing-sunset-img"
+          aria-hidden="true"
+          loading="lazy"
+        />
+        <div className="flt-contact-closing-scrim" aria-hidden="true" />
 
         <div className="flt-contact-container" style={{ position: 'relative', zIndex: 2 }}>
           <ScrollReveal animation="scale-up" className="flt-contact-closing-card">

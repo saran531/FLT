@@ -14,18 +14,18 @@ export function ContactWaveOverlay({ variant = 'hero' }) {
       <defs>
         <linearGradient id={`cw-g1-${variant}`} x1="0%" y1="100%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#FF6B00" stopOpacity="0" />
-          <stop offset="35%" stopColor="#FF6B00" stopOpacity="0.45" />
-          <stop offset="68%" stopColor="#FF8C00" stopOpacity="0.72" />
+          <stop offset="32%" stopColor="#FF6B00" stopOpacity="0.62" />
+          <stop offset="68%" stopColor="#FF8C00" stopOpacity="0.88" />
           <stop offset="100%" stopColor="#FFC107" stopOpacity="0" />
         </linearGradient>
         <linearGradient id={`cw-g2-${variant}`} x1="100%" y1="100%" x2="0%" y2="0%">
           <stop offset="0%" stopColor="#FF8C00" stopOpacity="0" />
-          <stop offset="48%" stopColor="#FF6B00" stopOpacity="0.38" />
-          <stop offset="82%" stopColor="#FFC107" stopOpacity="0.22" />
+          <stop offset="45%" stopColor="#FF6B00" stopOpacity="0.52" />
+          <stop offset="82%" stopColor="#FFC107" stopOpacity="0.34" />
           <stop offset="100%" stopColor="#FF6B00" stopOpacity="0" />
         </linearGradient>
         <filter id={`cw-blur-${variant}`} x="-15%" y="-15%" width="130%" height="130%">
-          <feGaussianBlur stdDeviation="8" />
+          <feGaussianBlur stdDeviation="10" />
         </filter>
       </defs>
 
@@ -33,7 +33,7 @@ export function ContactWaveOverlay({ variant = 'hero' }) {
       <path
         d="M-60 360 C 260 280, 520 390, 860 240 C 1140 115, 1300 40, 1500 20"
         stroke={`url(#cw-g1-${variant})`}
-        strokeWidth="22"
+        strokeWidth="28"
         strokeLinecap="round"
         filter={`url(#cw-blur-${variant})`}
       />
@@ -186,6 +186,79 @@ export function ContactClosingSunsetIllus() {
 
       {/* Smooth dark fade gradient on left for guaranteed high contrast white typography */}
       <rect width="960" height="360" fill="url(#ccs-left-fade)" />
+    </svg>
+  )
+}
+
+/**
+ * Luminous orange-gold upward light beam, screen flash & rising particles
+ * connecting the hero 3D laptop display to the floating Faithandlifetech Connect card.
+ */
+export function ContactHeroEnergyBeam() {
+  return (
+    <svg
+      className="flt-contact-hero-energy-beam"
+      viewBox="0 0 540 520"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="chb-cone" x1="56%" y1="90%" x2="48%" y2="8%">
+          <stop offset="0%" stopColor="#FFE082" stopOpacity="0.95" />
+          <stop offset="22%" stopColor="#FF9800" stopOpacity="0.68" />
+          <stop offset="58%" stopColor="#FF6B00" stopOpacity="0.34" />
+          <stop offset="100%" stopColor="#FF6B00" stopOpacity="0" />
+        </linearGradient>
+        <radialGradient id="chb-card-halo" cx="50%" cy="40%" r="48%">
+          <stop offset="0%" stopColor="#FFC107" stopOpacity="0.52" />
+          <stop offset="52%" stopColor="#FF6B00" stopOpacity="0.24" />
+          <stop offset="100%" stopColor="#120B08" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="chb-screen-flash" cx="56%" cy="76%" r="30%">
+          <stop offset="0%" stopColor="#FFF3C4" stopOpacity="0.95" />
+          <stop offset="35%" stopColor="#FFA000" stopOpacity="0.65" />
+          <stop offset="100%" stopColor="#FF6B00" stopOpacity="0" />
+        </radialGradient>
+        <filter id="chb-blur-lg" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="24" />
+        </filter>
+        <filter id="chb-blur-md" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="10" />
+        </filter>
+      </defs>
+
+      {/* Soft golden ambient aura behind floating contact card */}
+      <ellipse cx="262" cy="212" rx="238" ry="188" fill="url(#chb-card-halo)" filter="url(#chb-blur-lg)" />
+
+      {/* Upward volumetric light beam erupting from laptop display */}
+      <path
+        className="flt-hero-beam-cone"
+        d="M175 430 L425 430 L488 70 L52 70 Z"
+        fill="url(#chb-cone)"
+        filter="url(#chb-blur-lg)"
+      />
+      <path
+        className="flt-hero-beam-core"
+        d="M218 424 L388 424 L430 175 L120 175 Z"
+        fill="url(#chb-cone)"
+        filter="url(#chb-blur-md)"
+        opacity="0.72"
+      />
+
+      {/* Concentrated flash at laptop display emitter */}
+      <ellipse cx="305" cy="398" rx="145" ry="44" fill="url(#chb-screen-flash)" filter="url(#chb-blur-md)" />
+
+      {/* Subtle upward rising golden particles */}
+      <g fill="#FFE082">
+        <circle className="flt-beam-particle flt-beam-particle--1" cx="195" cy="380" r="2.2" />
+        <circle className="flt-beam-particle flt-beam-particle--2" cx="255" cy="360" r="2.8" />
+        <circle className="flt-beam-particle flt-beam-particle--3" cx="315" cy="390" r="1.9" />
+        <circle className="flt-beam-particle flt-beam-particle--1" cx="372" cy="368" r="2.4" />
+        <circle className="flt-beam-particle flt-beam-particle--2" cx="418" cy="340" r="2.0" />
+        <circle className="flt-beam-particle flt-beam-particle--3" cx="148" cy="345" r="1.7" />
+        <circle className="flt-beam-particle flt-beam-particle--1" cx="285" cy="312" r="2.2" />
+        <circle className="flt-beam-particle flt-beam-particle--2" cx="350" cy="295" r="1.8" />
+      </g>
     </svg>
   )
 }

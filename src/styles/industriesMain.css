@@ -287,6 +287,8 @@
   height: 100%;
   max-height: 128px;
   display: block;
+  object-fit: contain;
+  object-position: right center;
 }
 
 .flt-in-card-arrow {
@@ -497,7 +499,12 @@
   .flt-in-card-illus,
   .flt-in-industry-card--wide .flt-in-card-illus {
     justify-content: center;
-    height: 116px;
+    height: 140px;
+  }
+
+  .flt-in-card-svg {
+    max-height: 140px;
+    object-position: center;
   }
 
   .flt-in-primary-cta {

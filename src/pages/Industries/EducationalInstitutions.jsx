@@ -61,9 +61,9 @@ export default function EducationalInstitutions() {
             <h1 className="flt-ed-hero-title">
               Empower Learning
               <br />
-              Through Technology
+              {' '}Through Technology
               <br />
-              and <span className="flt-ed-gold-text">Knowledge.</span>
+              {' '}and <span className="flt-ed-gold-text">Knowledge.</span>
             </h1>
 
             <div className="flt-ed-hero-desc">

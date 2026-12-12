@@ -1,34 +1,68 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MessageSquare } from 'lucide-react';
 import { INDUSTRIES_DATA } from '../../data/industriesData';
 import logoImg from '../../assets/logo/download.png';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
-import {
-  OeHeroIllustration,
-  OeCorpPlatformsIllus,
-  OeAiChipIllus,
-  OeWorkflowAutoIllus,
-  OeProcessConsultIllus,
-  OeCloudCollabIllus,
-  OeBrandingCommIllus,
-  OeTrainingIllus,
-  OeSopDocIllus,
-  OeConnectedEcosystemIllus,
-  OeFinalHqIllus,
-} from '../../components/services/OrganisationsIllustrations';
+
+// Hero & Meeting Room Architecture (newly generated matching reference)
+import oeHeroHqImg from '../../assets/services/oe-hero-headquarters.webp';
+import oeFinalMeetingImg from '../../assets/services/oe-final-meeting-room.webp';
+
+// 8 Corporate Solutions Visuals (6 reused crisp assets + 2 newly generated)
+import solPlatformsImg from '../../assets/resources/business-technology-trends.webp';
+import solAiImg from '../../assets/services/services-card-ai.webp';
+import solWorkflowImg from '../../assets/services/services-card-automation.webp';
+import solConsultingImg from '../../assets/services/oe-process-consulting.webp';
+import solCloudImg from '../../assets/resources/microsoft-google-workspace.webp';
+import solBrandingImg from '../../assets/services/su-card-brand.webp';
+import solTrainingImg from '../../assets/services/oe-corporate-training.webp';
+import solSopImg from '../../assets/resources/growth-systems-sops.webp';
+
 import '../../styles/organisations.css';
 
 const SOLUTION_CONFIG = [
-  { route: '/services/website-application-development', Illus: OeCorpPlatformsIllus, row1: true },
-  { route: '/services/ai-business-solutions', Illus: OeAiChipIllus, row1: true },
-  { route: '/services/business-automation', Illus: OeWorkflowAutoIllus, row1: true },
-  { route: '/training-consulting', Illus: OeProcessConsultIllus, row1: false },
-  { route: '/services/cloud-email-security', Illus: OeCloudCollabIllus, row1: false },
-  { route: '/services/branding-creative-design', Illus: OeBrandingCommIllus, row1: false },
-  { route: '/training-consulting', Illus: OeTrainingIllus, row1: false },
-  { route: '/services/business-automation', Illus: OeSopDocIllus, row1: false },
+  {
+    route: '/services/website-application-development',
+    image: solPlatformsImg,
+    imageAlt: 'Corporate laptop displaying business analytics dashboard and growth bars',
+  },
+  {
+    route: '/services/ai-business-solutions',
+    image: solAiImg,
+    imageAlt: 'Glowing 3D AI microchip processor with golden circuit pathways',
+  },
+  {
+    route: '/services/business-automation',
+    image: solWorkflowImg,
+    imageAlt: 'Connected automation gear with golden workflow nodes and checkmarks',
+  },
+  {
+    route: '/training-consulting',
+    image: solConsultingImg,
+    imageAlt: 'Ascending 3D golden growth bars with target bullseye and arrow',
+  },
+  {
+    route: '/services/cloud-email-security',
+    image: solCloudImg,
+    imageAlt: 'Cloud infrastructure connected to team collaboration screens and devices',
+  },
+  {
+    route: '/services/branding-creative-design',
+    image: solBrandingImg,
+    imageAlt: 'Branding studio screen featuring typography Aa and color swatch palette',
+  },
+  {
+    route: '/training-consulting',
+    image: solTrainingImg,
+    imageAlt: 'Golden graduation cap over training video laptop and stacked books',
+  },
+  {
+    route: '/services/business-automation',
+    image: solSopImg,
+    imageAlt: 'Standard Operating Procedure checklist document, folders, and process diagram',
+  },
 ];
 
 export default function OrganisationsEnterprises() {
@@ -50,7 +84,7 @@ export default function OrganisationsEnterprises() {
       <div className="flt-oe-glow flt-oe-glow--bottom" aria-hidden="true" />
 
       {/* =================================================================
-          SECTION 1: ORGANISATIONS & ENTERPRISES HERO
+          SECTION 1: ORGANISATIONS & ENTERPRISES HERO – CORPORATE HEADQUARTERS
           ================================================================= */}
       <section className="flt-oe-hero">
         <div className="flt-oe-container flt-oe-hero-grid">
@@ -74,11 +108,21 @@ export default function OrganisationsEnterprises() {
           </ScrollReveal>
 
           <ScrollReveal animation="scale-up" delay={0.12} className="flt-oe-hero-visual">
-            <OeHeroIllustration logoSrc={logoImg} />
+            <div className="flt-oe-hero-illus-wrap">
+              <img
+                src={oeHeroHqImg}
+                alt="Modern glass corporate headquarters campus connected to digital globe, analytics, AI, cloud, and automation interfaces"
+                className="flt-oe-hero-img"
+                loading="eager"
+              />
+              <span className="flt-oe-hero-facade-badge" aria-hidden="true">
+                <img src={logoImg} alt="" className="flt-oe-hero-facade-logo" />
+              </span>
+            </div>
           </ScrollReveal>
         </div>
 
-        {/* Golden Dotted Wave Divider */}
+        {/* Curved Golden Wave Divider */}
         <div className="flt-oe-wave-divider" aria-hidden="true">
           <svg viewBox="0 0 1440 86" preserveAspectRatio="none">
             <defs>
@@ -102,37 +146,43 @@ export default function OrganisationsEnterprises() {
       </section>
 
       {/* =================================================================
-          SECTION 2: ORGANISATIONAL SOLUTION CARDS (3 + 5 EXACT GRID)
+          SECTION 2: OUR SOLUTIONS TITLE RIBBON + 8 CORPORATE CARDS (4 x 2)
           ================================================================= */}
-      <section className="flt-oe-solutions-section" aria-label="Organisational Solutions">
+      <section className="flt-oe-solutions-section" aria-label="Our Solutions for Organisations & Enterprises">
         <div className="flt-oe-container">
+          <ScrollReveal animation="fade-up" className="flt-oe-solutions-heading-wrap">
+            <div className="flt-oe-title-ribbon">
+              <h2>Our Solutions for Organisations &amp; Enterprises</h2>
+            </div>
+          </ScrollReveal>
+
           <div className="flt-oe-solutions-grid">
             {industry.solutions.map((solTitle, idx) => {
               const cfg = SOLUTION_CONFIG[idx] || SOLUTION_CONFIG[0];
-              const Illustration = cfg.Illus;
 
               return (
                 <ScrollReveal
                   key={solTitle}
                   animation="fade-up"
                   delay={idx * 0.045}
-                  className={`flt-oe-grid-item ${cfg.row1 ? 'flt-oe-grid-item--r1' : 'flt-oe-grid-item--r2'}`}
+                  className="flt-oe-grid-item"
                 >
                   <TiltCard maxTilt={4.5} scale={1.015} className="flt-oe-tilt-wrap">
-                    <Link
-                      to={cfg.route}
-                      className={`flt-oe-solution-card ${cfg.row1 ? 'flt-oe-solution-card--r1' : 'flt-oe-solution-card--r2'}`}
-                    >
-                      <div className="flt-oe-card-left">
-                        <h2>{solTitle}</h2>
-                        <span className="flt-oe-card-bar" aria-hidden="true" />
-                        <span className="flt-oe-card-arrow" aria-hidden="true">
-                          <ArrowRight size={14} strokeWidth={2.5} />
-                        </span>
+                    <Link to={cfg.route} className="flt-oe-solution-card">
+                      <div className="flt-oe-card-illus">
+                        <img
+                          src={cfg.image}
+                          alt={cfg.imageAlt}
+                          className="flt-oe-card-img"
+                          loading="lazy"
+                        />
                       </div>
 
-                      <div className="flt-oe-card-illus">
-                        <Illustration className="flt-oe-card-svg" />
+                      <div className="flt-oe-card-right">
+                        <h3>{solTitle}</h3>
+                        <span className="flt-oe-card-arrow" aria-hidden="true">
+                          <ArrowRight size={15} strokeWidth={2.5} />
+                        </span>
                       </div>
                     </Link>
                   </TiltCard>
@@ -144,39 +194,28 @@ export default function OrganisationsEnterprises() {
       </section>
 
       {/* =================================================================
-          SECTION 3: CONNECTED ORGANISATIONAL ECOSYSTEM
-          ================================================================= */}
-      <section className="flt-oe-ecosystem-section" aria-label="Connected Organisational Ecosystem">
-        <div className="flt-oe-container">
-          <ScrollReveal animation="scale-up" delay={0.08}>
-            <OeConnectedEcosystemIllus logoSrc={logoImg} />
-          </ScrollReveal>
-        </div>
-
-        {/* Lower Golden Dotted Wave */}
-        <div className="flt-oe-wave-divider flt-oe-wave-divider--subtle" aria-hidden="true">
-          <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-            <path d="M0 40 C280 8, 520 66, 810 32 C1100 2, 1290 52, 1440 24" fill="none" stroke="url(#oeWaveStroke)" strokeWidth="2" />
-            <path d="M0 54 C310 24, 560 70, 860 38 C1140 12, 1310 60, 1440 36" fill="none" stroke="#FF8C00" strokeOpacity="0.3" strokeWidth="1.2" strokeDasharray="3 6" />
-          </svg>
-        </div>
-      </section>
-
-      {/* =================================================================
-          SECTION 4: FINAL BUSINESS CTA + PRESERVED INDUSTRIES NAV
+          SECTION 3: FINAL BUSINESS CTA (MEETING ROOM) + RELATED INDUSTRIES NAV
           ================================================================= */}
       <section className="flt-oe-final-section">
         <div className="flt-oe-container">
           <div className="flt-oe-final-grid">
             <ScrollReveal animation="fade-up" className="flt-oe-final-copy">
               <Link to="/request-consultation" className="flt-oe-primary-cta">
+                <MessageSquare size={22} strokeWidth={2.3} aria-hidden="true" />
                 <span>{industry.cta}</span>
                 <ArrowRight size={20} strokeWidth={2.5} aria-hidden="true" />
               </Link>
             </ScrollReveal>
 
             <ScrollReveal animation="scale-up" delay={0.1} className="flt-oe-final-visual">
-              <OeFinalHqIllus logoSrc={logoImg} />
+              <div className="flt-oe-final-illus-wrap">
+                <img
+                  src={oeFinalMeetingImg}
+                  alt="Modern corporate boardroom overlooking sunset skyline with executive conference table and analytics display"
+                  className="flt-oe-final-img"
+                  loading="lazy"
+                />
+              </div>
             </ScrollReveal>
           </div>
 

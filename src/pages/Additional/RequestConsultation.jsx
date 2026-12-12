@@ -26,11 +26,9 @@ import TiltCard from '../../components/effects/TiltCard'
 import ScrollReveal from '../../components/effects/ScrollReveal'
 import CountryPhoneInput from '../../components/common/CountryPhoneInput'
 import { ContactWaveOverlay } from '../../components/contact/ContactIllustrations'
-import {
-  RcHeroConsultIllus,
-  RcFormClipboardIllus,
-  RcClosingCommsIllus,
-} from '../../components/contact/ConsultationIllustrations'
+import { RcFormClipboardIllus } from '../../components/contact/ConsultationIllustrations'
+import rcHeroConsultImg from '../../assets/contact/rc-hero-consultation.webp'
+import rcClosingCommsImg from '../../assets/contact/rc-closing-conversation.webp'
 import '../../styles/requestConsultationRedesign.css'
 
 // Filter Full Name: block all numbers, symbols, and emojis immediately
@@ -655,10 +653,17 @@ function RequestConsultation() {
               </div>
             </ScrollReveal>
 
-            {/* Right: Technology Consultation Concept Visual */}
+            {/* Right: 3D Business & Technology Consultation Visual */}
             <ScrollReveal animation="scale-up" delay={150}>
               <div className="flt-rc-hero-visual-wrap">
-                <RcHeroConsultIllus />
+                <div className="flt-rc-hero-visual-stage">
+                  <div className="flt-rc-stage-glow" aria-hidden="true"></div>
+                  <img
+                    src={rcHeroConsultImg}
+                    alt="3D consultation workstation showcasing AI solutions, analytics charts, cloud connectivity and strategic planning"
+                    className="flt-rc-hero-visual-img"
+                  />
+                </div>
               </div>
             </ScrollReveal>
           </div>
@@ -1513,7 +1518,15 @@ function RequestConsultation() {
 
             <ScrollReveal animation="fade-up" delay={120}>
               <div className="flt-rc-closing-visual-wrap">
-                <RcClosingCommsIllus />
+                <div className="flt-rc-closing-visual-stage">
+                  <div className="flt-rc-stage-glow flt-rc-stage-glow--closing" aria-hidden="true"></div>
+                  <img
+                    src={rcClosingCommsImg}
+                    alt="3D illuminated conversation speech bubbles surrounded by email, phone, messaging and advisory scheduling icons"
+                    className="flt-rc-closing-visual-img"
+                    loading="lazy"
+                  />
+                </div>
               </div>
             </ScrollReveal>
           </div>

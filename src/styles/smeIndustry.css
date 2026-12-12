@@ -78,14 +78,14 @@
    ========================================================================== */
 .flt-sm-hero {
   position: relative;
-  padding: 36px 0 36px;
+  padding: 34px 0 30px;
 }
 
 .flt-sm-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.22fr);
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.26fr);
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
 
 .flt-sm-eyebrow {
@@ -135,16 +135,98 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  min-width: 0;
 }
 
-.flt-sm-hero-svg {
+/* --------------------------------------------------------------------------
+   SHARED 3D ECOSYSTEM STAGE
+   -------------------------------------------------------------------------- */
+.flt-sm-stage {
+  position: relative;
   width: 100%;
-  max-width: 650px;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.58));
+  max-width: 680px;
+  aspect-ratio: 720 / 560;
+  margin: 0 auto;
+  isolation: isolate;
 }
 
+.flt-sm-stage-energy {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.flt-sm-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.54)) drop-shadow(0 0 24px rgba(255, 140, 0, 0.24));
+}
+
+.flt-sm-hub-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.flt-sm-node {
+  position: absolute;
+  z-index: 3;
+  width: 14%;
+  aspect-ratio: 4 / 3;
+  transform: translate(-50%, -50%);
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 152, 24, 0.62);
+  background: #1a0d07;
+  box-shadow:
+    0 0 20px rgba(255, 115, 0, 0.34),
+    inset 0 0 16px rgba(255, 150, 0, 0.18),
+    0 12px 26px rgba(0, 0, 0, 0.52);
+}
+
+.flt-sm-node::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 231, 168, 0.22);
+  pointer-events: none;
+}
+
+.flt-sm-node img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(1.06) contrast(1.03);
+}
+
+/* Hero + ecosystem node placement (orbit positions) */
+.flt-sm-node--tl { left: 14%; top: 14%; }
+.flt-sm-node--tc { left: 50%; top: 9%; }
+.flt-sm-node--tr { left: 86%; top: 15%; }
+.flt-sm-node--ml { left: 8%; top: 47%; }
+.flt-sm-node--mr { left: 92%; top: 48%; }
+.flt-sm-node--bl { left: 14%; top: 79%; }
+.flt-sm-node--bc { left: 50%; top: 88%; }
+.flt-sm-node--br { left: 86%; top: 79%; }
+
+/* Hero stage */
+.flt-sm-hero-svg {
+  max-width: 700px;
+}
+
+/* --------------------------------------------------------------------------
+   HERO WAVE
+   -------------------------------------------------------------------------- */
 .flt-sm-wave-divider {
   position: relative;
   z-index: 1;
@@ -171,7 +253,7 @@
    ========================================================================== */
 .flt-sm-solutions-section {
   position: relative;
-  padding: 12px 0 32px;
+  padding: 10px 0 28px;
 }
 
 .flt-sm-solutions-grid {
@@ -208,12 +290,12 @@
 .flt-sm-solution-card {
   position: relative;
   width: 100%;
-  min-height: 152px;
-  padding: 18px 16px 18px 22px;
+  min-height: 164px;
+  padding: 18px 14px 18px 22px;
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
   border-radius: 18px;
   border: 1.5px solid rgba(255, 140, 0, 0.56);
@@ -230,8 +312,8 @@
 }
 
 .flt-sm-solution-card--compact {
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-  padding: 18px 14px 18px 18px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: 18px 12px 18px 18px;
 }
 
 .flt-sm-solution-card:hover {
@@ -247,18 +329,20 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
+  position: relative;
+  z-index: 2;
 }
 
 .flt-sm-card-left h2 {
   margin: 0;
-  font-size: 1.12rem;
+  font-size: 1.16rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.24;
   color: #ffffff;
 }
 
 .flt-sm-solution-card--compact .flt-sm-card-left h2 {
-  font-size: 1.02rem;
+  font-size: 1.04rem;
 }
 
 .flt-sm-card-bar {
@@ -289,17 +373,40 @@
 }
 
 .flt-sm-card-illus {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  height: 118px;
+  height: 136px;
+  min-width: 0;
+}
+
+.flt-sm-card-illus::before {
+  content: '';
+  position: absolute;
+  inset: 6% -8% 2% -6%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 140, 0, 0.26) 0%, transparent 70%);
+  filter: blur(12px);
+  z-index: 0;
+  pointer-events: none;
 }
 
 .flt-sm-card-svg {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  max-height: 118px;
+  max-height: 136px;
   display: block;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+  filter: saturate(1.05) contrast(1.03);
+}
+
+.flt-sm-solution-card--wide .flt-sm-card-svg {
+  object-position: 58% center;
 }
 
 /* ==========================================================================
@@ -307,16 +414,25 @@
    ========================================================================== */
 .flt-sm-ecosystem-section {
   position: relative;
-  padding: 6px 0 6px;
+  padding: 10px 0 4px;
+}
+
+.flt-sm-stage--eco {
+  max-width: 1080px;
+  aspect-ratio: 1120 / 680;
+}
+
+.flt-sm-stage--eco .flt-sm-hub {
+  width: 41%;
+}
+
+.flt-sm-stage--eco .flt-sm-node {
+  width: 15%;
+  aspect-ratio: 4 / 3;
 }
 
 .flt-sm-eco-svg {
   width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
 }
 
 /* ==========================================================================
@@ -324,12 +440,12 @@
    ========================================================================== */
 .flt-sm-final-section {
   position: relative;
-  padding: 16px 0 44px;
+  padding: 12px 0 44px;
 }
 
 .flt-sm-final-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   align-items: center;
   gap: 28px;
   margin-bottom: 28px;
@@ -372,14 +488,29 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  min-width: 0;
 }
+
+.flt-sm-stage--final {
+  max-width: 680px;
+  aspect-ratio: 720 / 420;
+}
+
+.flt-sm-stage--final .flt-sm-hub {
+  left: 57%;
+  width: 50%;
+}
+
+.flt-sm-stage--final .flt-sm-node {
+  width: 19%;
+}
+
+.flt-sm-node--fl { left: 12%; top: 64%; }
+.flt-sm-node--tr { left: 82%; top: 23%; }
+.flt-sm-node--br { left: 84%; top: 72%; }
 
 .flt-sm-final-svg {
   width: 100%;
-  max-width: 600px;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.58));
 }
 
 .flt-sm-bottom-nav {
@@ -450,6 +581,31 @@
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1120px) {
+  .flt-sm-solution-card {
+    padding-left: 18px;
+  }
+
+  .flt-sm-card-left h2 {
+    font-size: 1.08rem;
+  }
+
+  .flt-sm-solution-card--compact .flt-sm-card-left h2 {
+    font-size: 0.98rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .flt-sm-hero-desc {
+    max-width: 420px;
+  }
+
+  .flt-sm-hero-svg,
+  .flt-sm-final-svg {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 980px) {
   .flt-sm-solutions-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -462,7 +618,7 @@
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 900px) {
   .flt-sm-hero-grid,
   .flt-sm-final-grid {
     grid-template-columns: 1fr;
@@ -472,13 +628,44 @@
     max-width: 640px;
   }
 
-  .flt-sm-hero-svg,
-  .flt-sm-final-svg {
-    max-width: 560px;
-  }
-
   .flt-sm-final-copy {
     justify-content: center;
+  }
+
+  .flt-sm-stage--hero {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  .flt-sm-stage--eco {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 660px;
+    aspect-ratio: auto;
+  }
+
+  .flt-sm-stage--eco .flt-sm-stage-energy {
+    display: none;
+  }
+
+  .flt-sm-stage--eco .flt-sm-hub {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: min(74%, 380px);
+    margin: 0 auto 8px;
+    grid-column: 1 / -1;
+  }
+
+  .flt-sm-stage--eco .flt-sm-node {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: 100%;
+    aspect-ratio: 16 / 10;
   }
 }
 
@@ -488,7 +675,7 @@
   }
 
   .flt-sm-hero {
-    padding: 24px 0 30px;
+    padding: 22px 0 28px;
   }
 
   .flt-sm-solutions-grid {
@@ -497,13 +684,79 @@
 
   .flt-sm-solution-card,
   .flt-sm-solution-card--compact {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: 10px;
+    min-height: 148px;
   }
 
   .flt-sm-card-illus {
-    justify-content: center;
-    height: 116px;
+    height: 120px;
+  }
+
+  .flt-sm-card-svg {
+    max-height: 120px;
+  }
+
+  /* Hero becomes a tidy hub + 8 tile grid */
+  .flt-sm-stage--hero {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 520px;
+    aspect-ratio: auto;
+  }
+
+  .flt-sm-stage--hero .flt-sm-stage-energy {
+    display: none;
+  }
+
+  .flt-sm-stage--hero .flt-sm-hub {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: min(88%, 390px);
+    margin: 0 auto 8px;
+    grid-column: 1 / -1;
+  }
+
+  .flt-sm-stage--hero .flt-sm-node {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  /* Final CTA becomes hub + 3 tiles */
+  .flt-sm-stage--final {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 540px;
+    aspect-ratio: auto;
+  }
+
+  .flt-sm-stage--final .flt-sm-stage-energy {
+    display: none;
+  }
+
+  .flt-sm-stage--final .flt-sm-hub {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: min(92%, 430px);
+    margin: 0 auto 8px;
+    grid-column: 1 / -1;
+  }
+
+  .flt-sm-stage--final .flt-sm-node {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: 100%;
+    aspect-ratio: 4 / 3;
   }
 
   .flt-sm-primary-cta {
@@ -515,5 +768,43 @@
   .flt-sm-bottom-nav {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .flt-sm-hero-title {
+    font-size: clamp(1.9rem, 8.4vw, 2.4rem);
+  }
+
+  .flt-sm-solution-card,
+  .flt-sm-solution-card--compact {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .flt-sm-card-left {
+    gap: 8px;
+  }
+
+  .flt-sm-card-illus {
+    height: 150px;
+    justify-content: center;
+  }
+
+  .flt-sm-card-svg {
+    max-height: 150px;
+  }
+
+  .flt-sm-stage--hero {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .flt-sm-stage--eco {
+    gap: 10px;
+  }
+
+  .flt-sm-stage--final {
+    gap: 10px;
   }
 }
