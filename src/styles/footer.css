@@ -122,20 +122,42 @@
 }
 
 .footer-company-link {
+  position: relative;
   font-size: 0.86rem;
   color: #E0E0E0;
   text-decoration: none;
   font-weight: 600;
-  transition: color 0.2s ease, transform 0.2s ease;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
 
-.footer-company-link:hover,
-.footer-company-link.active {
+.footer-company-link:hover {
   color: #FFC107;
-  transform: translateX(2px);
+  background-color: rgba(255, 193, 7, 0.08);
+}
+
+.footer-company-link.active,
+.footer-company-link.is-parent-active {
+  color: #FFC107;
+  font-weight: 700;
+  background-color: rgba(255, 193, 7, 0.14);
+}
+
+.footer-company-link.active::after,
+.footer-company-link.is-parent-active::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #FF6B00 0%, #FFC107 100%);
 }
 
 /* Column Headings */
@@ -149,6 +171,16 @@
   letter-spacing: -0.01em;
 }
 
+.footer-col-title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-col-title-link:hover {
+  color: #FFC107;
+}
+
 .footer-col-title::after {
   content: '';
   position: absolute;
@@ -158,6 +190,16 @@
   height: 2.5px;
   border-radius: 9999px;
   background: linear-gradient(90deg, #FF6B00 0%, #FFC107 100%);
+  transition: width 0.22s ease, box-shadow 0.22s ease;
+}
+
+.footer-col-title.is-section-active {
+  color: #FFF3C4;
+}
+
+.footer-col-title.is-section-active::after {
+  width: 58px;
+  box-shadow: 0 0 10px rgba(255, 193, 7, 0.65);
 }
 
 .footer-link-list {
@@ -201,9 +243,22 @@
   opacity: 1;
 }
 
-.footer-link.active {
-  color: #FF8C00;
-  font-weight: 600;
+.footer-link.active,
+.footer-link.is-parent-active {
+  color: #FFC107;
+  font-weight: 700;
+  padding: 5px 10px 5px 8px;
+  margin-left: -10px;
+  border-radius: 6px;
+  background-color: rgba(255, 107, 0, 0.16);
+  border-left: 2.5px solid #FF6B00;
+}
+
+.footer-link.active::before,
+.footer-link.is-parent-active::before {
+  background-color: #FFC107;
+  opacity: 1;
+  box-shadow: 0 0 8px rgba(255, 193, 7, 0.85);
 }
 
 .footer-link:focus-visible {
@@ -287,6 +342,12 @@
 .footer-legal-link:hover,
 .footer-legal-link.active {
   color: #FFC107;
+}
+
+.footer-legal-link.active {
+  font-weight: 700;
+  border-bottom: 2px solid #FF6B00;
+  padding-bottom: 2px;
 }
 
 .footer-legal-link:focus-visible {

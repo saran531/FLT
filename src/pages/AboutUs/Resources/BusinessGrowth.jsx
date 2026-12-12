@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom'
 import {
-  Home as HomeIcon,
-  ChevronRight,
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
@@ -10,6 +8,7 @@ import { RESOURCE_CATEGORIES } from '../../../data/resourcesData'
 import DigitalUniverseBackground from '../../../components/effects/DigitalUniverseBackground'
 import TiltCard from '../../../components/effects/TiltCard'
 import ScrollReveal from '../../../components/effects/ScrollReveal'
+import Breadcrumb from '../../../components/common/Breadcrumb'
 import bgHeroImg from '../../../assets/resources/business-growth-hero.webp'
 import growthEntrepreneurshipImg from '../../../assets/resources/growth-entrepreneurship.webp'
 import growthStrategyImg from '../../../assets/resources/growth-strategy.webp'
@@ -84,19 +83,7 @@ function BusinessGrowth() {
           ===================================================================== */}
       <section className="flt-bg-hero" aria-label="Business Growth Hero">
         <div className="container flt-bg-inner">
-          <nav className="flt-bg-breadcrumbs" aria-label="Breadcrumbs">
-            <Link to="/" className="flt-bg-crumb-home" aria-label="Home">
-              <HomeIcon size={15} aria-hidden="true" />
-            </Link>
-            <ChevronRight size={14} className="flt-bg-crumb-sep" aria-hidden="true" />
-            <Link to="/resources" className="flt-bg-crumb-link">
-              Resources
-            </Link>
-            <ChevronRight size={14} className="flt-bg-crumb-sep" aria-hidden="true" />
-            <span className="flt-bg-crumb-active" aria-current="page">
-              Business Growth
-            </span>
-          </nav>
+          <Breadcrumb />
 
           <div className="flt-bg-hero-grid">
             <ScrollReveal animation="fade-up" className="flt-bg-hero-content">

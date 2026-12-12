@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import Breadcrumb from '../common/Breadcrumb'
 
 function PagePlaceholder({ title, section = 'Page', routePath, children }) {
   useEffect(() => {
@@ -12,6 +13,7 @@ function PagePlaceholder({ title, section = 'Page', routePath, children }) {
     <section className="page-shell">
       <div className="container">
         <div className="page-header-block">
+          <Breadcrumb theme="light" fallbackLabel={title} />
           <span className="page-category-badge">
             <span className="page-category-dot" aria-hidden="true" />
             <span>{section}</span>

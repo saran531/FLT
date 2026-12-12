@@ -4,6 +4,7 @@ import { INDUSTRIES_DATA } from '../../data/industriesData';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
+import Breadcrumb from '../../components/common/Breadcrumb';
 import {
   SmHeroIllustration,
   SmCorpWebIllus,
@@ -94,6 +95,8 @@ export default function SmallMediumBusinesses() {
       <section className="flt-sm-hero">
         <div className="flt-sm-container flt-sm-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-sm-hero-copy">
+            <Breadcrumb />
+
             <div className="flt-sm-eyebrow">
               <span className="flt-sm-eyebrow-bar" aria-hidden="true" />
               <span>SMALL &amp; MEDIUM BUSINESSES</span>

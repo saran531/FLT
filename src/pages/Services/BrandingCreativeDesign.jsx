@@ -4,6 +4,7 @@ import { SERVICES_DATA } from '../../data/servicesData';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
+import Breadcrumb from '../../components/common/Breadcrumb';
 import {
   BrandingHeroIllustration,
   BrLogoSheetIllus,
@@ -64,6 +65,8 @@ export default function BrandingCreativeDesign() {
       <section className="flt-br-hero">
         <div className="flt-br-container flt-br-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-br-hero-copy">
+            <Breadcrumb />
+
             <div className="flt-br-eyebrow">
               <span className="flt-br-eyebrow-bar" aria-hidden="true" />
               <span>BRANDING &amp; CREATIVE DESIGN</span>

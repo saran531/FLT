@@ -1,4 +1,5 @@
 import { FileText, Shield, Mail, Phone } from 'lucide-react'
+import Breadcrumb from '../../components/common/Breadcrumb'
 
 function Disclaimer() {
   const tableOfContents = [
@@ -296,6 +297,8 @@ function Disclaimer() {
       <div className="flt-legal-container">
         {/* Document Header */}
         <header className="flt-legal-header">
+          <Breadcrumb theme="light" />
+
           <div className="flt-legal-badge">
             <span className="flt-legal-badge-dot"></span>
             <span>Legal Notice &amp; Scope of Information</span>

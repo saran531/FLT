@@ -1,4 +1,5 @@
 import { FileText, Shield, Mail, Phone } from 'lucide-react'
+import Breadcrumb from '../../components/common/Breadcrumb'
 
 function TermsAndConditions() {
   const tableOfContents = [
@@ -286,6 +287,8 @@ function TermsAndConditions() {
       <div className="flt-legal-container">
         {/* Document Header */}
         <header className="flt-legal-header">
+          <Breadcrumb theme="light" />
+
           <div className="flt-legal-badge">
             <span className="flt-legal-badge-dot"></span>
             <span>Terms of Service &amp; Website Usage</span>

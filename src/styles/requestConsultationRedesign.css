@@ -1061,6 +1061,18 @@
   .flt-rc-closing-visual-stage {
     max-width: 380px;
   }
+
+  .flt-rc-hero-actions,
+  .flt-rc-reassurance-cta-row {
+    width: 100%;
+  }
+
+  .flt-rc-btn-primary,
+  .flt-rc-btn-secondary,
+  .flt-rc-ghost-btn {
+    width: 100%;
+    max-width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

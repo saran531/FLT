@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom'
 import {
-  Home as HomeIcon,
-  ChevronRight,
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
@@ -10,6 +8,7 @@ import { RESOURCE_CATEGORIES } from '../../../data/resourcesData'
 import DigitalUniverseBackground from '../../../components/effects/DigitalUniverseBackground'
 import TiltCard from '../../../components/effects/TiltCard'
 import ScrollReveal from '../../../components/effects/ScrollReveal'
+import Breadcrumb from '../../../components/common/Breadcrumb'
 import {
   TopicCloudTechIllustration,
   TopicSecurityIllustration,
@@ -69,19 +68,7 @@ function TechnologyInsights() {
           ===================================================================== */}
       <section className="flt-ti-hero" aria-label="Technology Insights Hero">
         <div className="container flt-ti-inner">
-          <nav className="flt-ti-breadcrumbs" aria-label="Breadcrumbs">
-            <Link to="/" className="flt-ti-crumb-home" aria-label="Home">
-              <HomeIcon size={15} aria-hidden="true" />
-            </Link>
-            <ChevronRight size={14} className="flt-ti-crumb-sep" aria-hidden="true" />
-            <Link to="/resources" className="flt-ti-crumb-link">
-              Resources
-            </Link>
-            <ChevronRight size={14} className="flt-ti-crumb-sep" aria-hidden="true" />
-            <span className="flt-ti-crumb-active" aria-current="page">
-              Technology Insights
-            </span>
-          </nav>
+          <Breadcrumb />
 
           <div className="flt-ti-hero-grid">
             <ScrollReveal animation="fade-up" className="flt-ti-hero-content">

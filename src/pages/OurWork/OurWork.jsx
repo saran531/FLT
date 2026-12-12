@@ -23,6 +23,7 @@ import {
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
+import Breadcrumb from '../../components/common/Breadcrumb';
 import CardDetailModal from '../../components/effects/CardDetailModal';
 import { OwMountainSunsetIllus } from '../../components/services/OurWorkIllustrations';
 
@@ -195,6 +196,8 @@ export default function OurWork() {
 
         <div className="flt-ow-container flt-ow-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-ow-hero-copy">
+            <Breadcrumb />
+
             <div className="flt-ow-eyebrow">
               <span className="flt-ow-eyebrow-bar" aria-hidden="true" />
               <span>OUR WORK</span>

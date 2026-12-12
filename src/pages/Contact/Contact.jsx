@@ -18,6 +18,7 @@ import {
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground'
 import TiltCard from '../../components/effects/TiltCard'
 import ScrollReveal from '../../components/effects/ScrollReveal'
+import Breadcrumb from '../../components/common/Breadcrumb'
 import { COMPANY_OFFICES } from '../../data/companyInfo'
 import { WHATSAPP_URL } from '../../data/navigation'
 import OfficesMap from '../../components/contact/OfficesMap'
@@ -410,6 +411,8 @@ function Contact() {
         <div className="flt-contact-container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="flt-contact-hero-grid">
             <ScrollReveal animation="fade-up" className="flt-contact-hero-content">
+              <Breadcrumb />
+
               <div className="flt-contact-badge">
                 <span className="flt-contact-badge-dot"></span>
                 <span>Direct Communication &amp; Consultation</span>

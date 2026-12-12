@@ -15,6 +15,7 @@ import { SERVICES_DATA } from '../../data/servicesData'
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground'
 import TiltCard from '../../components/effects/TiltCard'
 import ScrollReveal from '../../components/effects/ScrollReveal'
+import Breadcrumb from '../../components/common/Breadcrumb'
 import CardDetailModal from '../../components/effects/CardDetailModal'
 import {
   ServicesHeroEcosystem,
@@ -70,6 +71,8 @@ function Services() {
         <div className="container flt-srv-inner">
           <div className="flt-srv-hero-grid">
             <ScrollReveal animation="fade-up" className="flt-srv-hero-content">
+              <Breadcrumb />
+
               <div className="flt-srv-eyebrow">
                 <span className="flt-srv-eyebrow-line" aria-hidden="true" />
                 <span>SERVICES</span>

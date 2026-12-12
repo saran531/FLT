@@ -184,10 +184,15 @@
   transform: scaleX(1);
 }
 
+.nav-item.is-active > .nav-link-wrap {
+  background-color: var(--color-light-yellow);
+  border-radius: var(--radius-sm);
+}
+
 .nav-link.active {
   color: var(--color-primary-orange);
   font-weight: 600;
-  background-color: var(--color-light-yellow);
+  background-color: transparent;
 }
 
 .nav-link.active::after {
@@ -442,6 +447,12 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+}
+
+.header-cta-consult--active {
+  box-shadow:
+    0 0 0 2px var(--color-golden-yellow),
+    0 8px 22px rgba(255, 107, 0, 0.36);
 }
 
 /* Mobile Toggle Button */
@@ -906,11 +917,14 @@
 
 @media (max-width: 480px) {
   .header-inner {
-    min-height: 82px;
+    min-height: 76px;
+    padding-inline: 14px;
+    gap: 10px;
   }
 
   .header-logo-img {
-    height: 95px;
-    margin-block: -6px;
+    height: 82px;
+    max-width: 210px;
+    margin-block: -4px;
   }
 }

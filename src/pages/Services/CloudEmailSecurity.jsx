@@ -4,6 +4,7 @@ import { SERVICES_DATA } from '../../data/servicesData';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
+import Breadcrumb from '../../components/common/Breadcrumb';
 import {
   CeHeroIllustration,
   CeEmailSetupIllus,
@@ -60,6 +61,8 @@ export default function CloudEmailSecurity() {
       <section className="flt-ce-hero">
         <div className="flt-ce-container flt-ce-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-ce-hero-copy">
+            <Breadcrumb />
+
             <div className="flt-ce-eyebrow">
               <span className="flt-ce-eyebrow-bar" aria-hidden="true" />
               <span>CLOUD, EMAIL &amp; SECURITY SOLUTIONS</span>

@@ -5,6 +5,7 @@ import { RESOURCE_CATEGORIES } from '../../../data/resourcesData'
 import DigitalUniverseBackground from '../../../components/effects/DigitalUniverseBackground'
 import TiltCard from '../../../components/effects/TiltCard'
 import ScrollReveal from '../../../components/effects/ScrollReveal'
+import Breadcrumb from '../../../components/common/Breadcrumb'
 import resourcesHeroImg from '../../../assets/resources/resources-hero.webp'
 import techInsightsImg from '../../../assets/resources/technology-insights.webp'
 import aiInnovationImg from '../../../assets/resources/ai-innovation.webp'
@@ -85,6 +86,8 @@ function Resources() {
         <div className="container flt-res-main-inner">
           <div className="flt-res-main-hero-grid">
             <ScrollReveal animation="fade-up" className="flt-res-main-hero-content">
+              <Breadcrumb />
+
               <div className="flt-res-eyebrow">
                 <span className="flt-res-eyebrow-line" aria-hidden="true" />
                 <span>RESOURCES</span>

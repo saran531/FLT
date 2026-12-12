@@ -1,4 +1,5 @@
 import { Shield, Mail, Phone, FileText } from 'lucide-react'
+import Breadcrumb from '../../components/common/Breadcrumb'
 
 function CookiePolicy() {
   const tableOfContents = [
@@ -283,6 +284,8 @@ function CookiePolicy() {
       <div className="flt-legal-container">
         {/* Document Header */}
         <header className="flt-legal-header">
+          <Breadcrumb theme="light" />
+
           <div className="flt-legal-badge">
             <span className="flt-legal-badge-dot"></span>
             <span>Cookie Transparency &amp; Device Storage</span>

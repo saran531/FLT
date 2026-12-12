@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, ChevronRight } from 'lucide-react'
-import { MAIN_NAV_ITEMS } from '../../data/navigation'
+import { MAIN_NAV_ITEMS, isNavPathActive, isExactPath } from '../../data/navigation'
 
 function Navigation() {
   const { pathname } = useLocation()
@@ -54,35 +54,10 @@ function Navigation() {
     }
   }, [])
 
-  // Active check for top-level item
-  const isTopItemActive = (item) => {
-    if (item.end) {
-      return pathname === item.path
-    }
-    if (item.matchPaths) {
-      return item.matchPaths.some(
-        (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-      )
-    }
-    return pathname === item.path || (item.path !== '/' && pathname.startsWith(`${item.path}/`))
-  }
-
-  // Active check for level-1 dropdown item
-  const isSubItemActive = (subItem) => {
-    if (subItem.matchPaths) {
-      return subItem.matchPaths.some(
-        (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-      )
-    }
-    return (
-      pathname === subItem.path || (subItem.path !== '/' && pathname.startsWith(`${subItem.path}/`))
-    )
-  }
-
-  // Active check for level-2 nested item
-  const isNestedActive = (nestedItem) => {
-    return pathname === nestedItem.path
-  }
+  // Active check for top-level, level-1 dropdown, and level-2 nested items
+  const isTopItemActive = (item) => isNavPathActive(pathname, item)
+  const isSubItemActive = (subItem) => isNavPathActive(pathname, subItem)
+  const isNestedActive = (nestedItem) => isExactPath(pathname, nestedItem.path)
 
   const handleDropdownEnter = (label) => {
     setOpenDropdown(label)
@@ -121,7 +96,7 @@ function Navigation() {
                 <Link
                   to={item.path}
                   className={`nav-link${active ? ' active' : ''}`}
-                  aria-current={pathname === item.path ? 'page' : undefined}
+                  aria-current={isExactPath(pathname, item.path) ? 'page' : undefined}
                   onClick={closeAllMenus}
                 >
                   {item.label}
@@ -176,7 +151,7 @@ function Navigation() {
                               subActive ? ' active' : ''
                             }`}
                             aria-current={
-                              pathname === subItem.path ? 'page' : undefined
+                              isExactPath(pathname, subItem.path) ? 'page' : undefined
                             }
                             onClick={closeAllMenus}
                           >

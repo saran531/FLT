@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Shield, FileText, Mail, Phone } from 'lucide-react'
+import Breadcrumb from '../../components/common/Breadcrumb'
 
 function PrivacyPolicy() {
   const tableOfContents = [
@@ -289,6 +290,8 @@ function PrivacyPolicy() {
       <div className="flt-legal-container">
         {/* Document Header */}
         <header className="flt-legal-header">
+          <Breadcrumb theme="light" />
+
           <div className="flt-legal-badge">
             <span className="flt-legal-badge-dot"></span>
             <span>Corporate Governance &amp; Data Transparency</span>

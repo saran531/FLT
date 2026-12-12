@@ -4,6 +4,7 @@ import { SERVICES_DATA } from '../../data/servicesData';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
+import Breadcrumb from '../../components/common/Breadcrumb';
 import {
   WebAppDevHeroIllustration,
   WdCorporateMonitorIllus,
@@ -62,6 +63,8 @@ export default function WebsiteApplicationDevelopment() {
       <section className="flt-wd-hero">
         <div className="flt-wd-container flt-wd-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-wd-hero-copy">
+            <Breadcrumb />
+
             <div className="flt-wd-eyebrow">
               <span className="flt-wd-eyebrow-bar" aria-hidden="true" />
               <span>{service.title}</span>

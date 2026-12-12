@@ -2,11 +2,11 @@ import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   ArrowLeft,
-  ChevronRight,
   CheckCircle2,
   Sparkles,
   Layers,
 } from 'lucide-react'
+import Breadcrumb from '../common/Breadcrumb'
 import { SERVICES_DATA } from '../../data/servicesData'
 import '../../styles/services.css'
 
@@ -23,13 +23,7 @@ function ServiceDetailLayout({ service, visualContent, offeringIcon: OfferingIco
       <section className="flt-detail-hero" aria-label={`${service.title} Hero`}>
         <div className="container">
           {/* Breadcrumbs */}
-          <nav className="flt-detail-breadcrumbs" aria-label="Breadcrumbs">
-            <Link to="/">Home</Link>
-            <ChevronRight size={14} />
-            <Link to="/services">Services</Link>
-            <ChevronRight size={14} />
-            <span style={{ color: 'var(--color-primary-text)' }}>{service.title}</span>
-          </nav>
+          <Breadcrumb theme="light" />
 
           <div className="flt-detail-hero-grid">
             <div className="flt-detail-hero-content">

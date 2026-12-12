@@ -5,6 +5,7 @@ import logoImg from '../../assets/logo/download.png';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
+import Breadcrumb from '../../components/common/Breadcrumb';
 import {
   PrHeroIllustration,
   PrBrandingCardIllus,
@@ -53,6 +54,8 @@ export default function ProfessionalsConsultants() {
       <section className="flt-pr-hero">
         <div className="flt-pr-container flt-pr-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-pr-hero-copy">
+            <Breadcrumb />
+
             <div className="flt-pr-eyebrow">
               <span className="flt-pr-eyebrow-bar" aria-hidden="true" />
               <span>PROFESSIONALS &amp; CONSULTANTS</span>

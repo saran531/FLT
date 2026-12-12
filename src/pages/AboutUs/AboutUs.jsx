@@ -19,6 +19,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground'
+import Breadcrumb from '../../components/common/Breadcrumb'
 import TiltCard from '../../components/effects/TiltCard'
 import AboutWallIntro from '../../components/aboutIntro/AboutWallIntro'
 import CrackHeading from '../../components/aboutIntro/CrackHeading'
@@ -222,8 +223,14 @@ function AboutUs() {
             className="flt-about-hero-grid"
             style={{ pointerEvents: heroSupportRevealed ? 'auto' : 'none' }}
           >
-            {/* Left Side: Label, CrackHeading, Copy & Value Pills */}
+            {/* Left Side: Breadcrumb, Label, CrackHeading, Copy & Value Pills */}
             <div className="flt-about-hero-content">
+              <div
+                className={heroSupportRevealed ? 'flt-about-hero-support-revealed' : 'flt-about-hero-support-hidden'}
+              >
+                <Breadcrumb />
+              </div>
+
               <div
                 className={`flt-about-eyebrow ${heroSupportRevealed ? 'flt-about-hero-support-revealed' : 'flt-about-hero-support-hidden'}`}
               >

@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Home as HomeIcon,
-  ChevronRight,
   ChevronDown,
   ArrowLeft,
   ArrowRight,
@@ -14,6 +12,7 @@ import { RESOURCE_CATEGORIES } from '../../../data/resourcesData'
 import DigitalUniverseBackground from '../../../components/effects/DigitalUniverseBackground'
 import TiltCard from '../../../components/effects/TiltCard'
 import ScrollReveal from '../../../components/effects/ScrollReveal'
+import Breadcrumb from '../../../components/common/Breadcrumb'
 import CardDetailModal from '../../../components/effects/CardDetailModal'
 import {
   FaqsHeroIllustration,
@@ -121,19 +120,7 @@ function Faqs() {
           ===================================================================== */}
       <section className="flt-faq-hero" aria-label="FAQs Hero">
         <div className="container flt-faq-inner">
-          <nav className="flt-faq-breadcrumbs" aria-label="Breadcrumbs">
-            <Link to="/" className="flt-faq-crumb-home" aria-label="Home">
-              <HomeIcon size={15} aria-hidden="true" />
-            </Link>
-            <ChevronRight size={14} className="flt-faq-crumb-sep" aria-hidden="true" />
-            <Link to="/resources" className="flt-faq-crumb-link">
-              Resources
-            </Link>
-            <ChevronRight size={14} className="flt-faq-crumb-sep" aria-hidden="true" />
-            <span className="flt-faq-crumb-active" aria-current="page">
-              FAQs
-            </span>
-          </nav>
+          <Breadcrumb />
 
           <div className="flt-faq-hero-grid">
             <ScrollReveal animation="fade-up" className="flt-faq-hero-content">

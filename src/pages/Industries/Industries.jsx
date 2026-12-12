@@ -4,6 +4,7 @@ import { INDUSTRIES_DATA } from '../../data/industriesData';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
+import Breadcrumb from '../../components/common/Breadcrumb';
 import {
   IndHeroEcosystemIllustration,
   IndStartupsRocketIllus,
@@ -40,6 +41,8 @@ export default function Industries() {
       <section className="flt-in-hero" aria-label="Industries Hero">
         <div className="flt-in-container flt-in-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-in-hero-copy">
+            <Breadcrumb />
+
             <h1 className="flt-in-hero-title">
               Every Business Has a
               <br />

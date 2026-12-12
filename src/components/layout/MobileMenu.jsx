@@ -1,19 +1,26 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { X, ChevronDown, MessageCircle, ArrowRight } from 'lucide-react'
-import { MAIN_NAV_ITEMS, WHATSAPP_URL } from '../../data/navigation'
+import { MAIN_NAV_ITEMS, WHATSAPP_URL, isNavPathActive, isExactPath } from '../../data/navigation'
 import logoImg from '../../assets/logo/download.png'
 
 function MobileMenu({ isOpen, onClose }) {
   const { pathname } = useLocation()
+
+  const activeParent = MAIN_NAV_ITEMS.find((item) => item.dropdown?.length && isNavPathActive(pathname, item))
+  const activeSubParent = activeParent?.dropdown?.find(
+    (sub) => sub.submenu?.length && isNavPathActive(pathname, sub),
+  )
+
   const [expandedState, setExpandedState] = useState({
     group: null,
     subGroup: null,
-    path: pathname,
+    path: '',
   })
 
-  const expandedGroup = expandedState.path === pathname ? expandedState.group : null
-  const expandedSubGroup = expandedState.path === pathname ? expandedState.subGroup : null
+  const isSamePath = expandedState.path === pathname
+  const expandedGroup = isSamePath ? expandedState.group : activeParent?.label || null
+  const expandedSubGroup = isSamePath ? expandedState.subGroup : activeSubParent?.label || null
 
   useEffect(() => {
     if (!isOpen) return
@@ -34,40 +41,22 @@ function MobileMenu({ isOpen, onClose }) {
     }
   }, [isOpen, onClose])
 
-  const isItemActive = (item) => {
-    if (item.end) {
-      return pathname === item.path
-    }
-    if (item.matchPaths) {
-      return item.matchPaths.some(
-        (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-      )
-    }
-    return pathname === item.path
-  }
-
-  const isSubItemActive = (subItem) => {
-    if (subItem.matchPaths) {
-      return subItem.matchPaths.some(
-        (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-      )
-    }
-    return pathname === subItem.path
-  }
+  const isItemActive = (item) => isNavPathActive(pathname, item)
+  const isSubItemActive = (subItem) => isNavPathActive(pathname, subItem)
 
   const toggleGroup = (label) => {
-    setExpandedState((prev) => ({
+    setExpandedState(() => ({
       path: pathname,
-      group: prev.path === pathname && prev.group === label ? null : label,
+      group: expandedGroup === label ? null : label,
       subGroup: null,
     }))
   }
 
   const toggleSubGroup = (label) => {
-    setExpandedState((prev) => ({
-      ...prev,
+    setExpandedState(() => ({
       path: pathname,
-      subGroup: prev.path === pathname && prev.subGroup === label ? null : label,
+      group: expandedGroup,
+      subGroup: expandedSubGroup === label ? null : label,
     }))
   }
 
@@ -116,7 +105,7 @@ function MobileMenu({ isOpen, onClose }) {
                   <Link
                     to={item.path}
                     className={`mobile-nav-link${active ? ' active' : ''}`}
-                    aria-current={pathname === item.path ? 'page' : undefined}
+                    aria-current={isExactPath(pathname, item.path) ? 'page' : undefined}
                     onClick={onClose}
                   >
                     {item.label}
@@ -149,7 +138,7 @@ function MobileMenu({ isOpen, onClose }) {
                               <Link
                                 to={subItem.path}
                                 className={`mobile-submenu-link${subActive ? ' active' : ''}`}
-                                aria-current={subActive ? 'page' : undefined}
+                                aria-current={isExactPath(pathname, subItem.path) ? 'page' : undefined}
                                 onClick={onClose}
                               >
                                 {subItem.label}
@@ -172,7 +161,7 @@ function MobileMenu({ isOpen, onClose }) {
                             {isSubExpanded && (
                               <div className="mobile-nested-submenu">
                                 {subItem.submenu.map((nestedItem) => {
-                                  const nestedActive = pathname === nestedItem.path
+                                  const nestedActive = isExactPath(pathname, nestedItem.path)
                                   return (
                                     <Link
                                       key={nestedItem.path}
@@ -196,7 +185,7 @@ function MobileMenu({ isOpen, onClose }) {
                           key={subItem.path}
                           to={subItem.path}
                           className={`mobile-submenu-link${subActive ? ' active' : ''}`}
-                          aria-current={subActive ? 'page' : undefined}
+                          aria-current={isExactPath(pathname, subItem.path) ? 'page' : undefined}
                           onClick={onClose}
                         >
                           {subItem.label}
@@ -211,7 +200,14 @@ function MobileMenu({ isOpen, onClose }) {
         </nav>
 
         <div className="mobile-menu-footer">
-          <Link to="/request-consultation" className="btn-primary-orange" onClick={onClose}>
+          <Link
+            to="/request-consultation"
+            className={`btn-primary-orange${
+              isExactPath(pathname, '/request-consultation') ? ' header-cta-consult--active' : ''
+            }`}
+            aria-current={isExactPath(pathname, '/request-consultation') ? 'page' : undefined}
+            onClick={onClose}
+          >
             <span>Request a Consultation</span>
             <ArrowRight size={16} aria-hidden="true" />
           </Link>

@@ -4,6 +4,7 @@ import { SERVICES_DATA } from '../../data/servicesData';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
+import Breadcrumb from '../../components/common/Breadcrumb';
 import {
   AiBizHeroIllustration,
   AiAdoptionIllus,
@@ -63,6 +64,8 @@ export default function AiBusinessSolutions() {
       <section className="flt-ai-hero">
         <div className="flt-ai-container flt-ai-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-ai-hero-copy">
+            <Breadcrumb />
+
             <div className="flt-ai-eyebrow">
               <span className="flt-ai-eyebrow-bar" aria-hidden="true" />
               <span>AI BUSINESS SOLUTIONS</span>

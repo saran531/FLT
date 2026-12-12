@@ -5,6 +5,7 @@ import logoImg from '../../assets/logo/download.png';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
+import Breadcrumb from '../../components/common/Breadcrumb';
 
 // Hero & Meeting Room Architecture (newly generated matching reference)
 import oeHeroHqImg from '../../assets/services/oe-hero-headquarters.webp';
@@ -89,6 +90,8 @@ export default function OrganisationsEnterprises() {
       <section className="flt-oe-hero">
         <div className="flt-oe-container flt-oe-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-oe-hero-copy">
+            <Breadcrumb />
+
             <div className="flt-oe-eyebrow">
               <span className="flt-oe-eyebrow-bar" aria-hidden="true" />
               <span>ORGANISATIONS &amp; ENTERPRISES</span>

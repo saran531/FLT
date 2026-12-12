@@ -2,11 +2,11 @@ import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   ArrowLeft,
-  ChevronRight,
   CheckCircle2,
   Sparkles,
   Building2,
 } from 'lucide-react'
+import Breadcrumb from '../common/Breadcrumb'
 import { INDUSTRIES_DATA } from '../../data/industriesData'
 import '../../styles/industries.css'
 
@@ -23,13 +23,7 @@ function IndustryDetailLayout({ industry, visualContent, solutionIcon: SolutionI
       <section className="flt-ind-hero" aria-label={`${industry.title} Hero`}>
         <div className="container">
           {/* Breadcrumbs */}
-          <nav className="flt-ind-breadcrumbs" aria-label="Breadcrumbs">
-            <Link to="/">Home</Link>
-            <ChevronRight size={14} />
-            <Link to="/industries">Industries</Link>
-            <ChevronRight size={14} />
-            <span style={{ color: 'var(--color-primary-text)' }}>{industry.title}</span>
-          </nav>
+          <Breadcrumb theme="light" />
 
           <div className="flt-ind-hero-grid">
             <div className="flt-ind-hero-content">

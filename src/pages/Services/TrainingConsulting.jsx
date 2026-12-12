@@ -21,6 +21,7 @@ import {
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
+import Breadcrumb from '../../components/common/Breadcrumb';
 import CardDetailModal from '../../components/effects/CardDetailModal';
 
 // Section A & D & F Hero / Classroom / CTA Artwork
@@ -287,6 +288,8 @@ export default function TrainingConsulting() {
       <section className="flt-tc-hero">
         <div className="flt-tc-container flt-tc-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-tc-hero-copy">
+            <Breadcrumb />
+
             <div className="flt-tc-eyebrow">
               <span className="flt-tc-eyebrow-bar" aria-hidden="true" />
               <span>TRAINING &amp; CONSULTING</span>

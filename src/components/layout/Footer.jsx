@@ -1,6 +1,14 @@
 import { Link, useLocation } from 'react-router-dom'
 import { Mail, Phone, MessageCircle, MapPin, Shield } from 'lucide-react'
-import { WHATSAPP_URL } from '../../data/navigation'
+import {
+  WHATSAPP_URL,
+  FOOTER_COMPANY_LINKS,
+  FOOTER_SERVICE_LINKS,
+  FOOTER_EXPLORE_LINKS,
+  FOOTER_LEGAL_LINKS,
+  isNavPathActive,
+  isExactPath,
+} from '../../data/navigation'
 import { COMPANY_OFFICES } from '../../data/companyInfo'
 import logoImg from '../../assets/logo/download.png'
 import '../../styles/footer.css'
@@ -8,57 +16,12 @@ import '../../styles/footer.css'
 function Footer() {
   const { pathname } = useLocation()
 
-  // FOOTER COLUMN 1 - Company Links
-  const companyLinks = [
-    { label: 'Home', path: '/' },
-    { label: 'About Us', path: '/about-us' },
-    { label: 'Our Work', path: '/our-work' },
-    { label: 'Contact', path: '/contact' },
-  ]
-
-  // FOOTER COLUMN 2 - Services (6 Core Services)
-  const serviceLinks = [
-    {
-      label: 'Website & Application Development',
-      path: '/services/website-application-development',
-    },
-    {
-      label: 'AI Business Solutions',
-      path: '/services/ai-business-solutions',
-    },
-    {
-      label: 'Digital Marketing & SEO',
-      path: '/services/digital-marketing-seo',
-    },
-    {
-      label: 'Branding & Creative Design',
-      path: '/services/branding-creative-design',
-    },
-    {
-      label: 'Business Automation',
-      path: '/services/business-automation',
-    },
-    {
-      label: 'Cloud, Email & Security Solutions',
-      path: '/services/cloud-email-security',
-    },
-  ]
-
-  // FOOTER COLUMN 3 - Explore Links
-  const exploreLinks = [
-    { label: 'Industries', path: '/industries' },
-    { label: 'Resources', path: '/resources' },
-    { label: 'Training & Consulting', path: '/training-consulting' },
-    { label: 'Request a Consultation', path: '/request-consultation' },
-  ]
-
-  // FOOTER LEGAL LINKS (Separate Row)
-  const legalLinks = [
-    { label: 'Privacy Policy', path: '/privacy-policy' },
-    { label: 'Terms & Conditions', path: '/terms-and-conditions' },
-    { label: 'Cookie Policy', path: '/cookie-policy' },
-    { label: 'Disclaimer', path: '/disclaimer' },
-  ]
+  const isServicesSectionActive = isNavPathActive(pathname, {
+    path: '/services',
+    matchPaths: ['/services', '/training-consulting'],
+  })
+  const isExploreSectionActive =
+    FOOTER_EXPLORE_LINKS.some((item) => isNavPathActive(pathname, item))
 
   return (
     <footer className="site-footer" aria-label="Site Footer">
@@ -87,15 +50,17 @@ function Footer() {
             </p>
 
             <nav className="footer-company-links" aria-label="Company Overview Links">
-              {companyLinks.map((item) => {
-                const isActive =
-                  item.path === '/' ? pathname === '/' : pathname.startsWith(item.path)
+              {FOOTER_COMPANY_LINKS.map((item) => {
+                const isExact = isExactPath(pathname, item.path)
+                const isBranch = !isExact && isNavPathActive(pathname, item)
                 return (
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`footer-company-link${isActive ? ' active' : ''}`}
-                    aria-current={isActive ? 'page' : undefined}
+                    className={`footer-company-link${isExact ? ' active' : ''}${
+                      isBranch ? ' is-parent-active' : ''
+                    }`}
+                    aria-current={isExact ? 'page' : undefined}
                   >
                     {item.label}
                   </Link>
@@ -108,10 +73,18 @@ function Footer() {
               FOOTER COLUMN 2 – SERVICES
               ===================================================================== */}
           <div>
-            <h2 className="footer-col-title">Services</h2>
+            <h2 className={`footer-col-title${isServicesSectionActive ? ' is-section-active' : ''}`}>
+              <Link
+                to="/services"
+                className="footer-col-title-link"
+                aria-current={isExactPath(pathname, '/services') ? 'page' : undefined}
+              >
+                Services
+              </Link>
+            </h2>
             <ul className="footer-link-list">
-              {serviceLinks.map((item) => {
-                const isActive = pathname === item.path
+              {FOOTER_SERVICE_LINKS.map((item) => {
+                const isActive = isExactPath(pathname, item.path)
                 return (
                   <li key={item.path}>
                     <Link
@@ -131,16 +104,21 @@ function Footer() {
               FOOTER COLUMN 3 – EXPLORE
               ===================================================================== */}
           <div>
-            <h2 className="footer-col-title">Explore</h2>
+            <h2 className={`footer-col-title${isExploreSectionActive ? ' is-section-active' : ''}`}>
+              Explore
+            </h2>
             <ul className="footer-link-list">
-              {exploreLinks.map((item) => {
-                const isActive = pathname === item.path || pathname.startsWith(`${item.path}/`)
+              {FOOTER_EXPLORE_LINKS.map((item) => {
+                const isExact = isExactPath(pathname, item.path)
+                const isBranch = !isExact && isNavPathActive(pathname, item)
                 return (
                   <li key={item.path}>
                     <Link
                       to={item.path}
-                      className={`footer-link${isActive ? ' active' : ''}`}
-                      aria-current={isActive ? 'page' : undefined}
+                      className={`footer-link${isExact ? ' active' : ''}${
+                        isBranch ? ' is-parent-active' : ''
+                      }`}
+                      aria-current={isExact ? 'page' : undefined}
                     >
                       {item.label}
                     </Link>
@@ -258,8 +236,8 @@ function Footer() {
       <div className="footer-legal-bar">
         <div className="container">
           <nav className="footer-legal-inner" aria-label="Legal and Compliance Links">
-            {legalLinks.map((item) => {
-              const isActive = pathname === item.path
+            {FOOTER_LEGAL_LINKS.map((item) => {
+              const isActive = isExactPath(pathname, item.path)
               return (
                 <Link
                   key={item.path}

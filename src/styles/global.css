@@ -471,3 +471,127 @@ p {
   }
 }
 
+/* ==========================================================================
+   GLOBAL DYNAMIC HERO BREADCRUMB
+   Orange (#FF6B00) links, grey chevron (›) separators, dark (#222222) current label
+   ========================================================================== */
+.flt-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background-color: rgba(255, 253, 248, 0.96);
+  border: 1px solid rgba(255, 193, 7, 0.48);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+  margin-bottom: 16px;
+}
+
+.flt-breadcrumb--light {
+  background-color: #FFF9EE;
+  border-color: rgba(255, 140, 0, 0.28);
+  box-shadow: 0 2px 8px rgba(21, 21, 21, 0.05);
+  margin-bottom: 14px;
+}
+
+.flt-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 100%;
+}
+
+.flt-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.flt-breadcrumb-link {
+  color: #FF6B00;
+  font-size: clamp(0.78rem, 0.92vw, 0.86rem);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color 0.18s ease, opacity 0.18s ease;
+  word-break: break-word;
+}
+
+.flt-breadcrumb-link:hover {
+  color: #D95300;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.flt-breadcrumb-link:focus-visible {
+  outline: 2px solid #FF6B00;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.flt-breadcrumb-sep {
+  color: #6B7280;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.flt-breadcrumb-current {
+  color: #222222;
+  font-size: clamp(0.78rem, 0.92vw, 0.86rem);
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+@media (max-width: 640px) {
+  .flt-breadcrumb {
+    border-radius: 14px;
+    padding: 6px 12px;
+    margin-bottom: 14px;
+  }
+
+  .flt-breadcrumb-list {
+    gap: 4px 6px;
+  }
+
+  .flt-breadcrumb-item {
+    gap: 6px;
+  }
+}
+
+/* Global Mobile Overflow Guard across Buttons, Badges, and Sections */
+@media (max-width: 480px) {
+  .flt-contact-btn-primary,
+  .flt-contact-btn-secondary,
+  .flt-contact-closing-btn,
+  .flt-contact-closing-ghost,
+  .flt-rc-btn-primary,
+  .flt-rc-btn-secondary,
+  .flt-rc-ghost-btn,
+  .flt-about-btn-primary,
+  .flt-res-subscribe-cta,
+  .flt-ow-primary-cta,
+  .btn-primary-orange,
+  .btn-secondary-yellow {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+    word-break: break-word;
+  }
+
+  .flt-contact-hero-actions,
+  .flt-rc-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+

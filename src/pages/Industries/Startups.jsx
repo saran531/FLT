@@ -14,6 +14,7 @@ import { INDUSTRIES_DATA } from '../../data/industriesData';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
+import Breadcrumb from '../../components/common/Breadcrumb';
 import {
   SuHeroIllustration,
   SuWebDevIllus,
@@ -97,6 +98,8 @@ export default function Startups() {
       <section className="flt-su-hero">
         <div className="flt-su-container flt-su-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-su-hero-copy">
+            <Breadcrumb />
+
             <div className="flt-su-eyebrow">
               <span className="flt-su-eyebrow-bar" aria-hidden="true" />
               <span>STARTUPS &amp; ENTREPRENEURS</span>

@@ -4,6 +4,7 @@ import { SERVICES_DATA } from '../../data/servicesData';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
+import Breadcrumb from '../../components/common/Breadcrumb';
 import {
   BaHeroIllustration,
   BaProcessAnalysisIllus,
@@ -60,6 +61,8 @@ export default function BusinessAutomation() {
       <section className="flt-ba-hero">
         <div className="flt-ba-container flt-ba-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-ba-hero-copy">
+            <Breadcrumb />
+
             <div className="flt-ba-eyebrow">
               <span className="flt-ba-eyebrow-bar" aria-hidden="true" />
               <span>BUSINESS AUTOMATION</span>

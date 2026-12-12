@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Home as HomeIcon,
-  ChevronRight,
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
@@ -14,6 +12,7 @@ import { RESOURCE_CATEGORIES } from '../../../data/resourcesData'
 import DigitalUniverseBackground from '../../../components/effects/DigitalUniverseBackground'
 import TiltCard from '../../../components/effects/TiltCard'
 import ScrollReveal from '../../../components/effects/ScrollReveal'
+import Breadcrumb from '../../../components/common/Breadcrumb'
 import CardDetailModal from '../../../components/effects/CardDetailModal'
 import {
   GuideEmailSetupIllustration,
@@ -105,19 +104,7 @@ function GuidesDownloads() {
           ===================================================================== */}
       <section className="flt-gd-hero" aria-label="Guides & Downloads Hero">
         <div className="container flt-gd-inner">
-          <nav className="flt-gd-breadcrumbs" aria-label="Breadcrumbs">
-            <Link to="/" className="flt-gd-crumb-home" aria-label="Home">
-              <HomeIcon size={15} aria-hidden="true" />
-            </Link>
-            <ChevronRight size={14} className="flt-gd-crumb-sep" aria-hidden="true" />
-            <Link to="/resources" className="flt-gd-crumb-link">
-              Resources
-            </Link>
-            <ChevronRight size={14} className="flt-gd-crumb-sep" aria-hidden="true" />
-            <span className="flt-gd-crumb-active" aria-current="page">
-              Guides &amp; Downloads
-            </span>
-          </nav>
+          <Breadcrumb />
 
           <div className="flt-gd-hero-grid">
             <ScrollReveal animation="fade-up" className="flt-gd-hero-content">

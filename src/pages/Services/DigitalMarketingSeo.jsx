@@ -4,6 +4,7 @@ import { SERVICES_DATA } from '../../data/servicesData';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
+import Breadcrumb from '../../components/common/Breadcrumb';
 import {
   DmHeroIllustration,
   DmSeoLaptopIllus,
@@ -62,6 +63,8 @@ export default function DigitalMarketingSeo() {
       <section className="flt-dm-hero">
         <div className="flt-dm-container flt-dm-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-dm-hero-copy">
+            <Breadcrumb />
+
             <h1 className="flt-dm-hero-title">
               Get Seen.
               <br />

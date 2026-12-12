@@ -24,6 +24,7 @@ import {
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground'
 import TiltCard from '../../components/effects/TiltCard'
 import ScrollReveal from '../../components/effects/ScrollReveal'
+import Breadcrumb from '../../components/common/Breadcrumb'
 import CountryPhoneInput from '../../components/common/CountryPhoneInput'
 import { ContactWaveOverlay } from '../../components/contact/ContactIllustrations'
 import { RcFormClipboardIllus } from '../../components/contact/ConsultationIllustrations'
@@ -619,6 +620,8 @@ function RequestConsultation() {
           <div className="flt-rc-hero-grid">
             {/* Left: Content (preserved verbatim) */}
             <ScrollReveal animation="fade-up" className="flt-rc-hero-content">
+              <Breadcrumb />
+
               <div className="flt-rc-badge">
                 <span className="flt-rc-badge-dot"></span>
                 <span>Strategic Business &amp; Technology Consultation</span>

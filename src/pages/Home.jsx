@@ -29,6 +29,7 @@ import TiltCard from '../components/effects/TiltCard'
 import ScrollReveal from '../components/effects/ScrollReveal'
 import CardDetailModal from '../components/effects/CardDetailModal'
 import { useIntro } from '../context/IntroContext'
+import Breadcrumb from '../components/common/Breadcrumb'
 import {
   ServiceCodeIcon,
   ServiceAiIcon,
@@ -250,6 +251,8 @@ function Home() {
         <div className="container flt-section-inner">
           <div className="flt-hero-grid">
             <div className="flt-hero-content">
+              <Breadcrumb />
+
               <h1 className="flt-hero-headline">
                 Transform Your Ideas
                 <br />

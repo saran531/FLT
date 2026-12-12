@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom'
 import {
-  Home as HomeIcon,
-  ChevronRight,
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
@@ -10,6 +8,7 @@ import { RESOURCE_CATEGORIES } from '../../../data/resourcesData'
 import DigitalUniverseBackground from '../../../components/effects/DigitalUniverseBackground'
 import TiltCard from '../../../components/effects/TiltCard'
 import ScrollReveal from '../../../components/effects/ScrollReveal'
+import Breadcrumb from '../../../components/common/Breadcrumb'
 import {
   AiToolsIllustration,
   GenerativeAiIllustration,
@@ -79,19 +78,7 @@ function AiInnovation() {
           ===================================================================== */}
       <section className="flt-ai-hero" aria-label="AI & Innovation Hero">
         <div className="container flt-ai-inner">
-          <nav className="flt-ai-breadcrumbs" aria-label="Breadcrumbs">
-            <Link to="/" className="flt-ai-crumb-home" aria-label="Home">
-              <HomeIcon size={15} aria-hidden="true" />
-            </Link>
-            <ChevronRight size={14} className="flt-ai-crumb-sep" aria-hidden="true" />
-            <Link to="/resources" className="flt-ai-crumb-link">
-              Resources
-            </Link>
-            <ChevronRight size={14} className="flt-ai-crumb-sep" aria-hidden="true" />
-            <span className="flt-ai-crumb-active" aria-current="page">
-              AI &amp; Innovation
-            </span>
-          </nav>
+          <Breadcrumb />
 
           <div className="flt-ai-hero-grid">
             <ScrollReveal animation="fade-up" className="flt-ai-hero-content">

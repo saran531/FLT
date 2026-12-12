@@ -5,6 +5,7 @@ import logoImg from '../../assets/logo/download.png';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
+import Breadcrumb from '../../components/common/Breadcrumb';
 import {
   EdHeroIllustration,
   EdWebIllus,
@@ -53,6 +54,8 @@ export default function EducationalInstitutions() {
       <section className="flt-ed-hero">
         <div className="flt-ed-container flt-ed-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-ed-hero-copy">
+            <Breadcrumb />
+
             <div className="flt-ed-eyebrow">
               <span className="flt-ed-eyebrow-bar" aria-hidden="true" />
               <span>EDUCATIONAL INSTITUTIONS</span>

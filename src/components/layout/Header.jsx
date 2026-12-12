@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Menu, MessageCircle, ArrowRight } from 'lucide-react'
 import Navigation from './Navigation'
 import MobileMenu from './MobileMenu'
-import { WHATSAPP_URL } from '../../data/navigation'
+import { WHATSAPP_URL, isExactPath } from '../../data/navigation'
 import logoImg from '../../assets/logo/download.png'
 import '../../styles/header.css'
 
@@ -38,7 +38,13 @@ function Header() {
           <Navigation />
 
           <div className="header-actions">
-            <Link to="/request-consultation" className="btn-primary-orange header-cta-consult">
+            <Link
+              to="/request-consultation"
+              className={`btn-primary-orange header-cta-consult${
+                isExactPath(pathname, '/request-consultation') ? ' header-cta-consult--active' : ''
+              }`}
+              aria-current={isExactPath(pathname, '/request-consultation') ? 'page' : undefined}
+            >
               <span>Request a Consultation</span>
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
