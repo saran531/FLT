@@ -7,32 +7,42 @@ function LiveTelemetryPanel({ cameraStateRef }) {
 
   useEffect(() => {
     let rafId = 0
+    let prevLat = ''
+    let prevLon = ''
+    let prevAlt = ''
 
     const update = () => {
       const state = cameraStateRef?.current
-      if (state) {
+      if (state && !document.hidden) {
         if (latRef.current) {
           const lat = state.lat ?? 0
-          const latDir = lat >= 0 ? 'N' : 'S'
-          latRef.current.textContent = `${Math.abs(lat).toFixed(4)}° ${latDir}`
+          const latText = `${Math.abs(lat).toFixed(4)}° ${lat >= 0 ? 'N' : 'S'}`
+          if (latText !== prevLat) {
+            prevLat = latText
+            latRef.current.textContent = latText
+          }
         }
 
         if (lonRef.current) {
           const lon = state.lon ?? 0
-          const lonDir = lon >= 0 ? 'E' : 'W'
-          lonRef.current.textContent = `${Math.abs(lon).toFixed(4)}° ${lonDir}`
+          const lonText = `${Math.abs(lon).toFixed(4)}° ${lon >= 0 ? 'E' : 'W'}`
+          if (lonText !== prevLon) {
+            prevLon = lonText
+            lonRef.current.textContent = lonText
+          }
         }
 
         if (altRef.current) {
           const alt = state.alt ?? 0
-          if (alt >= 100) {
-            altRef.current.textContent = `${Math.round(alt).toLocaleString()} km`
-          } else if (alt >= 10) {
-            altRef.current.textContent = `${alt.toFixed(1)} km`
-          } else if (alt >= 1) {
-            altRef.current.textContent = `${alt.toFixed(2)} km`
-          } else {
-            altRef.current.textContent = `${Math.round(alt * 1000)} m`
+          let altText
+          if (alt >= 100) altText = `${Math.round(alt).toLocaleString()} km`
+          else if (alt >= 10) altText = `${alt.toFixed(1)} km`
+          else if (alt >= 1) altText = `${alt.toFixed(2)} km`
+          else altText = `${Math.round(alt * 1000)} m`
+
+          if (altText !== prevAlt) {
+            prevAlt = altText
+            altRef.current.textContent = altText
           }
         }
       }

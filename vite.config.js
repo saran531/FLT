@@ -104,4 +104,21 @@ function vercelApiDevPlugin() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), vercelApiDevPlugin()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('three')) return 'vendor-three'
+            if (id.includes('gsap')) return 'vendor-gsap'
+            if (id.includes('lucide-react')) return 'vendor-lucide'
+            if (id.includes('react-router') || id.includes('react-dom') || id.includes('react/')) {
+              return 'vendor-react'
+            }
+          }
+          return undefined
+        },
+      },
+    },
+  },
 })

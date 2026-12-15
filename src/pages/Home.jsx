@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -26,9 +26,9 @@ import { SERVICES_DATA } from '../data/servicesData'
 import { INDUSTRIES_DATA } from '../data/industriesData'
 import DigitalUniverseBackground from '../components/effects/DigitalUniverseBackground'
 import TiltCard from '../components/effects/TiltCard'
-import ScrollReveal from '../components/effects/ScrollReveal'
 import CardDetailModal from '../components/effects/CardDetailModal'
 import { useIntro } from '../context/IntroContext'
+import { useHomeAnimations } from '../hooks/useHomeAnimations'
 import Breadcrumb from '../components/common/Breadcrumb'
 import {
   ServiceCodeIcon,
@@ -236,60 +236,80 @@ const APPROACH_STEPS = [
 function Home() {
   const { showIntro } = useIntro()
   const [modalCard, setModalCard] = useState(null)
+  const homeRootRef = useRef(null)
+
+  useHomeAnimations(homeRootRef, showIntro)
 
   return (
     <div
+      ref={homeRootRef}
       className={`flt-home ${!showIntro ? 'flt-home--ready' : 'flt-home--waiting'}`}
       aria-hidden={showIntro ? 'true' : undefined}
     >
       {/* =====================================================================
           SECTION 1 – HERO
           ===================================================================== */}
-      <section className="flt-hero-section" aria-label="Hero Banner">
+      <section className="flt-hero-section" aria-label="Hero Banner" data-spotlight-surface>
         <DigitalUniverseBackground variant="dark" nodeCount={34} />
-        <div className="flt-hero-ambient-glow" aria-hidden="true" />
+        <div className="flt-hero-ambient-glow" data-parallax-bg aria-hidden="true" />
+        <div className="flt-home-spotlight-layer" aria-hidden="true" />
         <div className="container flt-section-inner">
           <div className="flt-hero-grid">
             <div className="flt-hero-content">
-              <Breadcrumb />
+              <div data-hero-stagger>
+                <Breadcrumb />
+              </div>
 
-              <h1 className="flt-hero-headline">
+              <h1 className="flt-hero-headline" data-hero-stagger>
                 Transform Your Ideas
                 <br />
-                Into <span className="flt-text-gradient-gold">Digital Growth.</span>
+                Into{' '}
+                <span className="flt-text-gradient-gold" data-decode-hero>
+                  Digital Growth.
+                </span>
               </h1>
 
-              <p className="flt-hero-lead">
+              <p className="flt-hero-lead" data-hero-stagger>
                 Your business has the potential to achieve more. The right technology,
                 creative thinking and business strategies can turn that potential into
                 progress.
               </p>
 
-              <p className="flt-hero-body">
+              <p className="flt-hero-body" data-hero-stagger>
                 At Faithandlifetech, we empower startups, businesses, professionals and
                 organisations with innovative technology solutions that simplify operations,
                 strengthen digital presence and create opportunities for growth.
               </p>
 
-              <div className="flt-hero-actions">
-                <Link to="/contact" className="flt-btn-primary">
+              <div className="flt-hero-actions" data-hero-stagger>
+                <Link to="/contact" className="flt-btn-primary" data-magnetic-btn>
                   <span>Let&apos;s Discuss Your Business</span>
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
-                <Link to="/services" className="flt-btn-dark-outline">
+                <Link to="/services" className="flt-btn-dark-outline" data-magnetic-btn>
                   <span>Explore Our Services</span>
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
-            <div className="flt-hero-visual">
+            <div className="flt-hero-visual" data-parallax-img>
               <div className="flt-hero-visual-glow" aria-hidden="true" />
-              <img
-                src={heroIllustrationImg}
-                alt="Digital transformation specialist holding a laptop surrounded by AI, analytics, cloud, and coding modules"
-                className="flt-hero-illustration-img"
-              />
+              <div
+                className="flt-home-float-wrap flt-home-tilt-media"
+                data-tilt-target
+                data-tilt-max="6"
+                data-tilt-scale="1.02"
+              >
+                <img
+                  src={heroIllustrationImg}
+                  alt="Digital transformation specialist holding a laptop surrounded by AI, analytics, cloud, and coding modules"
+                  className="flt-hero-illustration-img"
+                  fetchPriority="high"
+                  decoding="sync"
+                  data-hero-reveal-img
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -299,43 +319,54 @@ function Home() {
           SECTION 2 – INTRODUCTION
           ===================================================================== */}
       <section className="flt-intro-section" aria-label="Introduction to Faithandlifetech">
-        <div className="flt-light-wave-bg" aria-hidden="true" />
+        <div className="flt-light-wave-bg" data-parallax-bg aria-hidden="true" />
         <div className="container flt-section-inner">
           <div className="flt-intro-grid">
-            <ScrollReveal animation="scale-up" className="flt-intro-media">
-              <img
-                src={introLaptopImg}
-                alt="Laptop displaying growth analytics dashboard connected to cloud, team, and goal icons"
-                className="flt-blend-multiply-img flt-intro-laptop-img"
-                loading="lazy"
-              />
-            </ScrollReveal>
+            <div className="flt-intro-media" data-parallax-img>
+              <div
+                className="flt-home-tilt-media"
+                data-tilt-target
+                data-tilt-max="5"
+                data-tilt-scale="1.02"
+              >
+                <img
+                  src={introLaptopImg}
+                  alt="Laptop displaying growth analytics dashboard connected to cloud, team, and goal icons"
+                  className="flt-blend-multiply-img flt-intro-laptop-img"
+                  data-reveal-diagonal
+                  loading="lazy"
+                />
+              </div>
+            </div>
 
-            <ScrollReveal animation="fade-up" className="flt-intro-content">
-              <h2 className="flt-section-heading">
+            <div className="flt-intro-content" data-scroll-stagger-group>
+              <h2 className="flt-section-heading" data-stagger-item>
                 Technology That Understands Business.
                 <br />
-                Solutions That <span className="flt-text-gradient">Empower People.</span>
+                Solutions That{' '}
+                <span className="flt-text-gradient" data-decode-scroll>
+                  Empower People.
+                </span>
               </h2>
 
-              <p className="flt-section-text">
+              <p className="flt-section-text" data-stagger-item>
                 Technology should do more than make things digital. It should make
                 businesses better, processes simpler and opportunities more accessible.
               </p>
 
-              <p className="flt-section-text">
+              <p className="flt-section-text" data-stagger-item>
                 Faithandlifetech is a business enablement and digital transformation
                 partner helping businesses and professionals embrace technology with
                 confidence.
               </p>
 
-              <div className="flt-cta-row-left">
-                <Link to="/about-us" className="flt-btn-primary">
+              <div className="flt-cta-row-left" data-stagger-item>
+                <Link to="/about-us" className="flt-btn-primary" data-magnetic-btn>
                   <span>Discover Who We Are</span>
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
               </div>
-            </ScrollReveal>
+            </div>
           </div>
         </div>
       </section>
@@ -344,30 +375,31 @@ function Home() {
           SECTION 3 – OUR SERVICES
           ===================================================================== */}
       <section className="flt-services-section" aria-label="Our Services">
-        <div className="flt-light-wave-bg flt-light-wave-bg--alt" aria-hidden="true" />
+        <div className="flt-light-wave-bg flt-light-wave-bg--alt" data-parallax-bg aria-hidden="true" />
         <div className="container flt-section-inner">
           <div className="flt-asymmetric-layout">
-            <ScrollReveal animation="fade-up" className="flt-asymmetric-sidebar">
-              <h2 className="flt-section-heading">Our Services</h2>
-              <p className="flt-sidebar-subtitle">
+            <div className="flt-asymmetric-sidebar" data-scroll-stagger-group>
+              <h2 className="flt-section-heading" data-stagger-item>Our Services</h2>
+              <p className="flt-sidebar-subtitle" data-stagger-item>
                 Everything You Need to Move Your Business Forward.
               </p>
-              <p className="flt-sidebar-desc">
+              <p className="flt-sidebar-desc" data-stagger-item>
                 Every business has different goals and challenges. Our integrated service
                 portfolio brings together technology, creativity and business expertise to
                 help you achieve them.
               </p>
-            </ScrollReveal>
+            </div>
 
-            <div className="flt-services-grid">
-              {SERVICE_CARDS.map((service, index) => {
+            <div className="flt-services-grid" data-card-grid>
+              {SERVICE_CARDS.map((service) => {
                 const { Illustration, modalIcon } = service
                 return (
-                  <ScrollReveal key={service.route} animation="fade-up" delay={index * 50}>
+                  <div key={service.route} className="flt-home-card-slot" data-card-item>
                     <TiltCard
                       className="flt-service-card"
-                      maxTilt={4.5}
-                      scale={1.012}
+                      data-spotlight-surface
+                      maxTilt={5.5}
+                      scale={1.015}
                       onClick={() =>
                         setModalCard({ ...SERVICES_DATA[service.dataIndex], icon: modalIcon })
                       }
@@ -396,7 +428,7 @@ function Home() {
                         </Link>
                       </div>
                     </TiltCard>
-                  </ScrollReveal>
+                  </div>
                 )
               })}
             </div>
@@ -410,27 +442,28 @@ function Home() {
       <section className="flt-empower-section" aria-label="Who We Empower">
         <div className="container flt-section-inner">
           <div className="flt-asymmetric-layout flt-asymmetric-layout--empower">
-            <ScrollReveal animation="fade-up" className="flt-asymmetric-sidebar">
-              <h2 className="flt-section-heading">Who We Empower</h2>
-              <p className="flt-sidebar-subtitle flt-sidebar-subtitle--dark">
+            <div className="flt-asymmetric-sidebar" data-scroll-stagger-group>
+              <h2 className="flt-section-heading" data-stagger-item>Who We Empower</h2>
+              <p className="flt-sidebar-subtitle flt-sidebar-subtitle--dark" data-stagger-item>
                 Solutions Designed Around Your Ambitions.
               </p>
-              <p className="flt-sidebar-desc">
+              <p className="flt-sidebar-desc" data-stagger-item>
                 Whether you are starting with an idea, growing a business or managing an
                 established organisation, we understand that your technology needs evolve
                 with your journey.
               </p>
-            </ScrollReveal>
+            </div>
 
-            <div className="flt-empower-grid">
-              {EMPOWER_CARDS.map((item, index) => {
+            <div className="flt-empower-grid" data-card-grid>
+              {EMPOWER_CARDS.map((item) => {
                 const { Illustration, modalIcon } = item
                 return (
-                  <ScrollReveal key={item.route} animation="fade-up" delay={index * 55}>
+                  <div key={item.route} className="flt-home-card-slot" data-card-item>
                     <TiltCard
                       className="flt-empower-card"
-                      maxTilt={4.5}
-                      scale={1.015}
+                      data-spotlight-surface
+                      maxTilt={5}
+                      scale={1.018}
                       onClick={() =>
                         setModalCard({ ...INDUSTRIES_DATA[item.dataIndex], icon: modalIcon })
                       }
@@ -459,7 +492,7 @@ function Home() {
                         </Link>
                       </div>
                     </TiltCard>
-                  </ScrollReveal>
+                  </div>
                 )
               })}
             </div>
@@ -470,23 +503,24 @@ function Home() {
       {/* =====================================================================
           SECTION 5 – WHY FAITHANDLIFETECH?
           ===================================================================== */}
-      <section className="flt-why-section" aria-label="Why Faithandlifetech">
+      <section className="flt-why-section" aria-label="Why Faithandlifetech" data-spotlight-surface>
         <DigitalUniverseBackground variant="dark" nodeCount={28} />
-        <div className="flt-why-ambient-glow" aria-hidden="true" />
+        <div className="flt-why-ambient-glow" data-parallax-bg aria-hidden="true" />
+        <div className="flt-home-spotlight-layer" aria-hidden="true" />
         <div className="container flt-section-inner">
           <div className="flt-why-layout">
-            <ScrollReveal animation="fade-up" className="flt-why-intro">
-              <h2 className="flt-why-heading">
+            <div className="flt-why-intro" data-scroll-stagger-group>
+              <h2 className="flt-why-heading" data-stagger-item>
                 Why
                 <br />
                 Faithandlifetech?
               </h2>
-              <p className="flt-why-subtitle">
+              <p className="flt-why-subtitle" data-stagger-item>
                 A Partner for Meaningful and Lasting Growth.
               </p>
-            </ScrollReveal>
+            </div>
 
-            <div className="flt-why-hub">
+            <div className="flt-why-hub" data-card-grid>
               {/* Subtle connector lines between core and surrounding cards */}
               <svg
                 className="flt-why-connectors"
@@ -535,26 +569,39 @@ function Home() {
                 </defs>
               </svg>
 
-              <div className="flt-why-core">
+              <div className="flt-why-core" data-parallax-img>
                 <div className="flt-why-core-glow" aria-hidden="true" />
-                <img
-                  src={whyCore3dImg}
-                  alt="Faithandlifetech glowing isometric digital transformation core"
-                  className="flt-why-core-img"
-                  loading="lazy"
-                />
+                <div
+                  className="flt-home-float-wrap flt-home-float-wrap--slow flt-home-tilt-media"
+                  data-tilt-target
+                  data-tilt-max="6"
+                  data-tilt-scale="1.03"
+                >
+                  <img
+                    src={whyCore3dImg}
+                    alt="Faithandlifetech glowing isometric digital transformation core"
+                    className="flt-why-core-img"
+                    data-reveal-circle
+                    loading="lazy"
+                  />
+                </div>
               </div>
 
-              {WHY_FEATURES.map((feature, index) => {
+              {WHY_FEATURES.map((feature) => {
                 const IconComp = feature.icon
                 return (
-                  <ScrollReveal
+                  <div
                     key={feature.id}
-                    animation="fade-up"
-                    delay={index * 60}
                     className={`flt-why-node ${feature.positionClass}`}
+                    data-card-item
                   >
-                    <div className="flt-why-card">
+                    <div
+                      className="flt-why-card"
+                      data-spotlight-surface
+                      data-tilt-target
+                      data-tilt-max="4"
+                      data-tilt-scale="1.015"
+                    >
                       <div className="flt-why-icon-circle" aria-hidden="true">
                         <IconComp size={20} />
                       </div>
@@ -563,7 +610,7 @@ function Home() {
                         <p className="flt-why-card-desc">{feature.description}</p>
                       </div>
                     </div>
-                  </ScrollReveal>
+                  </div>
                 )
               })}
             </div>
@@ -577,24 +624,20 @@ function Home() {
       <section className="flt-approach-section" aria-label="Our Approach">
         <div className="container flt-section-inner">
           <div className="flt-asymmetric-layout flt-asymmetric-layout--approach">
-            <ScrollReveal animation="fade-up" className="flt-asymmetric-sidebar">
-              <h2 className="flt-section-heading">Our Approach</h2>
-              <p className="flt-sidebar-subtitle flt-sidebar-subtitle--dark">
+            <div className="flt-asymmetric-sidebar" data-scroll-stagger-group>
+              <h2 className="flt-section-heading" data-stagger-item>Our Approach</h2>
+              <p className="flt-sidebar-subtitle flt-sidebar-subtitle--dark" data-stagger-item>
                 A Clear and Collaborative Transformation Journey.
               </p>
-            </ScrollReveal>
+            </div>
 
-            <div className="flt-approach-steps">
+            <div className="flt-approach-steps" data-approach-grid>
               {APPROACH_STEPS.map((step, index) => {
                 const IconComp = step.icon
                 const isLast = index === APPROACH_STEPS.length - 1
                 return (
-                  <div key={step.title} className="flt-approach-step-wrap">
-                    <ScrollReveal
-                      animation="fade-up"
-                      delay={index * 60}
-                      className="flt-approach-step"
-                    >
+                  <div key={step.title} className="flt-approach-step-wrap" data-approach-step>
+                    <div className="flt-approach-step">
                       <div className="flt-approach-circle-wrap">
                         <div className="flt-approach-circle" aria-hidden="true">
                           <IconComp size={24} />
@@ -610,7 +653,7 @@ function Home() {
                         <h3 className="flt-approach-title">{step.title}</h3>
                         <p className="flt-approach-desc">{step.description}</p>
                       </div>
-                    </ScrollReveal>
+                    </div>
                   </div>
                 )
               })}
@@ -625,29 +668,39 @@ function Home() {
       <section className="flt-work-section" aria-label="Our Work">
         <div className="container flt-section-inner">
           <div className="flt-split-section">
-            <ScrollReveal animation="fade-up" className="flt-split-content">
-              <h2 className="flt-section-heading">Our Work</h2>
-              <p className="flt-split-subtitle">Solutions That Create Real Impact.</p>
-              <p className="flt-section-text">
+            <div className="flt-split-content" data-scroll-stagger-group>
+              <h2 className="flt-section-heading" data-stagger-item>Our Work</h2>
+              <p className="flt-split-subtitle" data-stagger-item>
+                Solutions That Create Real Impact.
+              </p>
+              <p className="flt-section-text" data-stagger-item>
                 Explore selected projects and client success stories that show how the
                 right technology, design and strategy can create meaningful results.
               </p>
-              <div className="flt-cta-row-left">
-                <Link to="/our-work" className="flt-btn-primary">
+              <div className="flt-cta-row-left" data-stagger-item>
+                <Link to="/our-work" className="flt-btn-primary" data-magnetic-btn>
                   <span>View Our Work</span>
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
               </div>
-            </ScrollReveal>
+            </div>
 
-            <ScrollReveal animation="scale-up" delay={100} className="flt-split-media">
-              <img
-                src={ourWorkMockupsImg}
-                alt="Laptop and tablet mockups displaying Faithandlifetech web platforms and analytics dashboards"
-                className="flt-blend-multiply-img flt-work-mockups-img"
-                loading="lazy"
-              />
-            </ScrollReveal>
+            <div className="flt-split-media" data-parallax-img>
+              <div
+                className="flt-home-tilt-media"
+                data-tilt-target
+                data-tilt-max="5"
+                data-tilt-scale="1.02"
+              >
+                <img
+                  src={ourWorkMockupsImg}
+                  alt="Laptop and tablet mockups displaying Faithandlifetech web platforms and analytics dashboards"
+                  className="flt-blend-multiply-img flt-work-mockups-img"
+                  data-reveal-diagonal
+                  loading="lazy"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -658,30 +711,40 @@ function Home() {
       <section className="flt-training-section" aria-label="Training & Consulting">
         <div className="container flt-section-inner">
           <div className="flt-split-section">
-            <ScrollReveal animation="fade-up" className="flt-split-content">
-              <h2 className="flt-section-heading">Training &amp; Consulting</h2>
-              <p className="flt-split-subtitle">Build Skills. Gain Clarity. Move Forward.</p>
-              <p className="flt-section-text">
+            <div className="flt-split-content" data-scroll-stagger-group>
+              <h2 className="flt-section-heading" data-stagger-item>Training &amp; Consulting</h2>
+              <p className="flt-split-subtitle" data-stagger-item>
+                Build Skills. Gain Clarity. Move Forward.
+              </p>
+              <p className="flt-section-text" data-stagger-item>
                 Enhance your team&apos;s capabilities with practical training and expert
                 consulting. From technology adoption to digital strategy, we help you and
                 your organisation stay ready for what&apos;s next.
               </p>
-              <div className="flt-cta-row-left">
-                <Link to="/training-consulting" className="flt-btn-primary">
+              <div className="flt-cta-row-left" data-stagger-item>
+                <Link to="/training-consulting" className="flt-btn-primary" data-magnetic-btn>
                   <span>Explore Training &amp; Consulting</span>
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
               </div>
-            </ScrollReveal>
+            </div>
 
-            <ScrollReveal animation="scale-up" delay={100} className="flt-split-media">
-              <img
-                src={trainingBooksImg}
-                alt="Graduation cap resting on stacked books with subtle technology elements"
-                className="flt-blend-multiply-img flt-training-img"
-                loading="lazy"
-              />
-            </ScrollReveal>
+            <div className="flt-split-media" data-parallax-img>
+              <div
+                className="flt-home-tilt-media"
+                data-tilt-target
+                data-tilt-max="5"
+                data-tilt-scale="1.02"
+              >
+                <img
+                  src={trainingBooksImg}
+                  alt="Graduation cap resting on stacked books with subtle technology elements"
+                  className="flt-blend-multiply-img flt-training-img"
+                  data-reveal-diagonal
+                  loading="lazy"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -690,35 +753,45 @@ function Home() {
           SECTION 9 – RESOURCES
           ===================================================================== */}
       <section className="flt-resources-section" aria-label="Resources">
-        <div className="flt-light-wave-bg" aria-hidden="true" />
+        <div className="flt-light-wave-bg" data-parallax-bg aria-hidden="true" />
         <div className="container flt-section-inner">
           <div className="flt-resources-layout">
-            <ScrollReveal animation="fade-up" className="flt-resources-content">
-              <h2 className="flt-section-heading">Resources</h2>
-              <p className="flt-split-subtitle">
+            <div className="flt-resources-content" data-scroll-stagger-group>
+              <h2 className="flt-section-heading" data-stagger-item>Resources</h2>
+              <p className="flt-split-subtitle" data-stagger-item>
                 Insights and Knowledge for Your Digital Journey.
               </p>
-              <p className="flt-section-text">
+              <p className="flt-section-text" data-stagger-item>
                 Access useful articles, guides and practical resources on technology,
                 business and digital growth.
               </p>
-            </ScrollReveal>
+            </div>
 
-            <ScrollReveal animation="scale-up" delay={80} className="flt-resources-media">
-              <img
-                src={resourcesBookImg}
-                alt="Open book with glowing golden lightbulb and floating knowledge cards"
-                className="flt-blend-multiply-img flt-resources-book-img"
-                loading="lazy"
-              />
-            </ScrollReveal>
+            <div className="flt-resources-media" data-parallax-img>
+              <div
+                className="flt-home-tilt-media"
+                data-tilt-target
+                data-tilt-max="5"
+                data-tilt-scale="1.02"
+              >
+                <img
+                  src={resourcesBookImg}
+                  alt="Open book with glowing golden lightbulb and floating knowledge cards"
+                  className="flt-blend-multiply-img flt-resources-book-img"
+                  data-reveal-diagonal
+                  loading="lazy"
+                />
+              </div>
+            </div>
 
-            <ScrollReveal animation="fade-up" delay={140} className="flt-resources-cta">
-              <Link to="/resources" className="flt-btn-primary">
-                <span>Explore Resources</span>
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </ScrollReveal>
+            <div className="flt-resources-cta" data-scroll-stagger-group>
+              <div data-stagger-item>
+                <Link to="/resources" className="flt-btn-primary" data-magnetic-btn>
+                  <span>Explore Resources</span>
+                  <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -726,43 +799,54 @@ function Home() {
       {/* =====================================================================
           SECTION 10 – FINAL CTA
           ===================================================================== */}
-      <section className="flt-final-cta-section" aria-label="Final Call to Action">
+      <section className="flt-final-cta-section" aria-label="Final Call to Action" data-spotlight-surface>
         <DigitalUniverseBackground variant="dark" nodeCount={32} />
-        <div className="flt-final-cta-mesh" aria-hidden="true" />
+        <div className="flt-final-cta-mesh" data-parallax-bg aria-hidden="true" />
+        <div className="flt-home-spotlight-layer" aria-hidden="true" />
         <div className="container flt-section-inner">
           <div className="flt-final-cta-grid">
-            <ScrollReveal animation="fade-up" className="flt-final-cta-content">
-              <h2 className="flt-final-cta-title">
+            <div className="flt-final-cta-content" data-scroll-stagger-group>
+              <h2 className="flt-final-cta-title" data-stagger-item>
                 Let&apos;s Build What&apos;s Next{' '}
-                <span className="flt-text-gradient-gold">Together.</span>
+                <span className="flt-text-gradient-gold" data-decode-scroll>
+                  Together.
+                </span>
               </h2>
 
-              <p className="flt-final-cta-desc">
+              <p className="flt-final-cta-desc" data-stagger-item>
                 Have a project in mind or want to explore how technology can support your
                 goals? Let&apos;s talk and find the right way forward for your business,
                 professional journey or organisation.
               </p>
 
-              <div className="flt-final-cta-buttons">
-                <Link to="/contact" className="flt-btn-primary">
+              <div className="flt-final-cta-buttons" data-stagger-item>
+                <Link to="/contact" className="flt-btn-primary" data-magnetic-btn>
                   <span>Let&apos;s Discuss Your Business</span>
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
-                <Link to="/services" className="flt-btn-dark-outline">
+                <Link to="/services" className="flt-btn-dark-outline" data-magnetic-btn>
                   <span>Explore Our Services</span>
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
               </div>
-            </ScrollReveal>
+            </div>
 
-            <ScrollReveal animation="scale-up" delay={100} className="flt-final-cta-visual">
-              <img
-                src={ctaGrowthChartImg}
-                alt="Glowing golden ascending growth bar chart with upward arrow"
-                className="flt-final-cta-chart-img"
-                loading="lazy"
-              />
-            </ScrollReveal>
+            <div className="flt-final-cta-visual" data-parallax-img>
+              <div
+                className="flt-home-float-wrap flt-home-tilt-media"
+                data-tilt-target
+                data-tilt-max="6"
+                data-tilt-scale="1.02"
+              >
+                <img
+                  src={ctaGrowthChartImg}
+                  alt="Glowing golden ascending growth bar chart with upward arrow"
+                  className="flt-final-cta-chart-img"
+                  data-reveal-circle
+                  loading="lazy"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>

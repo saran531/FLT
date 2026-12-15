@@ -29,6 +29,84 @@
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Home-Scoped Floating, Glow Pulse & Performance Helpers */
+@keyframes fltHomeFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+
+@keyframes fltHomeGlowPulse {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.flt-home-float-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  animation: fltHomeFloat 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.flt-home-float-wrap--slow {
+  animation-duration: 6.8s;
+}
+
+.flt-home-card-slot {
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.flt-hero-ambient-glow,
+.flt-why-ambient-glow,
+.flt-final-cta-mesh,
+.flt-light-wave-bg {
+  will-change: transform;
+}
+
+/* Interactive Section Spotlight Layer (Hero, Why, Final CTA) */
+.flt-home-spotlight-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    460px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 140, 0, 0.18) 0%,
+    rgba(255, 193, 7, 0.08) 38%,
+    transparent 72%
+  );
+}
+
+/* 3D Tilt Image Container + Soft Orange-Gold Hover Glow */
+.flt-home-tilt-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  will-change: transform;
+}
+
+.flt-home-tilt-media img {
+  transition: filter 0.35s ease;
+}
+
+.flt-home-tilt-media:hover img {
+  filter: drop-shadow(0 18px 34px rgba(255, 107, 0, 0.24));
+}
+
 .flt-section-inner {
   position: relative;
   z-index: 2;
@@ -87,15 +165,25 @@
   border: none;
   cursor: pointer;
   box-shadow: 0 8px 22px rgba(255, 107, 0, 0.28);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+  transition: box-shadow var(--transition-fast), filter var(--transition-fast), background-position var(--transition-base);
   white-space: nowrap;
+  will-change: transform;
+}
+
+.flt-btn-primary svg,
+.flt-btn-dark-outline svg {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .flt-btn-primary:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.05);
-  box-shadow: 0 12px 28px rgba(255, 107, 0, 0.38);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 30px rgba(255, 107, 0, 0.42), 0 0 18px rgba(255, 193, 7, 0.28);
   color: var(--color-white);
+}
+
+.flt-btn-primary:hover svg,
+.flt-btn-dark-outline:hover svg {
+  transform: translateX(4px);
 }
 
 .flt-btn-primary:focus-visible {
@@ -118,15 +206,16 @@
   border: 1px solid rgba(255, 255, 255, 0.22);
   cursor: pointer;
   backdrop-filter: blur(8px);
-  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
   white-space: nowrap;
+  will-change: transform;
 }
 
 .flt-btn-dark-outline:hover {
-  transform: translateY(-2px);
   background-color: rgba(255, 193, 7, 0.12);
   border-color: var(--color-golden-yellow);
   color: var(--color-golden-yellow);
+  box-shadow: 0 10px 26px rgba(255, 140, 0, 0.2);
 }
 
 .flt-btn-dark-outline:focus-visible {
@@ -135,15 +224,35 @@
 }
 
 .flt-card-cta-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 6px;
   color: var(--color-primary-orange);
   font-size: 0.84rem;
   font-weight: 700;
   margin-top: auto;
-  padding-top: 4px;
+  padding: 4px 0 3px;
   transition: gap var(--transition-fast), color var(--transition-fast);
+}
+
+.flt-card-cta-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FF6B00 0%, #FFC107 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flt-card-cta-link svg {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .flt-card-cta-link:hover {
@@ -151,7 +260,16 @@
   gap: 10px;
 }
 
+.flt-card-cta-link:hover::after {
+  transform: scaleX(1);
+}
+
+.flt-card-cta-link:hover svg {
+  transform: translateX(3px);
+}
+
 .flt-card-cta-link--centered {
+  align-self: center;
   justify-content: center;
 }
 
@@ -165,14 +283,25 @@
 }
 
 /* Subtle Warm Wave Background Decor */
+@keyframes fltHomeWaveShift {
+  0%, 100% {
+    background-position: 0% 0%, 100% 100%;
+  }
+  50% {
+    background-position: 6% 4%, 94% 96%;
+  }
+}
+
 .flt-light-wave-bg {
   position: absolute;
-  inset: 0;
+  inset: -12% 0;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(ellipse 65% 55% at 88% 25%, rgba(255, 193, 7, 0.12) 0%, transparent 70%),
-    radial-gradient(ellipse 55% 60% at 10% 80%, rgba(255, 107, 0, 0.08) 0%, transparent 72%);
+    radial-gradient(ellipse 65% 55% at 88% 25%, rgba(255, 193, 7, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 60% at 10% 80%, rgba(255, 107, 0, 0.09) 0%, transparent 72%);
+  background-size: 112% 112%;
+  animation: fltHomeWaveShift 14s ease-in-out infinite;
 }
 
 .flt-light-wave-bg--alt {
@@ -188,7 +317,7 @@
   position: relative;
   background-color: var(--color-dark-bg);
   color: var(--color-white);
-  padding-block: clamp(52px, 6.5vw, 88px);
+  padding-block: clamp(36px, 4.5vw, 62px);
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 193, 7, 0.12);
 }
@@ -262,6 +391,7 @@
   filter: blur(40px);
   pointer-events: none;
   z-index: 0;
+  animation: fltHomeGlowPulse 5.2s ease-in-out infinite;
 }
 
 .flt-hero-illustration-img {
@@ -282,7 +412,7 @@
 .flt-intro-section {
   position: relative;
   background-color: #FFF5E9;
-  padding-block: clamp(56px, 6.5vw, 92px);
+  padding-block: clamp(40px, 4.8vw, 64px);
   overflow: hidden;
 }
 
@@ -357,7 +487,7 @@
 .flt-services-section {
   position: relative;
   background-color: #FFF8EE;
-  padding-block: clamp(56px, 6.5vw, 92px);
+  padding-block: clamp(40px, 4.8vw, 64px);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
   overflow: hidden;
@@ -367,9 +497,12 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  perspective: 1100px;
 }
 
 .flt-service-card {
+  position: relative;
+  overflow: hidden;
   height: 100%;
   background: var(--color-white);
   border: 1px solid var(--color-border);
@@ -379,16 +512,71 @@
   flex-direction: row;
   align-items: flex-start;
   gap: 16px;
+  transform-style: preserve-3d;
   box-shadow: 0 6px 20px rgba(21, 21, 21, 0.04);
   cursor: pointer;
   transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.flt-service-card::before,
+.flt-empower-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 193, 7, 0.22) 0%,
+    rgba(255, 107, 0, 0.09) 42%,
+    transparent 74%
+  );
+}
+
+.flt-service-thumb,
+.flt-service-body,
+.flt-empower-illus-box,
+.flt-empower-card-body,
+.flt-why-icon-circle,
+.flt-why-card-content {
+  position: relative;
+  z-index: 1;
+}
+
+.flt-service-card::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -75%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(255, 243, 196, 0.52) 46%,
+    rgba(255, 193, 7, 0.22) 54%,
+    transparent 82%
+  );
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+.flt-service-card:hover::after,
+.flt-service-card:focus-visible::after {
+  left: 135%;
+  opacity: 1;
 }
 
 .flt-service-card:hover,
 .flt-service-card:focus-visible {
   transform: translateY(-4px);
   border-color: rgba(255, 107, 0, 0.45);
-  box-shadow: 0 14px 32px rgba(255, 107, 0, 0.12), 0 4px 12px rgba(21, 21, 21, 0.04);
+  box-shadow: 0 14px 32px rgba(255, 107, 0, 0.14), 0 4px 12px rgba(21, 21, 21, 0.04);
   outline: none;
 }
 
@@ -408,11 +596,12 @@
   justify-content: center;
   padding: 10px;
   flex-shrink: 0;
+  transform: translateZ(10px);
   transition: transform var(--transition-fast);
 }
 
 .flt-service-card:hover .flt-service-thumb {
-  transform: scale(1.06);
+  transform: translateZ(18px) scale(1.06);
 }
 
 .flt-illus-svg {
@@ -449,16 +638,18 @@
 .flt-empower-section {
   position: relative;
   background-color: #FFF1E3;
-  padding-block: clamp(56px, 6.5vw, 92px);
+  padding-block: clamp(40px, 4.8vw, 64px);
 }
 
 .flt-empower-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
+  perspective: 1100px;
 }
 
 .flt-empower-card {
+  position: relative;
   height: 100%;
   background: var(--color-white);
   border: 1px solid var(--color-border);
@@ -467,9 +658,37 @@
   display: flex;
   flex-direction: column;
   text-align: center;
+  transform-style: preserve-3d;
   box-shadow: 0 6px 20px rgba(21, 21, 21, 0.04);
   cursor: pointer;
   transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.flt-empower-card::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -85%;
+  width: 60%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(255, 243, 196, 0.5) 48%,
+    rgba(255, 193, 7, 0.2) 56%,
+    transparent 82%
+  );
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+.flt-empower-card:hover::after,
+.flt-empower-card:focus-visible::after {
+  left: 140%;
+  opacity: 1;
 }
 
 .flt-empower-card:hover,
@@ -534,7 +753,7 @@
   position: relative;
   background-color: var(--color-dark-bg);
   color: var(--color-white);
-  padding-block: clamp(64px, 7.5vw, 104px);
+  padding-block: clamp(44px, 5.2vw, 72px);
   overflow: hidden;
 }
 
@@ -582,6 +801,7 @@
   grid-template-rows: auto auto auto;
   gap: 20px 24px;
   align-items: center;
+  perspective: 1100px;
 }
 
 .flt-why-connectors {
@@ -611,6 +831,7 @@
   background: radial-gradient(circle, rgba(255, 140, 0, 0.36) 0%, rgba(255, 193, 7, 0.14) 50%, transparent 72%);
   filter: blur(24px);
   pointer-events: none;
+  animation: fltHomeGlowPulse 5.8s ease-in-out infinite;
 }
 
 .flt-why-core-img {
@@ -658,6 +879,8 @@
 }
 
 .flt-why-card {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(145deg, rgba(38, 30, 22, 0.88) 0%, rgba(23, 21, 19, 0.92) 100%);
   border: 1px solid rgba(255, 193, 7, 0.32);
   border-radius: 18px;
@@ -668,6 +891,47 @@
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.flt-why-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    220px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 193, 7, 0.22) 0%,
+    rgba(255, 107, 0, 0.1) 45%,
+    transparent 75%
+  );
+}
+
+.flt-why-card::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -80%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(255, 243, 196, 0.14) 48%,
+    rgba(255, 193, 7, 0.12) 56%,
+    transparent 82%
+  );
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+  transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+.flt-why-card:hover::after {
+  left: 138%;
+  opacity: 1;
 }
 
 .flt-why-card:hover {
@@ -714,7 +978,7 @@
 .flt-approach-section {
   position: relative;
   background-color: #FFF8ED;
-  padding-block: clamp(56px, 6.5vw, 88px);
+  padding-block: clamp(40px, 4.8vw, 64px);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -809,14 +1073,14 @@
 .flt-work-section {
   position: relative;
   background-color: #FFF9F0;
-  padding-block: clamp(56px, 6.5vw, 88px);
+  padding-block: clamp(40px, 4.8vw, 64px);
   border-bottom: 1px solid var(--color-border);
 }
 
 .flt-training-section {
   position: relative;
   background-color: #FFF3E6;
-  padding-block: clamp(56px, 6.5vw, 88px);
+  padding-block: clamp(40px, 4.8vw, 64px);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -860,7 +1124,7 @@
 .flt-resources-section {
   position: relative;
   background-color: #FFF8EE;
-  padding-block: clamp(56px, 6.5vw, 90px);
+  padding-block: clamp(40px, 4.8vw, 64px);
   overflow: hidden;
 }
 
@@ -900,7 +1164,7 @@
   position: relative;
   background-color: var(--color-dark-bg);
   color: var(--color-white);
-  padding-block: clamp(64px, 7.5vw, 100px);
+  padding-block: clamp(44px, 5.2vw, 72px);
   overflow: hidden;
   border-top: 1px solid rgba(255, 193, 7, 0.14);
 }
@@ -1066,6 +1330,18 @@
 }
 
 @media (max-width: 768px) {
+  .flt-hero-grid,
+  .flt-intro-grid,
+  .flt-split-section,
+  .flt-final-cta-grid,
+  .flt-asymmetric-layout,
+  .flt-asymmetric-layout--empower,
+  .flt-asymmetric-layout--approach,
+  .flt-why-layout,
+  .flt-resources-layout {
+    gap: 24px;
+  }
+
   .flt-services-grid,
   .flt-empower-grid,
   .flt-why-hub {
@@ -1132,16 +1408,46 @@
   }
 }
 
+@media (hover: none), (pointer: coarse) {
+  .flt-home-spotlight-layer,
+  .flt-service-card::before,
+  .flt-empower-card::before,
+  .flt-why-card::before,
+  .flt-service-card::after,
+  .flt-empower-card::after,
+  .flt-why-card::after {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .flt-home--ready {
     transition: none;
   }
 
+  .flt-home-float-wrap,
+  .flt-hero-visual-glow,
+  .flt-why-core-glow,
+  .flt-light-wave-bg {
+    animation: none !important;
+  }
+
   .flt-service-card,
+  .flt-service-card::before,
+  .flt-service-card::after,
   .flt-empower-card,
+  .flt-empower-card::before,
+  .flt-empower-card::after,
   .flt-why-card,
+  .flt-why-card::before,
+  .flt-why-card::after,
+  .flt-card-cta-link::after,
+  .flt-card-cta-link svg,
   .flt-btn-primary,
-  .flt-btn-dark-outline {
+  .flt-btn-primary svg,
+  .flt-btn-dark-outline,
+  .flt-btn-dark-outline svg,
+  .flt-home-spotlight-layer {
     transition: none;
   }
 }

@@ -77,11 +77,25 @@ function EarthScene({ cameraStateRef, isZoomingRef, pinRef, onSceneReady, onWebG
       return undefined
     }
 
-    const isCompactDevice = window.innerWidth < 768
-    const width = container.clientWidth || window.innerWidth
-    const height = container.clientHeight || window.innerHeight
+    const getResponsiveFov = (w, h) => {
+      const aspect = w / Math.max(1, h)
+      if (aspect >= 1.05 && h >= 560) {
+        return 45
+      }
+      if (aspect >= 1.05 && h < 560) {
+        return 56
+      }
+      const targetHalfTan = 0.5
+      const baseHalfTan = Math.tan((45 * Math.PI) / 360)
+      const vHalfTan = Math.max(baseHalfTan, targetHalfTan / Math.max(0.42, aspect))
+      return Math.min(96, (2 * Math.atan(vHalfTan) * 180) / Math.PI)
+    }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCompactDevice ? 1.5 : 2))
+    const isCompactDevice = window.innerWidth < 768
+    let width = container.clientWidth || window.innerWidth
+    let height = container.clientHeight || window.innerHeight
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCompactDevice ? 1.25 : 1.5))
     renderer.setSize(width, height)
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -91,7 +105,7 @@ function EarthScene({ cameraStateRef, isZoomingRef, pinRef, onSceneReady, onWebG
     const scene = new THREE.Scene()
     scene.background = new THREE.Color('#05070e')
 
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.2, 24000)
+    const camera = new THREE.PerspectiveCamera(getResponsiveFov(width, height), width / height, 0.2, 24000)
 
     const disposables = {
       geometries: [],
@@ -461,14 +475,15 @@ function EarthScene({ cameraStateRef, isZoomingRef, pinRef, onSceneReady, onWebG
     // Resize handling
     const handleResize = () => {
       if (!container || disposed) return
-      const w = container.clientWidth || window.innerWidth
-      const h = container.clientHeight || window.innerHeight
-      camera.aspect = w / h
+      width = container.clientWidth || window.innerWidth
+      height = container.clientHeight || window.innerHeight
+      camera.fov = getResponsiveFov(width, height)
+      camera.aspect = width / height
       camera.updateProjectionMatrix()
-      renderer.setSize(w, h)
-      indiaBoundary.materials.forEach((m) => m.resolution?.set(w, h))
-      tnBoundary.materials.forEach((m) => m.resolution?.set(w, h))
-      maduraiBoundary.materials.forEach((m) => m.resolution?.set(w, h))
+      renderer.setSize(width, height)
+      indiaBoundary.materials.forEach((m) => m.resolution?.set(width, height))
+      tnBoundary.materials.forEach((m) => m.resolution?.set(width, height))
+      maduraiBoundary.materials.forEach((m) => m.resolution?.set(width, height))
     }
     window.addEventListener('resize', handleResize)
 
@@ -488,6 +503,11 @@ function EarthScene({ cameraStateRef, isZoomingRef, pinRef, onSceneReady, onWebG
 
     const animate = (now) => {
       if (disposed) return
+      if (document.hidden) {
+        lastTime = now
+        rafId = window.requestAnimationFrame(animate)
+        return
+      }
       const dt = Math.min(0.05, (now - lastTime) / 1000)
       lastTime = now
       elapsed += dt
@@ -575,15 +595,13 @@ function EarthScene({ cameraStateRef, isZoomingRef, pinRef, onSceneReady, onWebG
 
       renderer.render(scene, camera)
 
-      // Update projected screen-space Madurai pin without React re-renders
+      // Update projected screen-space Madurai pin without React re-renders or forced reflow
       if (pinRef.current) {
         if (mOp > 0.2) {
           projVec.copy(maduraiSurfacePos).project(camera)
           if (projVec.z < 1) {
-            const cw = container.clientWidth || window.innerWidth
-            const ch = container.clientHeight || window.innerHeight
-            const px = (projVec.x * 0.5 + 0.5) * cw
-            const py = (-projVec.y * 0.5 + 0.5) * ch
+            const px = (projVec.x * 0.5 + 0.5) * width
+            const py = (-projVec.y * 0.5 + 0.5) * height
             pinRef.current.style.transform = `translate3d(${px}px, ${py}px, 0)`
           } else {
             pinRef.current.style.transform = 'translate3d(-9999px, -9999px, 0)'

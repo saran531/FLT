@@ -5,15 +5,13 @@
 
 .flt-ba-page {
   position: relative;
-  min-height: 100vh;
   background:
     radial-gradient(ellipse 75% 42% at 72% 10%, rgba(255, 140, 0, 0.24) 0%, transparent 62%),
     radial-gradient(ellipse 68% 45% at 50% 48%, rgba(255, 107, 0, 0.14) 0%, transparent 68%),
     radial-gradient(ellipse 84% 38% at 50% 94%, rgba(255, 140, 0, 0.26) 0%, transparent 64%),
     linear-gradient(180deg, #13110f 0%, #1d120c 38%, #15110e 72%, #1d1009 100%);
   color: #ffffff;
-  overflow-x: hidden;
-  padding-top: 84px;
+  overflow-x: clip;
 }
 
 .flt-ba-universe-bg {
@@ -78,7 +76,7 @@
    ========================================================================== */
 .flt-ba-hero {
   position: relative;
-  padding: 36px 0 46px;
+  padding: clamp(28px, 3.6vw, 44px) 0 clamp(30px, 3.8vw, 42px);
 }
 
 .flt-ba-hero-grid {

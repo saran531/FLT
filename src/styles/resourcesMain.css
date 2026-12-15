@@ -44,8 +44,8 @@
    ========================================================================== */
 .flt-res-main-hero {
   position: relative;
-  padding-top: clamp(44px, 5.5vw, 72px);
-  padding-bottom: clamp(28px, 3.5vw, 44px);
+  padding-top: clamp(28px, 3.6vw, 44px);
+  padding-bottom: clamp(24px, 3vw, 36px);
 }
 
 .flt-res-main-hero-grid {
@@ -132,8 +132,8 @@
    ========================================================================== */
 .flt-res-explore-section {
   position: relative;
-  padding-top: clamp(24px, 3vw, 40px);
-  padding-bottom: clamp(56px, 6.5vw, 84px);
+  padding-top: clamp(20px, 2.5vw, 32px);
+  padding-bottom: clamp(36px, 4.5vw, 56px);
 }
 
 .flt-res-explore-heading-wrap {
@@ -301,7 +301,7 @@
 .flt-res-banner-section {
   position: relative;
   padding-top: 12px;
-  padding-bottom: clamp(56px, 7vw, 88px);
+  padding-bottom: clamp(38px, 4.8vw, 60px);
 }
 
 .flt-res-subscribe-banner {

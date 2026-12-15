@@ -5,15 +5,13 @@
 
 .flt-wd-page {
   position: relative;
-  min-height: 100vh;
   background:
     radial-gradient(ellipse 75% 42% at 74% 10%, rgba(255, 140, 0, 0.22) 0%, transparent 62%),
     radial-gradient(ellipse 68% 45% at 50% 48%, rgba(255, 107, 0, 0.14) 0%, transparent 68%),
     radial-gradient(ellipse 80% 40% at 50% 94%, rgba(255, 140, 0, 0.24) 0%, transparent 65%),
     linear-gradient(180deg, #12100e 0%, #1d120c 36%, #15110e 70%, #1c1009 100%);
   color: #ffffff;
-  overflow-x: hidden;
-  padding-top: 84px;
+  overflow-x: clip;
 }
 
 .flt-wd-universe-bg {
@@ -78,7 +76,7 @@
    ========================================================================== */
 .flt-wd-hero {
   position: relative;
-  padding: 40px 0 64px;
+  padding: clamp(28px, 3.6vw, 44px) 0 clamp(36px, 4.5vw, 52px);
 }
 
 .flt-wd-hero-grid {
@@ -193,7 +191,7 @@
    ========================================================================== */
 .flt-wd-services-section {
   position: relative;
-  padding: 16px 0 68px;
+  padding: 12px 0 44px;
 }
 
 .flt-wd-section-heading {

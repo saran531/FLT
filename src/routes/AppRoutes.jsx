@@ -1,56 +1,69 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import MainLayout from '../components/layout/MainLayout'
 
-// A. Main Pages
+// Keep landing Home page eager for zero-Suspense initial LCP
 import Home from '../pages/Home'
-import AboutUs from '../pages/AboutUs/AboutUs'
-import Services from '../pages/Services/Services'
-import Industries from '../pages/Industries/Industries'
-import OurWork from '../pages/OurWork/OurWork'
-import Resources from '../pages/AboutUs/Resources/Resources'
-import TrainingConsulting from '../pages/Services/TrainingConsulting'
-import Contact from '../pages/Contact/Contact'
 
-// C. Individual Service Pages
-import WebsiteApplicationDevelopment from '../pages/Services/WebsiteApplicationDevelopment'
-import AiBusinessSolutions from '../pages/Services/AiBusinessSolutions'
-import DigitalMarketingSeo from '../pages/Services/DigitalMarketingSeo'
-import BrandingCreativeDesign from '../pages/Services/BrandingCreativeDesign'
-import BusinessAutomation from '../pages/Services/BusinessAutomation'
-import CloudEmailSecurity from '../pages/Services/CloudEmailSecurity'
+// Lazy-load secondary & deep routes into on-demand chunks
+const AboutUs = lazy(() => import('../pages/AboutUs/AboutUs'))
+const Services = lazy(() => import('../pages/Services/Services'))
+const Industries = lazy(() => import('../pages/Industries/Industries'))
+const OurWork = lazy(() => import('../pages/OurWork/OurWork'))
+const Resources = lazy(() => import('../pages/AboutUs/Resources/Resources'))
+const TrainingConsulting = lazy(() => import('../pages/Services/TrainingConsulting'))
+const Contact = lazy(() => import('../pages/Contact/Contact'))
 
-// D. Industries Pages
-import Startups from '../pages/Industries/Startups'
-import SmallMediumBusinesses from '../pages/Industries/SmallMediumBusinesses'
-import ProfessionalsConsultants from '../pages/Industries/ProfessionalsConsultants'
-import EducationalInstitutions from '../pages/Industries/EducationalInstitutions'
-import OrganisationsEnterprises from '../pages/Industries/OrganisationsEnterprises'
+const WebsiteApplicationDevelopment = lazy(
+  () => import('../pages/Services/WebsiteApplicationDevelopment'),
+)
+const AiBusinessSolutions = lazy(() => import('../pages/Services/AiBusinessSolutions'))
+const DigitalMarketingSeo = lazy(() => import('../pages/Services/DigitalMarketingSeo'))
+const BrandingCreativeDesign = lazy(() => import('../pages/Services/BrandingCreativeDesign'))
+const BusinessAutomation = lazy(() => import('../pages/Services/BusinessAutomation'))
+const CloudEmailSecurity = lazy(() => import('../pages/Services/CloudEmailSecurity'))
 
-// E. Our Work Pages
-import Portfolio from '../pages/OurWork/Portfolio'
-import CaseStudies from '../pages/OurWork/CaseStudies'
-import ClientSuccessStories from '../pages/OurWork/ClientSuccessStories'
-import Testimonials from '../pages/OurWork/Testimonials'
+const Startups = lazy(() => import('../pages/Industries/Startups'))
+const SmallMediumBusinesses = lazy(() => import('../pages/Industries/SmallMediumBusinesses'))
+const ProfessionalsConsultants = lazy(
+  () => import('../pages/Industries/ProfessionalsConsultants'),
+)
+const EducationalInstitutions = lazy(
+  () => import('../pages/Industries/EducationalInstitutions'),
+)
+const OrganisationsEnterprises = lazy(
+  () => import('../pages/Industries/OrganisationsEnterprises'),
+)
 
-// F. Resources Pages
-import TechnologyInsights from '../pages/AboutUs/Resources/TechnologyInsights'
-import AiInnovation from '../pages/AboutUs/Resources/AiInnovation'
-import BusinessGrowth from '../pages/AboutUs/Resources/BusinessGrowth'
-import GuidesDownloads from '../pages/AboutUs/Resources/GuidesDownloads'
-import Faqs from '../pages/AboutUs/Resources/Faqs'
+const Portfolio = lazy(() => import('../pages/OurWork/Portfolio'))
+const CaseStudies = lazy(() => import('../pages/OurWork/CaseStudies'))
+const ClientSuccessStories = lazy(() => import('../pages/OurWork/ClientSuccessStories'))
+const Testimonials = lazy(() => import('../pages/OurWork/Testimonials'))
 
-// H. Additional Pages
-import Pricing from '../pages/Additional/Pricing'
-import Careers from '../pages/Additional/Careers'
-import PartnerWithUs from '../pages/Additional/PartnerWithUs'
-import RequestConsultation from '../pages/Additional/RequestConsultation'
+const TechnologyInsights = lazy(() => import('../pages/AboutUs/Resources/TechnologyInsights'))
+const AiInnovation = lazy(() => import('../pages/AboutUs/Resources/AiInnovation'))
+const BusinessGrowth = lazy(() => import('../pages/AboutUs/Resources/BusinessGrowth'))
+const GuidesDownloads = lazy(() => import('../pages/AboutUs/Resources/GuidesDownloads'))
+const Faqs = lazy(() => import('../pages/AboutUs/Resources/Faqs'))
 
-// I. Legal & Fallback Pages
-import PrivacyPolicy from '../pages/Legal/PrivacyPolicy'
-import TermsAndConditions from '../pages/Legal/TermsAndConditions'
-import CookiePolicy from '../pages/Legal/CookiePolicy'
-import Disclaimer from '../pages/Legal/Disclaimer'
-import NotFound from '../pages/NotFound'
+const Pricing = lazy(() => import('../pages/Additional/Pricing'))
+const Careers = lazy(() => import('../pages/Additional/Careers'))
+const PartnerWithUs = lazy(() => import('../pages/Additional/PartnerWithUs'))
+const RequestConsultation = lazy(() => import('../pages/Additional/RequestConsultation'))
+
+const PrivacyPolicy = lazy(() => import('../pages/Legal/PrivacyPolicy'))
+const TermsAndConditions = lazy(() => import('../pages/Legal/TermsAndConditions'))
+const CookiePolicy = lazy(() => import('../pages/Legal/CookiePolicy'))
+const Disclaimer = lazy(() => import('../pages/Legal/Disclaimer'))
+const NotFound = lazy(() => import('../pages/NotFound'))
+
+function RouteFallback() {
+  return <div style={{ minHeight: '72vh', backgroundColor: '#151515' }} aria-hidden="true" />
+}
+
+function withSuspense(node) {
+  return <Suspense fallback={<RouteFallback />}>{node}</Suspense>
+}
 
 function AppRoutes() {
   return (
@@ -58,81 +71,98 @@ function AppRoutes() {
       <Route element={<MainLayout />}>
         {/* A. Main Pages */}
         <Route path="/" element={<Home />} />
-        <Route path="/about-us" element={<AboutUs />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/industries" element={<Industries />} />
-        <Route path="/our-work" element={<OurWork />} />
-        <Route path="/resources" element={<Resources />} />
-        <Route path="/training-consulting" element={<TrainingConsulting />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/about-us" element={withSuspense(<AboutUs />)} />
+        <Route path="/services" element={withSuspense(<Services />)} />
+        <Route path="/industries" element={withSuspense(<Industries />)} />
+        <Route path="/our-work" element={withSuspense(<OurWork />)} />
+        <Route path="/resources" element={withSuspense(<Resources />)} />
+        <Route path="/training-consulting" element={withSuspense(<TrainingConsulting />)} />
+        <Route path="/contact" element={withSuspense(<Contact />)} />
 
         {/* C. Six Individual Service Pages */}
         <Route
           path="/services/website-application-development"
-          element={<WebsiteApplicationDevelopment />}
+          element={withSuspense(<WebsiteApplicationDevelopment />)}
         />
-        <Route path="/services/ai-business-solutions" element={<AiBusinessSolutions />} />
-        <Route path="/services/digital-marketing-seo" element={<DigitalMarketingSeo />} />
+        <Route
+          path="/services/ai-business-solutions"
+          element={withSuspense(<AiBusinessSolutions />)}
+        />
+        <Route
+          path="/services/digital-marketing-seo"
+          element={withSuspense(<DigitalMarketingSeo />)}
+        />
         <Route
           path="/services/branding-creative-design"
-          element={<BrandingCreativeDesign />}
+          element={withSuspense(<BrandingCreativeDesign />)}
         />
-        <Route path="/services/business-automation" element={<BusinessAutomation />} />
-        <Route path="/services/cloud-email-security" element={<CloudEmailSecurity />} />
+        <Route
+          path="/services/business-automation"
+          element={withSuspense(<BusinessAutomation />)}
+        />
+        <Route
+          path="/services/cloud-email-security"
+          element={withSuspense(<CloudEmailSecurity />)}
+        />
 
         {/* D. Industries Pages */}
-        <Route path="/industries/startups" element={<Startups />} />
+        <Route path="/industries/startups" element={withSuspense(<Startups />)} />
         <Route
           path="/industries/small-medium-businesses"
-          element={<SmallMediumBusinesses />}
+          element={withSuspense(<SmallMediumBusinesses />)}
         />
         <Route
           path="/industries/professionals-consultants"
-          element={<ProfessionalsConsultants />}
+          element={withSuspense(<ProfessionalsConsultants />)}
         />
         <Route
           path="/industries/educational-institutions"
-          element={<EducationalInstitutions />}
+          element={withSuspense(<EducationalInstitutions />)}
         />
         <Route
           path="/industries/organisations-enterprises"
-          element={<OrganisationsEnterprises />}
+          element={withSuspense(<OrganisationsEnterprises />)}
         />
 
         {/* E. Our Work Pages */}
-        <Route path="/our-work/portfolio" element={<Portfolio />} />
-        <Route path="/our-work/case-studies" element={<CaseStudies />} />
+        <Route path="/our-work/portfolio" element={withSuspense(<Portfolio />)} />
+        <Route path="/our-work/case-studies" element={withSuspense(<CaseStudies />)} />
         <Route
           path="/our-work/client-success-stories"
-          element={<ClientSuccessStories />}
+          element={withSuspense(<ClientSuccessStories />)}
         />
-        <Route path="/our-work/testimonials" element={<Testimonials />} />
+        <Route path="/our-work/testimonials" element={withSuspense(<Testimonials />)} />
 
         {/* F. Resources Pages */}
-        <Route path="/resources/technology-insights" element={<TechnologyInsights />} />
-        <Route path="/resources/ai-innovation" element={<AiInnovation />} />
-        <Route path="/resources/business-growth" element={<BusinessGrowth />} />
-        <Route path="/resources/guides-downloads" element={<GuidesDownloads />} />
-        <Route path="/faqs" element={<Faqs />} />
+        <Route
+          path="/resources/technology-insights"
+          element={withSuspense(<TechnologyInsights />)}
+        />
+        <Route path="/resources/ai-innovation" element={withSuspense(<AiInnovation />)} />
+        <Route path="/resources/business-growth" element={withSuspense(<BusinessGrowth />)} />
+        <Route
+          path="/resources/guides-downloads"
+          element={withSuspense(<GuidesDownloads />)}
+        />
+        <Route path="/faqs" element={withSuspense(<Faqs />)} />
 
         {/* H. Additional Pages */}
-        <Route path="/pricing" element={<Pricing />} />
-        <Route path="/careers" element={<Careers />} />
-        <Route path="/partner-with-us" element={<PartnerWithUs />} />
-        <Route path="/request-consultation" element={<RequestConsultation />} />
+        <Route path="/pricing" element={withSuspense(<Pricing />)} />
+        <Route path="/careers" element={withSuspense(<Careers />)} />
+        <Route path="/partner-with-us" element={withSuspense(<PartnerWithUs />)} />
+        <Route path="/request-consultation" element={withSuspense(<RequestConsultation />)} />
 
         {/* I. Legal Pages */}
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-        <Route path="/cookie-policy" element={<CookiePolicy />} />
-        <Route path="/disclaimer" element={<Disclaimer />} />
+        <Route path="/privacy-policy" element={withSuspense(<PrivacyPolicy />)} />
+        <Route path="/terms-and-conditions" element={withSuspense(<TermsAndConditions />)} />
+        <Route path="/cookie-policy" element={withSuspense(<CookiePolicy />)} />
+        <Route path="/disclaimer" element={withSuspense(<Disclaimer />)} />
 
         {/* 404 Catch-all */}
-        <Route path="*" element={<NotFound />} />
+        <Route path="*" element={withSuspense(<NotFound />)} />
       </Route>
     </Routes>
   )
 }
 
 export default AppRoutes
-

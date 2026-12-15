@@ -67,37 +67,26 @@
   pointer-events: none;
 }
 
-.intro-brand-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 14px 7px 9px;
-  border-radius: 9999px;
-  background: rgba(21, 21, 21, 0.65);
-  border: 1px solid rgba(255, 193, 7, 0.28);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.intro-brand-dot {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 60%, #ffc107 100%);
+.intro-brand-logo-wrap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.65rem;
-  font-weight: 800;
-  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: rgba(8, 12, 22, 0.72);
+  border: 1px solid rgba(255, 193, 7, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  flex-shrink: 0;
 }
 
-.intro-brand-pill span strong {
-  color: #ff8c00;
+.intro-brand-logo-img {
+  height: clamp(54px, 6.8vw, 86px);
+  width: auto;
+  max-width: min(190px, 44vw);
+  object-fit: contain;
+  display: block;
 }
 
 .intro-skip-btn {
@@ -264,11 +253,18 @@
 
 .intro-search-caption {
   margin-top: 14px;
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(6, 8, 15, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: clamp(0.66rem, 1.8vw, 0.78rem);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 243, 196, 0.85);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+  text-align: center;
+  color: rgba(255, 243, 196, 0.92);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  max-width: calc(100vw - 24px);
 }
 
 /* Location Labels & Coordinates HUD (Positioned above Telemetry) */
@@ -456,21 +452,18 @@
 
 @media (max-width: 640px) {
   .intro-search-form {
-    height: 52px;
-    padding: 5px 6px 5px 18px;
+    width: min(560px, calc(100vw - 24px));
+    height: 50px;
+    padding: 5px 6px 5px 16px;
+  }
+
+  .intro-search-text-wrap {
+    font-size: clamp(0.92rem, 3.8vw, 1.05rem);
   }
 
   .intro-search-btn {
-    width: 40px;
-    height: 40px;
-  }
-
-  .intro-brand-pill span {
-    display: none;
-  }
-
-  .intro-brand-pill {
-    padding: 6px;
+    width: 38px;
+    height: 38px;
   }
 }
 
@@ -717,22 +710,91 @@
   text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
 }
 
+@media (max-width: 1120px) and (min-width: 769px) {
+  .intro-search-form {
+    width: min(460px, 50vw);
+  }
+}
+
 /* Mobile & Tablet responsiveness */
 @media (max-width: 768px) {
-  .intro-stage-nav {
-    top: auto;
-    bottom: clamp(16px, 3.5vw, 36px);
-    right: clamp(16px, 3.5vw, 36px);
-    transform: none;
+  .intro-top-hud {
+    top: max(12px, env(safe-area-inset-top));
+    left: 12px;
+    right: 12px;
   }
 
-  .stage-nav-card {
+  .intro-brand-logo-wrap {
+    padding: 3px 8px;
+    border-radius: 12px;
+  }
+
+  .intro-brand-logo-img {
+    height: clamp(46px, 11vw, 62px);
+  }
+
+  .intro-telemetry-panel {
+    left: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    min-width: 0;
+    width: calc(47% - 16px);
+    max-width: 230px;
     padding: 8px 10px;
     gap: 5px;
   }
 
+  .telemetry-header {
+    padding-bottom: 4px;
+    gap: 5px;
+  }
+
+  .telemetry-title {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .telemetry-item {
+    gap: 6px;
+  }
+
+  .telemetry-label {
+    font-size: 0.62rem;
+  }
+
+  .telemetry-value {
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+
+  .intro-stage-nav {
+    top: auto;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: none;
+    width: calc(53% - 16px);
+    max-width: 250px;
+  }
+
+  .stage-nav-card {
+    padding: 8px 10px;
+    gap: 4px;
+  }
+
   .stage-nav-header {
-    display: none;
+    display: flex;
+    padding-bottom: 4px;
+    gap: 5px;
+  }
+
+  .stage-nav-heading {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .stage-nav-list {
+    gap: 3px;
   }
 
   .stage-nav-row {
@@ -740,68 +802,244 @@
     gap: 6px;
   }
 
+  .stage-nav-row.is-active {
+    transform: none;
+  }
+
+  .stage-nav-num {
+    font-size: 0.64rem;
+  }
+
   .stage-nav-label {
-    font-size: 0.72rem;
-  }
-
-  .intro-telemetry-panel {
-    min-width: 140px;
-    padding: 8px 12px;
-  }
-
-  .telemetry-title {
-    font-size: 0.62rem;
-  }
-
-  .telemetry-item {
-    gap: 8px;
-  }
-
-  .intro-location-hud {
-    bottom: calc(clamp(16px, 3.5vw, 36px) + 115px);
-  }
-}
-
-@media (max-width: 520px) {
-  .intro-stage-nav {
-    display: none;
-  }
-
-  .intro-telemetry-panel {
-    left: 12px;
-    bottom: 12px;
-    padding: 6px 10px;
+    font-size: 0.68rem;
   }
 
   .intro-location-hud {
     left: 12px;
-    bottom: 110px;
+    right: 12px;
+    top: calc(max(12px, env(safe-area-inset-top)) + 74px);
+    bottom: auto;
+    display: flex;
+    justify-content: center;
+  }
+
+  .location-card {
+    padding: 10px 14px;
+    gap: 4px;
+    max-width: 100%;
+  }
+
+  .location-stage-kicker {
+    font-size: 0.65rem;
+  }
+
+  .location-title {
+    font-size: clamp(0.95rem, 3.8vw, 1.2rem);
+  }
+
+  .location-coords {
+    font-size: 0.7rem;
   }
 }
 
-@media (max-width: 375px) {
+@media (max-width: 420px) {
   .intro-top-hud {
     left: 10px;
     right: 10px;
-    top: 12px;
+    top: max(10px, env(safe-area-inset-top));
+    gap: 8px;
+  }
+
+  .intro-brand-logo-wrap {
+    padding: 3px 7px;
+    border-radius: 10px;
+  }
+
+  .intro-brand-logo-img {
+    height: 46px;
+  }
+
+  .intro-skip-btn {
+    padding: 7px 12px;
+    font-size: 0.76rem;
+    gap: 6px;
+  }
+
+  .intro-telemetry-panel {
+    left: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: calc(46% - 13px);
+    padding: 7px 8px;
+    gap: 4px;
+  }
+
+  .telemetry-title {
+    font-size: 0.52rem;
+    letter-spacing: 0.06em;
+  }
+
+  .telemetry-item {
+    gap: 4px;
+  }
+
+  .telemetry-label {
+    font-size: 0.57rem;
+  }
+
+  .telemetry-value {
+    font-size: 0.62rem;
+  }
+
+  .intro-stage-nav {
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: calc(54% - 13px);
+  }
+
+  .stage-nav-card {
+    padding: 7px 8px;
+    gap: 4px;
+  }
+
+  .stage-nav-heading {
+    font-size: 0.52rem;
+    letter-spacing: 0.06em;
+  }
+
+  .stage-nav-row {
+    padding: 2px 5px;
+    gap: 4px;
+  }
+
+  .stage-nav-bullet {
+    width: 9px;
+    height: 9px;
+  }
+
+  .stage-nav-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .stage-nav-row.is-active .stage-nav-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .stage-nav-badge {
+    gap: 5px;
+  }
+
+  .stage-nav-num {
+    font-size: 0.58rem;
+  }
+
+  .stage-nav-label {
+    font-size: 0.62rem;
+  }
+
+  .intro-location-hud {
+    left: 10px;
+    right: 10px;
+    top: calc(max(10px, env(safe-area-inset-top)) + 64px);
+  }
+
+  .location-card {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-height: 540px) and (max-width: 960px) {
+  .intro-top-hud {
+    top: 8px;
+    left: 12px;
+    right: 12px;
+  }
+
+  .intro-brand-logo-wrap {
+    padding: 2px 7px;
+  }
+
+  .intro-brand-logo-img {
+    height: 40px;
   }
 
   .intro-skip-btn {
     padding: 6px 12px;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
   }
 
-  .intro-location-hud {
-    left: 10px;
-    bottom: 95px;
-    max-width: calc(100vw - 20px);
+  .intro-search-form {
+    width: min(320px, max(240px, calc(100vw - 375px)));
+    height: 42px;
+    padding: 4px 6px 4px 12px;
+  }
+
+  .intro-search-text-wrap {
+    font-size: 0.88rem;
+  }
+
+  .intro-search-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .intro-search-caption {
+    margin-top: 6px;
+    font-size: 0.6rem;
+    max-width: min(320px, max(240px, calc(100vw - 360px)));
   }
 
   .intro-telemetry-panel {
     left: 10px;
-    bottom: 10px;
-    padding: 5px 8px;
-    min-width: 125px;
+    bottom: 8px;
+    width: auto;
+    min-width: 146px;
+    max-width: 190px;
+    padding: 5px 9px;
+    gap: 3px;
+  }
+
+  .telemetry-header {
+    padding-bottom: 3px;
+  }
+
+  .telemetry-grid {
+    gap: 2px;
+  }
+
+  .intro-stage-nav {
+    top: 54%;
+    right: 12px;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: auto;
+    max-width: 190px;
+  }
+
+  .stage-nav-card {
+    padding: 6px 9px;
+    gap: 3px;
+  }
+
+  .stage-nav-list {
+    gap: 2px;
+  }
+
+  .stage-nav-row {
+    padding: 2px 6px;
+  }
+
+  .intro-location-hud {
+    top: auto;
+    left: 12px;
+    right: auto;
+    bottom: 102px;
+    justify-content: flex-start;
+  }
+
+  .location-card {
+    padding: 7px 11px;
   }
 }
 

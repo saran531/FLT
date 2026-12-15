@@ -1,8 +1,11 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import AppRoutes from './routes/AppRoutes'
-import EarthIntro from './components/intro/EarthIntro'
 import { useIntroController } from './hooks/useIntroController'
 import { IntroContext } from './context/IntroContext'
+import GlobalLightTrailCursor from './components/effects/GlobalLightTrailCursor'
+
+const EarthIntro = lazy(() => import('./components/intro/EarthIntro'))
 
 function App() {
   const { showIntro, completeIntro, skipIntro } = useIntroController()
@@ -10,7 +13,12 @@ function App() {
   return (
     <IntroContext.Provider value={{ showIntro }}>
       <BrowserRouter>
-        {showIntro && <EarthIntro onComplete={completeIntro} onSkip={skipIntro} />}
+        <GlobalLightTrailCursor paused={showIntro} />
+        {showIntro && (
+          <Suspense fallback={null}>
+            <EarthIntro onComplete={completeIntro} onSkip={skipIntro} />
+          </Suspense>
+        )}
         <AppRoutes />
       </BrowserRouter>
     </IntroContext.Provider>

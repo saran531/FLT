@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback } from 'react'
 import { SkipForward } from 'lucide-react'
+import logoImg from '../../assets/logo/download.png'
 import IntroLoader from './IntroLoader'
 import EarthScene from './EarthScene'
 import SearchBarIntro from './SearchBarIntro'
@@ -96,13 +97,12 @@ function EarthIntro({ onComplete, onSkip }) {
       <div className="earth-space-vignette" aria-hidden="true" />
 
       <div className="intro-top-hud">
-        <div className="intro-brand-pill">
-          <span className="intro-brand-dot" aria-hidden="true">
-            FLT
-          </span>
-          <span>
-            Faithandlife<strong>tech</strong>
-          </span>
+        <div className="intro-brand-logo-wrap">
+          <img
+            src={logoImg}
+            alt="Faithandlifetech"
+            className="intro-brand-logo-img"
+          />
         </div>
 
         <button

@@ -19,7 +19,7 @@ function Disclaimer() {
         .flt-legal-page {
           background-color: var(--color-light-bg, #FFFDF8);
           color: var(--color-primary-text, #222222);
-          padding-block: clamp(48px, 6vw, 84px);
+          padding-block: clamp(32px, 4.5vw, 56px);
           font-family: var(--font-sans, inherit);
         }
 

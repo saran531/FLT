@@ -5,15 +5,13 @@
 
 .flt-tc-page {
   position: relative;
-  min-height: 100vh;
   background:
     radial-gradient(ellipse 75% 40% at 72% 8%, rgba(255, 140, 0, 0.24) 0%, transparent 62%),
     radial-gradient(ellipse 68% 42% at 50% 48%, rgba(255, 107, 0, 0.14) 0%, transparent 68%),
     radial-gradient(ellipse 84% 38% at 50% 94%, rgba(255, 140, 0, 0.26) 0%, transparent 64%),
     linear-gradient(180deg, #13110f 0%, #1d120c 38%, #15110e 72%, #1d1009 100%);
   color: #ffffff;
-  overflow-x: hidden;
-  padding-top: 84px;
+  overflow-x: clip;
 }
 
 .flt-tc-universe-bg {
@@ -78,7 +76,7 @@
    ========================================================================== */
 .flt-tc-hero {
   position: relative;
-  padding: 36px 0 44px;
+  padding: clamp(28px, 3.6vw, 44px) 0 clamp(28px, 3.6vw, 40px);
 }
 
 .flt-tc-hero-grid {
@@ -229,7 +227,7 @@
    ========================================================================== */
 .flt-tc-skills-section {
   position: relative;
-  padding: 20px 0 54px;
+  padding: 16px 0 40px;
   scroll-margin-top: 96px;
 }
 
@@ -333,7 +331,7 @@
    ========================================================================== */
 .flt-tc-consulting-section {
   position: relative;
-  padding: 22px 0 56px;
+  padding: 16px 0 42px;
   scroll-margin-top: 96px;
 }
 
@@ -446,7 +444,7 @@
    ========================================================================== */
 .flt-tc-experiences-section {
   position: relative;
-  padding: 28px 0 56px;
+  padding: 18px 0 42px;
   scroll-margin-top: 96px;
 }
 
@@ -653,7 +651,7 @@
    ========================================================================== */
 .flt-tc-final-cta-section {
   position: relative;
-  padding: 28px 0 60px;
+  padding: 18px 0 44px;
 }
 
 .flt-tc-final-grid {
