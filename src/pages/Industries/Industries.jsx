@@ -38,7 +38,7 @@ export default function Industries() {
       {/* =================================================================
           SECTION 1: INDUSTRIES HERO
           ================================================================= */}
-      <section className="flt-in-hero" aria-label="Industries Hero">
+      <section className="flt-in-hero" aria-label="Industries Hero" data-universe-beat="0">
         <div className="flt-in-container flt-in-hero-grid">
           <ScrollReveal animation="fade-up" className="flt-in-hero-copy">
             <Breadcrumb />
@@ -95,7 +95,7 @@ export default function Industries() {
       {/* =================================================================
           SECTION 2: INDUSTRY CATEGORY CARDS (2 WIDE + 3 COMPACT)
           ================================================================= */}
-      <section id="industries-grid" className="flt-in-cards-section" aria-label="Industries We Serve">
+      <section id="industries-grid" className="flt-in-cards-section" aria-label="Industries We Serve" data-universe-beat="1">
         <div className="flt-in-container">
           <div className="flt-in-cards-grid">
             {INDUSTRIES_DATA.map((ind, idx) => {
@@ -138,7 +138,7 @@ export default function Industries() {
       {/* =================================================================
           SECTION 3: CONNECTED INDUSTRY ECOSYSTEM (6 HORIZONTAL ELEMENTS)
           ================================================================= */}
-      <section className="flt-in-ecosystem-section" aria-label="Connected Industry Ecosystem">
+      <section className="flt-in-ecosystem-section" aria-label="Connected Industry Ecosystem" data-universe-beat="2">
         <div className="flt-in-container">
           <ScrollReveal animation="scale-up" delay={0.08}>
             <IndConnectedEcosystemStrip />
@@ -157,7 +157,7 @@ export default function Industries() {
       {/* =================================================================
           SECTION 4: FINAL BUSINESS CTA
           ================================================================= */}
-      <section className="flt-in-final-section" aria-label="Closing Call to Action">
+      <section className="flt-in-final-section" aria-label="Closing Call to Action" data-universe-beat="3">
         <div className="flt-in-container flt-in-final-grid">
           <ScrollReveal animation="fade-up" className="flt-in-final-copy">
             <h2>

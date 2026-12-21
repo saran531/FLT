@@ -172,7 +172,7 @@ export default function OurWork() {
       {/* =================================================================
           SECTION 1: HERO (DARK COMPOSITION + PREMIUM 3D WORKSPACE)
           ================================================================= */}
-      <section className="flt-ow-hero" aria-label="Our Work Hero">
+      <section className="flt-ow-hero" aria-label="Our Work Hero" data-universe-beat="0">
         <svg className="flt-ow-hero-curves" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="owRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -237,7 +237,7 @@ export default function OurWork() {
       {/* =================================================================
           SECTION 2: PROJECT CATEGORIES (WHITE BANNER + 6 HORIZONTAL CARDS)
           ================================================================= */}
-      <section id="project-categories" className="flt-ow-categories-section" aria-label="Project Categories">
+      <section id="project-categories" className="flt-ow-categories-section" aria-label="Project Categories" data-universe-beat="1">
         <div className="flt-ow-container">
           <ScrollReveal animation="fade-up" className="flt-ow-banner-wrap">
             <div className="flt-ow-heading-banner">
@@ -298,7 +298,7 @@ export default function OurWork() {
       {/* =================================================================
           SECTION 3: FEATURED PROJECT SHOWCASE & PROJECT CASE STUDY
           ================================================================= */}
-      <section id="case-study-template" className="flt-ow-showcase-section" aria-label="Featured Project Showcase and Case Study">
+      <section id="case-study-template" className="flt-ow-showcase-section" aria-label="Featured Project Showcase and Case Study" data-universe-beat="2">
         <div className="flt-ow-container flt-ow-showcase-grid">
           {/* LEFT COLUMN: FEATURED PROJECT SHOWCASE */}
           <ScrollReveal animation="fade-up" className="flt-ow-showcase-col">
@@ -448,7 +448,7 @@ export default function OurWork() {
       {/* =================================================================
           SECTION 4: VALUE PROPOSITION & FINAL CTA
           ================================================================= */}
-      <section className="flt-ow-bottom-section" aria-label="Value Proposition and Call to Action">
+      <section className="flt-ow-bottom-section" aria-label="Value Proposition and Call to Action" data-universe-beat="3">
         <div className="flt-ow-container flt-ow-bottom-grid">
           {/* LEFT: Every Project Is an Opportunity to Create Value */}
           <ScrollReveal animation="fade-up" className="flt-ow-value-card">

@@ -67,7 +67,7 @@ function Services() {
       {/* =====================================================================
           SECTION 1 – SERVICES HERO
           ===================================================================== */}
-      <section className="flt-srv-hero" aria-label="Services Hero">
+      <section className="flt-srv-hero" aria-label="Services Hero" data-universe-beat="0">
         <div className="container flt-srv-inner">
           <div className="flt-srv-hero-grid">
             <ScrollReveal animation="fade-up" className="flt-srv-hero-content">
@@ -140,6 +140,7 @@ function Services() {
         id="core-services"
         className="flt-srv-core-section"
         aria-label="Our Six Core Services"
+        data-universe-beat="1"
       >
         <div className="container flt-srv-inner">
           <ScrollReveal animation="fade-up">
@@ -208,6 +209,7 @@ function Services() {
       <section
         className="flt-srv-vision-section"
         aria-label="Different Services. One Connected Business Vision."
+        data-universe-beat="2"
       >
         <div className="container flt-srv-inner">
           <div className="flt-srv-vision-grid">
@@ -302,6 +304,7 @@ function Services() {
       <section
         className="flt-srv-process-section"
         aria-label="Our Service Delivery Process"
+        data-universe-beat="3"
       >
         <div className="container flt-srv-inner">
           <ScrollReveal animation="fade-up">
@@ -348,6 +351,7 @@ function Services() {
       <section
         className="flt-srv-cta-section"
         aria-label="Not Sure Which Solution Your Business Needs"
+        data-universe-beat="4"
       >
         <div className="container flt-srv-inner">
           <div className="flt-srv-cta-grid">

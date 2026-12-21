@@ -159,6 +159,7 @@ function AboutUs() {
         className="flt-about-hero flt-about-hero--revealed"
         aria-label="About Us Hero"
         style={{ position: 'relative', overflow: 'hidden' }}
+        data-universe-beat="0"
       >
         <DigitalUniverseBackground variant="dark" nodeCount={34} />
         <div className="flt-about-hero-ambient" aria-hidden="true" />
@@ -242,6 +243,7 @@ function AboutUs() {
             id="who-we-are"
             className="flt-about-partner-section"
             aria-label="A Partner in Your Digital and Business Growth Journey"
+            data-universe-beat="1"
           >
             <div className="flt-about-light-glow" aria-hidden="true" />
             <div className="container flt-about-inner">
@@ -353,6 +355,7 @@ function AboutUs() {
             className="flt-about-story-section"
             aria-label="Our Story"
             data-about-hscroll="story"
+            data-universe-beat="2"
           >
             <DigitalUniverseBackground variant="dark" nodeCount={26} />
             <div className="flt-about-dark-glow" aria-hidden="true" />
@@ -460,6 +463,7 @@ function AboutUs() {
             className="flt-about-vm-section"
             aria-label="Our Vision and Our Mission"
             data-about-hscroll="vm"
+            data-universe-beat="3"
           >
             <div className="container flt-about-inner">
               <div className="flt-about-hscroll-viewport flt-about-hscroll-viewport--vm" data-about-hviewport="vm">
@@ -527,7 +531,7 @@ function AboutUs() {
           forceAll
           reducedMotion
         >
-          <section className="flt-about-values-section" aria-label="Our Core Values">
+          <section className="flt-about-values-section" aria-label="Our Core Values" data-universe-beat="4">
             <DigitalUniverseBackground variant="dark" nodeCount={26} />
             <div className="flt-about-dark-glow flt-about-dark-glow--center" aria-hidden="true" />
             <div className="container flt-about-inner">
@@ -629,7 +633,7 @@ function AboutUs() {
           forceAll
           reducedMotion
         >
-          <section className="flt-about-philo-section" aria-label="Our Philosophy">
+          <section className="flt-about-philo-section" aria-label="Our Philosophy" data-universe-beat="5">
             <div className="container flt-about-inner">
               <div className="flt-about-three-col">
                 <div className="flt-about-three-col-left">
@@ -686,6 +690,7 @@ function AboutUs() {
             id="founder-leadership"
             className="flt-about-founder-section"
             aria-label="Founder Profile"
+            data-universe-beat="6"
           >
             <div className="container flt-about-inner">
               <div className="flt-about-founder-layout">
@@ -799,6 +804,7 @@ function AboutUs() {
             id="our-commitment"
             className="flt-about-commit-section"
             aria-label="Our Commitment"
+            data-universe-beat="7"
           >
             <div className="container flt-about-inner">
               <div className="flt-about-three-col">
@@ -848,7 +854,7 @@ function AboutUs() {
           forceAll
           reducedMotion
         >
-          <section className="flt-about-cta-section" aria-label="Final Call to Action">
+          <section className="flt-about-cta-section" aria-label="Final Call to Action" data-universe-beat="8">
             <DigitalUniverseBackground variant="dark" nodeCount={30} />
             <div className="flt-about-cta-glow" aria-hidden="true" />
             <div className="container flt-about-inner">

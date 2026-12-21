@@ -249,7 +249,7 @@ function Home() {
       {/* =====================================================================
           SECTION 1 – HERO
           ===================================================================== */}
-      <section className="flt-hero-section" aria-label="Hero Banner" data-spotlight-surface>
+      <section className="flt-hero-section" aria-label="Hero Banner" data-spotlight-surface data-universe-beat="0">
         <DigitalUniverseBackground variant="dark" nodeCount={34} />
         <div className="flt-hero-ambient-glow" data-parallax-bg aria-hidden="true" />
         <div className="flt-home-spotlight-layer" aria-hidden="true" />
@@ -318,7 +318,7 @@ function Home() {
       {/* =====================================================================
           SECTION 2 – INTRODUCTION
           ===================================================================== */}
-      <section className="flt-intro-section" aria-label="Introduction to Faithandlifetech">
+      <section className="flt-intro-section" aria-label="Introduction to Faithandlifetech" data-universe-beat="1">
         <div className="flt-light-wave-bg" data-parallax-bg aria-hidden="true" />
         <div className="container flt-section-inner">
           <div className="flt-intro-grid">
@@ -374,7 +374,7 @@ function Home() {
       {/* =====================================================================
           SECTION 3 – OUR SERVICES
           ===================================================================== */}
-      <section className="flt-services-section" aria-label="Our Services">
+      <section className="flt-services-section" aria-label="Our Services" data-universe-beat="2">
         <div className="flt-light-wave-bg flt-light-wave-bg--alt" data-parallax-bg aria-hidden="true" />
         <div className="container flt-section-inner">
           <div className="flt-asymmetric-layout">
@@ -439,7 +439,7 @@ function Home() {
       {/* =====================================================================
           SECTION 4 – WHO WE EMPOWER
           ===================================================================== */}
-      <section className="flt-empower-section" aria-label="Who We Empower">
+      <section className="flt-empower-section" aria-label="Who We Empower" data-universe-beat="3">
         <div className="container flt-section-inner">
           <div className="flt-asymmetric-layout flt-asymmetric-layout--empower">
             <div className="flt-asymmetric-sidebar" data-scroll-stagger-group>
@@ -503,7 +503,7 @@ function Home() {
       {/* =====================================================================
           SECTION 5 – WHY FAITHANDLIFETECH?
           ===================================================================== */}
-      <section className="flt-why-section" aria-label="Why Faithandlifetech" data-spotlight-surface>
+      <section className="flt-why-section" aria-label="Why Faithandlifetech" data-spotlight-surface data-universe-beat="4">
         <DigitalUniverseBackground variant="dark" nodeCount={28} />
         <div className="flt-why-ambient-glow" data-parallax-bg aria-hidden="true" />
         <div className="flt-home-spotlight-layer" aria-hidden="true" />
@@ -621,7 +621,7 @@ function Home() {
       {/* =====================================================================
           SECTION 6 – OUR APPROACH
           ===================================================================== */}
-      <section className="flt-approach-section" aria-label="Our Approach">
+      <section className="flt-approach-section" aria-label="Our Approach" data-universe-beat="5">
         <div className="container flt-section-inner">
           <div className="flt-asymmetric-layout flt-asymmetric-layout--approach">
             <div className="flt-asymmetric-sidebar" data-scroll-stagger-group>
@@ -665,7 +665,7 @@ function Home() {
       {/* =====================================================================
           SECTION 7 – OUR WORK
           ===================================================================== */}
-      <section className="flt-work-section" aria-label="Our Work">
+      <section className="flt-work-section" aria-label="Our Work" data-universe-beat="6">
         <div className="container flt-section-inner">
           <div className="flt-split-section">
             <div className="flt-split-content" data-scroll-stagger-group>
@@ -708,7 +708,7 @@ function Home() {
       {/* =====================================================================
           SECTION 8 – TRAINING & CONSULTING
           ===================================================================== */}
-      <section className="flt-training-section" aria-label="Training & Consulting">
+      <section className="flt-training-section" aria-label="Training & Consulting" data-universe-beat="7">
         <div className="container flt-section-inner">
           <div className="flt-split-section">
             <div className="flt-split-content" data-scroll-stagger-group>
@@ -752,7 +752,7 @@ function Home() {
       {/* =====================================================================
           SECTION 9 – RESOURCES
           ===================================================================== */}
-      <section className="flt-resources-section" aria-label="Resources">
+      <section className="flt-resources-section" aria-label="Resources" data-universe-beat="8">
         <div className="flt-light-wave-bg" data-parallax-bg aria-hidden="true" />
         <div className="container flt-section-inner">
           <div className="flt-resources-layout">
@@ -799,7 +799,7 @@ function Home() {
       {/* =====================================================================
           SECTION 10 – FINAL CTA
           ===================================================================== */}
-      <section className="flt-final-cta-section" aria-label="Final Call to Action" data-spotlight-surface>
+      <section className="flt-final-cta-section" aria-label="Final Call to Action" data-spotlight-surface data-universe-beat="9">
         <DigitalUniverseBackground variant="dark" nodeCount={32} />
         <div className="flt-final-cta-mesh" data-parallax-bg aria-hidden="true" />
         <div className="flt-home-spotlight-layer" aria-hidden="true" />

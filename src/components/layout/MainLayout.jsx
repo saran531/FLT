@@ -2,19 +2,22 @@ import { Outlet } from 'react-router-dom'
 import Header from './Header'
 import Footer from './Footer'
 import ScrollToTop from './ScrollToTop'
+import UniverseStage from '../../universe/UniverseStage'
+import UniverseTransition from '../../universe/UniverseTransition'
 
 function MainLayout() {
   return (
     <div className="app-shell">
+      <UniverseStage />
       <ScrollToTop />
       <Header />
       <main className="main-content">
         <Outlet />
       </main>
       <Footer />
+      <UniverseTransition />
     </div>
   )
 }
 
 export default MainLayout
-

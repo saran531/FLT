@@ -404,7 +404,7 @@ function Contact() {
       {/* =====================================================================
           SECTION 01 – CONTACT HERO (Dark Obsidian + Warm Luminous Orange Waves)
           ===================================================================== */}
-      <section className="flt-contact-hero" aria-label="Contact Hero">
+      <section className="flt-contact-hero" aria-label="Contact Hero" data-universe-beat="0">
         <DigitalUniverseBackground variant="hero" nodeCount={32} />
         <ContactWaveOverlay variant="hero" />
 
@@ -518,7 +518,7 @@ function Contact() {
       {/* =====================================================================
           SECTION 02 – LET'S CONNECT, OFFICIAL OFFICES & FIND OUR OFFICES MAP
           ===================================================================== */}
-      <section id="contact-info" className="flt-contact-info-section" aria-label="Contact Information">
+      <section id="contact-info" className="flt-contact-info-section" aria-label="Contact Information" data-universe-beat="1">
         <DigitalUniverseBackground variant="subtle" nodeCount={26} />
         <ContactWaveOverlay variant="mid" />
 
@@ -907,7 +907,7 @@ function Contact() {
       {/* =====================================================================
           SECTION 03 – CONTACT FORM (Dark Luminous Stage + Light Cream Form Card)
           ===================================================================== */}
-      <section id="contact-form" className="flt-contact-form-section" aria-label="Contact Form">
+      <section id="contact-form" className="flt-contact-form-section" aria-label="Contact Form" data-universe-beat="2">
         <DigitalUniverseBackground variant="subtle" nodeCount={24} />
         <ContactWaveOverlay variant="form" />
 
@@ -1377,7 +1377,7 @@ function Contact() {
       {/* =====================================================================
           SECTION 04 – CLOSING CTA (Dark Left + Sunset Mountain Silhouette Right)
           ===================================================================== */}
-      <section className="flt-contact-closing-section" aria-label="Closing Message">
+      <section className="flt-contact-closing-section" aria-label="Closing Message" data-universe-beat="3">
         <DigitalUniverseBackground variant="hero" nodeCount={22} />
         <img
           src={closingSunsetImg}
