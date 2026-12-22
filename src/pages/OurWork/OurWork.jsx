@@ -26,9 +26,10 @@ import ScrollReveal from '../../components/effects/ScrollReveal';
 import Breadcrumb from '../../components/common/Breadcrumb';
 import CardDetailModal from '../../components/effects/CardDetailModal';
 import { OwMountainSunsetIllus } from '../../components/services/OurWorkIllustrations';
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 /* Premium 3D assets — hero, category cards, showcase slides & value illustration */
-import heroWorkspaceImg from '../../assets/services/our_work_hero.png';
+import heroWorkspaceImg from '../../assets/services/our_work_hero.webp';
 import targetValueImg from '../../assets/services/oe-process-consulting.webp';
 
 import catWebImg from '../../assets/services/wd-hero-digital-foundation.webp';
@@ -227,6 +228,8 @@ export default function OurWork() {
                 className="flt-ow-hero-img"
                 src={heroWorkspaceImg}
                 alt="Premium 3D digital project workspace with a laptop, tablet, smartphone and floating technology panels"
+                width={1200}
+                height={600}
               />
               <span className="flt-ow-hero-frame-glow" aria-hidden="true" />
             </div>
@@ -268,7 +271,7 @@ export default function OurWork() {
                       aria-pressed={isActive}
                     >
                       <div className="flt-ow-cat-illus">
-                        <img src={cat.img} alt={`${cat.modalTitle} 3D illustration`} loading="lazy" />
+                        <img src={cat.img} alt={`${cat.modalTitle} 3D illustration`} loading="lazy" {...getImageDimensions(cat.img)} />
                       </div>
 
                       <div className="flt-ow-cat-footer">
@@ -328,6 +331,7 @@ export default function OurWork() {
                     src={activeCategory.showcaseImg}
                     alt={activeCategory.showcaseAlt}
                     className="flt-ow-showcase-img"
+                    {...getImageDimensions(activeCategory.showcaseImg)}
                   />
                 </div>
 
@@ -453,7 +457,7 @@ export default function OurWork() {
           {/* LEFT: Every Project Is an Opportunity to Create Value */}
           <ScrollReveal animation="fade-up" className="flt-ow-value-card">
             <div className="flt-ow-value-illus">
-              <img src={targetValueImg} alt="Golden arrow striking a 3D target above stacked value blocks" />
+              <img src={targetValueImg} alt="Golden arrow striking a 3D target above stacked value blocks" width={800} height={600} />
             </div>
 
             <div className="flt-ow-value-divider" aria-hidden="true" />

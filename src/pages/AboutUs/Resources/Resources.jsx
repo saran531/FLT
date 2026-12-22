@@ -13,6 +13,7 @@ import businessGrowthImg from '../../../assets/resources/business-growth.webp'
 import guidesDownloadsImg from '../../../assets/resources/guides-downloads.webp'
 import resourcesFaqsImg from '../../../assets/resources/resources-faqs.webp'
 import resourcesSubscribeCtaImg from '../../../assets/resources/resources-subscribe-cta.webp'
+import { getImageDimensions } from '../../../utils/imageDimensions'
 import '../../../styles/resourcesMain.css'
 
 const CATEGORY_IMAGES = {
@@ -120,6 +121,8 @@ function Resources() {
                 src={resourcesHeroImg}
                 alt="Glowing golden globe above an illuminated open book, lightbulb with brain filament, and orbiting digital resource panels"
                 className="flt-res-hero-img"
+                width={1200}
+                height={896}
               />
             </ScrollReveal>
           </div>
@@ -169,6 +172,7 @@ function Resources() {
                           alt={catImg.alt}
                           className="flt-res-card-img"
                           loading="lazy"
+                          {...getImageDimensions(catImg.src)}
                         />
                       </div>
                       <div className="flt-res-card-right">
@@ -279,6 +283,8 @@ function Resources() {
                   alt="Golden open envelope with emerging newsletter document, notification bell badge, and stacked books on an illuminated circular dais"
                   className="flt-res-sub-img"
                   loading="lazy"
+                  width={1000}
+                  height={746}
                 />
               </div>
             </div>

@@ -229,7 +229,7 @@
   align-items: center;
   align-self: flex-start;
   gap: 6px;
-  color: var(--color-primary-orange);
+  color: #b44700;
   font-size: 0.84rem;
   font-weight: 700;
   margin-top: auto;
@@ -256,7 +256,7 @@
 }
 
 .flt-card-cta-link:hover {
-  color: var(--color-secondary-orange);
+  color: #8f3900;
   gap: 10px;
 }
 

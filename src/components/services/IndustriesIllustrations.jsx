@@ -6,9 +6,10 @@ import inCardEducation from '../../assets/services/in-card-education.webp';
 import inCardEnterprises from '../../assets/services/in-card-enterprises.webp';
 import inJourneyStrip from '../../assets/services/in-journey-strip.webp';
 import inFinalGlobe from '../../assets/services/in-final-globe.webp';
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 function ArtImage({ src, alt, className, loading = 'lazy' }) {
-  return <img src={src} alt={alt} className={className} loading={loading} decoding="async" />;
+  return <img src={src} alt={alt} className={className} loading={loading} decoding="async" {...getImageDimensions(src)} />;
 }
 
 export function IndHeroEcosystemIllustration({ logoSrc: _logoSrc, className = '' }) {

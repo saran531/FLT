@@ -19,6 +19,7 @@ import {
   BrOutcomesCenterArt,
   BR_OUTCOME_ICONS,
 } from '../../components/services/BrandingIllustrations';
+import { getImageDimensions } from '../../utils/imageDimensions'
 import '../../styles/brandingDesign.css';
 
 const OFFERING_ILLUSTRATIONS = [
@@ -194,7 +195,7 @@ export default function BrandingCreativeDesign() {
                   <ScrollReveal key={item.label} animation="fade-up" delay={0.1 + idx * 0.08}>
                     <div className="flt-br-outcome-pill">
                       <span className="flt-br-outcome-icon" aria-hidden="true">
-                        <img src={item.icon} alt="" className="flt-br-outcome-img" loading="lazy" decoding="async" />
+                        <img src={item.icon} alt="" className="flt-br-outcome-img" loading="lazy" decoding="async" {...getImageDimensions(item.icon)} />
                       </span>
                       <span className="flt-br-outcome-label">{item.label}</span>
                     </div>
@@ -216,7 +217,7 @@ export default function BrandingCreativeDesign() {
                   <ScrollReveal key={item.label} animation="fade-up" delay={0.14 + idx * 0.08}>
                     <div className="flt-br-outcome-pill">
                       <span className="flt-br-outcome-icon" aria-hidden="true">
-                        <img src={item.icon} alt="" className="flt-br-outcome-img" loading="lazy" decoding="async" />
+                        <img src={item.icon} alt="" className="flt-br-outcome-img" loading="lazy" decoding="async" {...getImageDimensions(item.icon)} />
                       </span>
                       <span className="flt-br-outcome-label">{item.label}</span>
                     </div>

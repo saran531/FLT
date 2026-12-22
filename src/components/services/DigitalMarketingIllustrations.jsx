@@ -20,6 +20,7 @@ import outcomeDiscoverabilityImg from '../../assets/services/dm-outcome-discover
 import outcomeBrandImg from '../../assets/services/dm-outcome-brand.webp'
 import outcomeAudienceImg from '../../assets/services/dm-outcome-audience.webp'
 import outcomeEnquiriesImg from '../../assets/services/dm-outcome-enquiries.webp'
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 const OUTCOME_ICONS = {
   discoverability: outcomeDiscoverabilityImg,
@@ -36,6 +37,7 @@ function ArtImage({ src, baseClass, className = '', eager = false }) {
       className={`${baseClass} ${className}`.trim()}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
+      {...getImageDimensions(src)}
     />
   )
 }
@@ -94,6 +96,7 @@ export function DmOutcomeIcon({ outcome }) {
       className="flt-dm-outcome-icon-img"
       loading="lazy"
       decoding="async"
+      {...getImageDimensions(src)}
     />
   )
 }

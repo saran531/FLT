@@ -13,6 +13,7 @@ import outcomeConsistency from '../../assets/services/ba-outcome-consistency.web
 import outcomeEffort from '../../assets/services/ba-outcome-effort.webp';
 import outcomeVisibility from '../../assets/services/ba-outcome-visibility.webp';
 import outcomeProductivity from '../../assets/services/ba-outcome-productivity.webp';
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 const ART = {
   hero: {
@@ -62,7 +63,7 @@ const ART = {
 };
 
 function ArtImage({ art, className, loading = 'lazy' }) {
-  return <img src={art.src} alt={art.alt} className={className} loading={loading} decoding="async" />;
+  return <img src={art.src} alt={art.alt} className={className} loading={loading} decoding="async" {...getImageDimensions(art.src)} />;
 }
 
 export function BaHeroIllustration({ className = '' }) {

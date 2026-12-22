@@ -665,6 +665,8 @@ function RequestConsultation() {
                     src={rcHeroConsultImg}
                     alt="3D consultation workstation showcasing AI solutions, analytics charts, cloud connectivity and strategic planning"
                     className="flt-rc-hero-visual-img"
+                    width={1200}
+                    height={800}
                   />
                 </div>
               </div>
@@ -1528,6 +1530,8 @@ function RequestConsultation() {
                     alt="3D illuminated conversation speech bubbles surrounded by email, phone, messaging and advisory scheduling icons"
                     className="flt-rc-closing-visual-img"
                     loading="lazy"
+                    width={1200}
+                    height={800}
                   />
                 </div>
               </div>

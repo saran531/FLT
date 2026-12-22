@@ -8,6 +8,7 @@ import smeCardAutomation from '../../assets/services/sme-card-automation.webp';
 import smeCardEmail from '../../assets/services/sme-card-email.webp';
 import smeCardSop from '../../assets/services/sme-card-sop.webp';
 import smeCardBrand from '../../assets/services/sme-card-brand.webp';
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 function ArtImage({ src, alt, className = '', loading = 'lazy' }) {
   return (
@@ -17,6 +18,7 @@ function ArtImage({ src, alt, className = '', loading = 'lazy' }) {
       className={className}
       loading={loading}
       decoding="async"
+      {...getImageDimensions(src)}
     />
   );
 }
@@ -243,12 +245,14 @@ function EcosystemStage({ variant, nodes, className = '', loading = 'lazy' }) {
           className="flt-sm-hub-art"
           loading={variant === 'hero' ? 'eager' : loading}
           decoding="async"
+          width={675}
+          height={300}
         />
       </div>
 
       {nodes.map((node) => (
         <span key={node.pos} className={`flt-sm-node flt-sm-node--${node.pos}`}>
-          <img src={node.src} alt={node.alt} loading={variant === 'hero' ? 'eager' : loading} decoding="async" />
+          <img src={node.src} alt={node.alt} loading={variant === 'hero' ? 'eager' : loading} decoding="async" {...getImageDimensions(node.src)} />
         </span>
       ))}
     </div>

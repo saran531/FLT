@@ -27,7 +27,7 @@ import {
   ContactWaveOverlay,
   ContactHeroEnergyBeam,
 } from '../../components/contact/ContactIllustrations'
-import logoImg from '../../assets/logo/download.png'
+import logoImg from '../../assets/logo/download.webp'
 import heroLaptopImg from '../../assets/contact/contact-hero-laptop.webp'
 import officeMalaysiaImg from '../../assets/contact/contact-office-malaysia.webp'
 import officeIndiaImg from '../../assets/contact/contact-office-india.webp'
@@ -453,6 +453,8 @@ function Contact() {
                   alt=""
                   className="flt-contact-hero-laptop-img"
                   aria-hidden="true"
+                  width={1152}
+                  height={864}
                 />
                 <ContactHeroEnergyBeam />
                 <div className="flt-contact-hero-card-float">
@@ -463,7 +465,7 @@ function Contact() {
                     {/* Top Badge */}
                     <div className="flt-contact-hero-card-topbar">
                       <span className="flt-contact-hero-card-brand">
-                        <img src={logoImg} alt="" className="flt-contact-hero-brand-icon" aria-hidden="true" />
+                        <img src={logoImg} alt="" className="flt-contact-hero-brand-icon" aria-hidden="true" width={512} height={512} />
                         <span>Faithandlifetech Connect</span>
                       </span>
                       <span className="flt-contact-hero-card-status">
@@ -704,6 +706,8 @@ function Contact() {
                       alt="Kuala Lumpur Petronas Twin Towers skyline near Faithandlifetech Malaysia Headquarters"
                       className="flt-office-landmark-img"
                       loading="lazy"
+                      width={640}
+                      height={853}
                     />
                   </div>
 
@@ -789,6 +793,8 @@ function Contact() {
                       alt="Madurai heritage temple architecture near Faithandlifetech India Office"
                       className="flt-office-landmark-img"
                       loading="lazy"
+                      width={640}
+                      height={853}
                     />
                   </div>
 
@@ -1385,6 +1391,8 @@ function Contact() {
           className="flt-contact-closing-sunset-img"
           aria-hidden="true"
           loading="lazy"
+          width={1344}
+          height={756}
         />
         <div className="flt-contact-closing-scrim" aria-hidden="true" />
 

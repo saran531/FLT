@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { lazy, Suspense, useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -24,11 +24,11 @@ import {
 } from 'lucide-react'
 import { SERVICES_DATA } from '../data/servicesData'
 import { INDUSTRIES_DATA } from '../data/industriesData'
+import { HOME_FAQS } from '../data/faqsData'
 import DigitalUniverseBackground from '../components/effects/DigitalUniverseBackground'
 import TiltCard from '../components/effects/TiltCard'
 import CardDetailModal from '../components/effects/CardDetailModal'
 import { useIntro } from '../context/IntroContext'
-import { useHomeAnimations } from '../hooks/useHomeAnimations'
 import Breadcrumb from '../components/common/Breadcrumb'
 import {
   ServiceCodeIcon,
@@ -43,14 +43,15 @@ import {
   EmpowerEducationIcon,
   EmpowerEnterpriseIcon,
 } from '../components/home/HomeIllustrations'
-import heroIllustrationImg from '../assets/home/hero-illustration.jpg'
-import introLaptopImg from '../assets/home/intro-laptop.jpg'
-import whyCore3dImg from '../assets/home/why-core-3d.jpg'
-import ourWorkMockupsImg from '../assets/home/our-work-mockups.jpg'
-import trainingBooksImg from '../assets/home/training-books.jpg'
-import resourcesBookImg from '../assets/home/resources-book.jpg'
-import ctaGrowthChartImg from '../assets/home/cta-growth-chart.jpg'
+import heroIllustrationImg from '../assets/home/hero-illustration.webp'
+import introLaptopImg from '../assets/home/intro-laptop.webp'
+import whyCore3dImg from '../assets/home/why-core-3d.webp'
+import ourWorkMockupsImg from '../assets/home/our-work-mockups.webp'
+import trainingBooksImg from '../assets/home/training-books.webp'
+import resourcesBookImg from '../assets/home/resources-book.webp'
+import ctaGrowthChartImg from '../assets/home/cta-growth-chart.webp'
 import '../styles/home.css'
+import '../styles/homeSeo.css'
 
 const SERVICE_CARDS = [
   {
@@ -123,6 +124,7 @@ const EMPOWER_CARDS = [
     title: 'Startups & Entrepreneurs',
     description:
       'Turn your ideas into a professional business presence. Establish your digital foundation and build systems that support your entrepreneurial journey.',
+    ctaLabel: 'Explore Startup Digital Solutions',
     route: '/industries/startups',
   },
   {
@@ -132,6 +134,7 @@ const EMPOWER_CARDS = [
     title: 'Small & Medium Businesses',
     description:
       'Strengthen your operations, improve visibility and adopt technology that supports sustainable business growth.',
+    ctaLabel: 'Explore SME Growth Solutions',
     route: '/industries/small-medium-businesses',
   },
   {
@@ -141,6 +144,7 @@ const EMPOWER_CARDS = [
     title: 'Professionals & Consultants',
     description:
       'Build your professional identity, establish credibility and connect with more opportunities through digital solutions.',
+    ctaLabel: 'Explore Consulting Brand Solutions',
     route: '/industries/professionals-consultants',
   },
   {
@@ -150,6 +154,7 @@ const EMPOWER_CARDS = [
     title: 'Educational Institutions',
     description:
       'Embrace digital learning, technology-enabled administration and professional development opportunities.',
+    ctaLabel: 'Explore Education Tech Solutions',
     route: '/industries/educational-institutions',
   },
   {
@@ -159,6 +164,7 @@ const EMPOWER_CARDS = [
     title: 'Organisations & Enterprises',
     description:
       'Enable digital transformation, improve operational efficiency and create long-term value through integrated technology solutions.',
+    ctaLabel: 'Explore Enterprise Transformation',
     route: '/industries/organisations-enterprises',
   },
 ]
@@ -233,12 +239,33 @@ const APPROACH_STEPS = [
   },
 ]
 
+const HomeMotion = lazy(() => import('../components/home/HomeMotion'))
+
 function Home() {
   const { showIntro } = useIntro()
   const [modalCard, setModalCard] = useState(null)
   const homeRootRef = useRef(null)
+  const [motionEnabled, setMotionEnabled] = useState(() => {
+    if (typeof window === 'undefined') return false
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+    return !window.matchMedia('(max-width: 767px), (pointer: coarse)').matches
+  })
 
-  useHomeAnimations(homeRootRef, showIntro)
+  // Mobile / touch devices only download the decorative GSAP layer after the
+  // visitor starts interacting, keeping the initial load and hydration light.
+  useEffect(() => {
+    if (motionEnabled || typeof window === 'undefined') return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
+    const enableMotion = () => setMotionEnabled(true)
+    const events = ['pointerdown', 'touchstart', 'scroll', 'keydown', 'wheel']
+    events.forEach((event) =>
+      window.addEventListener(event, enableMotion, { passive: true, once: true }),
+    )
+    return () => {
+      events.forEach((event) => window.removeEventListener(event, enableMotion))
+    }
+  }, [motionEnabled])
 
   return (
     <div
@@ -305,6 +332,8 @@ function Home() {
                   src={heroIllustrationImg}
                   alt="Digital transformation specialist holding a laptop surrounded by AI, analytics, cloud, and coding modules"
                   className="flt-hero-illustration-img"
+                  width={1024}
+                  height={1024}
                   fetchPriority="high"
                   decoding="sync"
                   data-hero-reveal-img
@@ -333,6 +362,8 @@ function Home() {
                   src={introLaptopImg}
                   alt="Laptop displaying growth analytics dashboard connected to cloud, team, and goal icons"
                   className="flt-blend-multiply-img flt-intro-laptop-img"
+                  width={1200}
+                  height={896}
                   data-reveal-diagonal
                   loading="lazy"
                 />
@@ -359,6 +390,15 @@ function Home() {
                 partner helping businesses and professionals embrace technology with
                 confidence.
               </p>
+
+              <ul className="flt-home-capabilities-list" data-stagger-item>
+                <li>Corporate, WordPress and e-commerce website development</li>
+                <li>Web and mobile application development</li>
+                <li>AI business solutions and workflow automation</li>
+                <li>SEO, local SEO and Google Business Profile optimisation</li>
+                <li>Branding, creative design and marketing content</li>
+                <li>Business email, Microsoft 365, Google Workspace and cloud security</li>
+              </ul>
 
               <div className="flt-cta-row-left" data-stagger-item>
                 <Link to="/about-us" className="flt-btn-primary" data-magnetic-btn>
@@ -444,6 +484,14 @@ function Home() {
           <div className="flt-asymmetric-layout flt-asymmetric-layout--empower">
             <div className="flt-asymmetric-sidebar" data-scroll-stagger-group>
               <h2 className="flt-section-heading" data-stagger-item>Who We Empower</h2>
+              <p className="flt-direct-answer" data-stagger-item>
+                Faithandlifetech empowers five groups: startups and entrepreneurs, small
+                and medium businesses, professionals and consultants, educational
+                institutions, and organisations and enterprises. Each group receives
+                practical, right-sized digital solutions, from websites and AI tools to
+                automation and training, tailored to its stage of growth and business
+                goals.
+              </p>
               <p className="flt-sidebar-subtitle flt-sidebar-subtitle--dark" data-stagger-item>
                 Solutions Designed Around Your Ambitions.
               </p>
@@ -487,7 +535,7 @@ function Home() {
                           className="flt-card-cta-link flt-card-cta-link--centered"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <span>Learn More</span>
+                          <span>{item.ctaLabel}</span>
                           <ArrowRight size={14} aria-hidden="true" />
                         </Link>
                       </div>
@@ -515,6 +563,13 @@ function Home() {
                 <br />
                 Faithandlifetech?
               </h2>
+              <p className="flt-why-answer" data-stagger-item>
+                Faithandlifetech is a practical digital transformation partner that
+                combines business-first thinking, integrated technology and creative
+                expertise with a personalised, transparent approach. We start by
+                understanding your goals, then design, build and support reliable digital
+                foundations, simpler operations and measurable long-term growth.
+              </p>
               <p className="flt-why-subtitle" data-stagger-item>
                 A Partner for Meaningful and Lasting Growth.
               </p>
@@ -581,6 +636,8 @@ function Home() {
                     src={whyCore3dImg}
                     alt="Faithandlifetech glowing isometric digital transformation core"
                     className="flt-why-core-img"
+                    width={1024}
+                    height={1024}
                     data-reveal-circle
                     loading="lazy"
                   />
@@ -696,6 +753,8 @@ function Home() {
                   src={ourWorkMockupsImg}
                   alt="Laptop and tablet mockups displaying Faithandlifetech web platforms and analytics dashboards"
                   className="flt-blend-multiply-img flt-work-mockups-img"
+                  width={1200}
+                  height={805}
                   data-reveal-diagonal
                   loading="lazy"
                 />
@@ -740,6 +799,8 @@ function Home() {
                   src={trainingBooksImg}
                   alt="Graduation cap resting on stacked books with subtle technology elements"
                   className="flt-blend-multiply-img flt-training-img"
+                  width={1024}
+                  height={1024}
                   data-reveal-diagonal
                   loading="lazy"
                 />
@@ -778,6 +839,8 @@ function Home() {
                   src={resourcesBookImg}
                   alt="Open book with glowing golden lightbulb and floating knowledge cards"
                   className="flt-blend-multiply-img flt-resources-book-img"
+                  width={1024}
+                  height={1024}
                   data-reveal-diagonal
                   loading="lazy"
                 />
@@ -791,6 +854,126 @@ function Home() {
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 9B – RESEARCH INSIGHTS & VISION QUOTE
+          ===================================================================== */}
+      <section className="flt-insights-section" aria-labelledby="flt-insights-heading">
+        <div className="flt-light-wave-bg flt-light-wave-bg--alt" data-parallax-bg aria-hidden="true" />
+        <div className="container flt-section-inner">
+          <div className="flt-insights-header">
+            <h2 id="flt-insights-heading" className="flt-section-heading">
+              Why Digital Transformation Matters Now
+            </h2>
+            <p className="flt-section-text">
+              Independent research shows why businesses are investing in AI capability,
+              fast mobile experiences and continuous skills development.
+            </p>
+          </div>
+
+          <div className="flt-insights-grid">
+            <article className="flt-insight-card">
+              <p className="flt-insight-figure">75%</p>
+              <h3 className="flt-insight-title">of knowledge workers use AI at work</h3>
+              <p className="flt-insight-desc">
+                Microsoft&apos;s 2024 Work Trend Index found that three in four knowledge
+                workers already use artificial intelligence in their daily work.
+              </p>
+              <a
+                className="flt-insight-source"
+                href="https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Source: Microsoft Work Trend Index 2024
+              </a>
+            </article>
+
+            <article className="flt-insight-card">
+              <p className="flt-insight-figure">53%</p>
+              <h3 className="flt-insight-title">
+                of mobile visits are abandoned if pages take over 3 seconds
+              </h3>
+              <p className="flt-insight-desc">
+                Google&apos;s mobile page speed research found that more than half of
+                visitors leave sites that take longer than three seconds to load.
+              </p>
+              <a
+                className="flt-insight-source"
+                href="https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Source: Google, Think with Google
+              </a>
+            </article>
+
+            <article className="flt-insight-card">
+              <p className="flt-insight-figure">91%</p>
+              <h3 className="flt-insight-title">of U.S. adults own a smartphone</h3>
+              <p className="flt-insight-desc">
+                Pew Research Center&apos;s mobile fact sheet shows mobile access is
+                mainstream, making responsive, fast-loading websites essential for reach.
+              </p>
+              <a
+                className="flt-insight-source"
+                href="https://www.pewresearch.org/internet/fact-sheet/mobile/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Source: Pew Research Center, Mobile Fact Sheet
+              </a>
+            </article>
+          </div>
+
+          <blockquote className="flt-home-quote">
+            <p className="flt-home-quote-text">
+              &ldquo;To empower businesses and individuals through accessible technology,
+              knowledge and innovation, creating opportunities for sustainable growth and
+              a better future.&rdquo;
+            </p>
+            <footer className="flt-home-quote-footer">
+              <cite className="flt-home-quote-cite">Faithandlifetech — Our Vision</cite>
+              <Link to="/about-us" className="flt-home-quote-link">
+                <span>Read our mission and values</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </footer>
+          </blockquote>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 9C – FREQUENTLY ASKED QUESTIONS
+          ===================================================================== */}
+      <section className="flt-home-faq-section" aria-labelledby="flt-home-faq-heading">
+        <div className="container flt-section-inner">
+          <div className="flt-home-faq-layout">
+            <div className="flt-home-faq-intro">
+              <h2 id="flt-home-faq-heading" className="flt-section-heading">
+                Frequently Asked Questions
+              </h2>
+              <p className="flt-section-text">
+                Short, direct answers about working with Faithandlifetech and using
+                technology to grow your business.
+              </p>
+              <Link to="/faqs" className="flt-btn-primary" data-magnetic-btn>
+                <span>Browse All FAQs by Topic</span>
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="flt-home-faq-list">
+              {HOME_FAQS.map((faq) => (
+                <article key={faq.q} className="flt-home-faq-item">
+                  <h3 className="flt-home-faq-question">{faq.q}</h3>
+                  <p className="flt-home-faq-answer flt-faq-answer">{faq.a}</p>
+                </article>
+              ))}
             </div>
           </div>
         </div>
@@ -842,6 +1025,8 @@ function Home() {
                   src={ctaGrowthChartImg}
                   alt="Glowing golden ascending growth bar chart with upward arrow"
                   className="flt-final-cta-chart-img"
+                  width={1024}
+                  height={1024}
                   data-reveal-circle
                   loading="lazy"
                 />
@@ -857,6 +1042,12 @@ function Home() {
         onClose={() => setModalCard(null)}
         data={modalCard}
       />
+
+      {motionEnabled && (
+        <Suspense fallback={null}>
+          <HomeMotion rootRef={homeRootRef} showIntro={showIntro} />
+        </Suspense>
+      )}
     </div>
   )
 }

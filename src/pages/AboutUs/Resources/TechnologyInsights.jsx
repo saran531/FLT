@@ -18,6 +18,7 @@ import heroTechInsightsImg from '../../../assets/resources/technology-insights-h
 import businessTrendsImg from '../../../assets/resources/business-technology-trends.webp'
 import workspaceCloudImg from '../../../assets/resources/microsoft-google-workspace.webp'
 import webPlatformsImg from '../../../assets/resources/website-digital-platforms.webp'
+import { getImageDimensions } from '../../../utils/imageDimensions'
 import '../../../styles/technologyInsights.css'
 
 const TOPIC_CARD_META = [
@@ -97,6 +98,8 @@ function TechnologyInsights() {
                 src={heroTechInsightsImg}
                 alt="Laptop displaying golden analytics charts on a circular dais orbited by AI chip, cloud upload, code window, security shield, and gear cards"
                 className="flt-ti-hero-img"
+                width={1200}
+                height={896}
               />
             </ScrollReveal>
           </div>
@@ -155,7 +158,7 @@ function TechnologyInsights() {
                     <Link to={route} className="flt-ti-topic-card">
                       <div className="flt-ti-card-media">
                         {imgSrc ? (
-                          <img src={imgSrc} alt={imgAlt} className="flt-ti-card-img" loading="lazy" />
+                          <img src={imgSrc} alt={imgAlt} className="flt-ti-card-img" loading="lazy" {...getImageDimensions(imgSrc)} />
                         ) : (
                           <Illustration />
                         )}

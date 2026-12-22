@@ -18,6 +18,7 @@ import outcomePresenceImg from '../../assets/services/wd-outcome-presence.webp'
 import outcomeAccessibilityImg from '../../assets/services/wd-outcome-accessibility.webp'
 import outcomeEngagementImg from '../../assets/services/wd-outcome-engagement.webp'
 import outcomeOpportunitiesImg from '../../assets/services/wd-outcome-opportunities.webp'
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 const OUTCOME_ICONS = {
   presence: outcomePresenceImg,
@@ -34,6 +35,7 @@ function ArtImage({ src, baseClass, className = '', eager = false }) {
       className={`${baseClass} ${className}`.trim()}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
+      {...getImageDimensions(src)}
     />
   )
 }
@@ -96,6 +98,7 @@ export function WdOutcomeIcon({ outcome }) {
       className="flt-wd-outcome-icon-img"
       loading="lazy"
       decoding="async"
+      {...getImageDimensions(src)}
     />
   )
 }

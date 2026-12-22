@@ -190,7 +190,7 @@
 }
 
 .nav-link.active {
-  color: var(--color-primary-orange);
+  color: #b44700;
   font-weight: 600;
   background-color: transparent;
 }
@@ -208,7 +208,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 5px 8px 2px;
+  min-width: 26px;
+  min-height: 32px;
+  padding: 8px 7px 8px 2px;
   background: transparent;
   border: none;
   color: var(--color-secondary-text);

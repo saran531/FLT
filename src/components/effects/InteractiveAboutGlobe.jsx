@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 // Simplified continental polygons (lat, lon) for crisp golden dot-matrix earth texture
 const CONTINENT_BLOBS = [
@@ -524,6 +525,7 @@ function InteractiveAboutGlobe({ fallbackImageSrc, fallbackAlt }) {
         alt={fallbackAlt}
         className="flt-about-globe-img flt-about-globe-img--fallback"
         loading="lazy"
+        {...getImageDimensions(fallbackImageSrc)}
       />
       <div className="flt-about-globe-pedestal-glow" aria-hidden="true" />
       <div

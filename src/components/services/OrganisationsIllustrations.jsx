@@ -1,3 +1,5 @@
+import { getImageDimensions } from '../../utils/imageDimensions'
+
 export function OeHeroIllustration({ logoSrc, className = '' }) {
   return (
     <div className={`flt-oe-hero-illus-wrap ${className}`}>
@@ -136,7 +138,7 @@ export function OeHeroIllustration({ logoSrc, className = '' }) {
 
       {logoSrc && (
         <div className="flt-oe-hero-facade-badge">
-          <img src={logoSrc} alt="" aria-hidden="true" className="flt-oe-hero-facade-logo" />
+          <img src={logoSrc} alt="" aria-hidden="true" className="flt-oe-hero-facade-logo" {...getImageDimensions(logoSrc)} />
         </div>
       )}
     </div>
@@ -428,7 +430,7 @@ export function OeConnectedEcosystemIllus({ logoSrc, className = '' }) {
 
       {logoSrc && (
         <div className="flt-oe-eco-facade-badge">
-          <img src={logoSrc} alt="" aria-hidden="true" className="flt-oe-hero-facade-logo" />
+          <img src={logoSrc} alt="" aria-hidden="true" className="flt-oe-hero-facade-logo" {...getImageDimensions(logoSrc)} />
         </div>
       )}
     </div>
@@ -493,7 +495,7 @@ export function OeFinalHqIllus({ logoSrc, className = '' }) {
 
       {logoSrc && (
         <div className="flt-oe-final-facade-badge">
-          <img src={logoSrc} alt="" aria-hidden="true" className="flt-oe-hero-facade-logo" />
+          <img src={logoSrc} alt="" aria-hidden="true" className="flt-oe-hero-facade-logo" {...getImageDimensions(logoSrc)} />
         </div>
       )}
     </div>

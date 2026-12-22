@@ -8,6 +8,7 @@ import suCardAutomation from '../../assets/services/su-card-automation.webp';
 import suCardConsulting from '../../assets/services/su-card-consulting.webp';
 import suEcoCenter from '../../assets/services/su-eco-center.webp';
 import suFinalFoundation from '../../assets/services/su-final-foundation.webp';
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 function ArtImage({ src, alt, className = '', loading = 'lazy' }) {
   return (
@@ -17,6 +18,7 @@ function ArtImage({ src, alt, className = '', loading = 'lazy' }) {
       className={className}
       loading={loading}
       decoding="async"
+      {...getImageDimensions(src)}
     />
   );
 }

@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback } from 'react'
 import { SkipForward } from 'lucide-react'
-import logoImg from '../../assets/logo/download.png'
+import logoImg from '../../assets/logo/download.webp'
 import IntroLoader from './IntroLoader'
 import EarthScene from './EarthScene'
 import SearchBarIntro from './SearchBarIntro'
@@ -102,6 +102,8 @@ function EarthIntro({ onComplete, onSkip }) {
             src={logoImg}
             alt="Faithandlifetech"
             className="intro-brand-logo-img"
+            width={512}
+            height={512}
           />
         </div>
 

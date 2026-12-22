@@ -2,6 +2,7 @@ import edHeroCampus from '../../assets/services/ed-hero-campus.webp';
 import edFinalCampus from '../../assets/services/ed-final-campus.webp';
 import edCardWebsite from '../../assets/services/ed-card-website.webp';
 import edEcoAi from '../../assets/services/ed-eco-ai.webp';
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 import edCardBrand from '../../assets/services/br-card-guidelines.webp';
 import edCardAi from '../../assets/services/sme-ai.webp';
@@ -149,6 +150,7 @@ function StageHub({ src, alt, eager = false }) {
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
+        {...getImageDimensions(src)}
       />
     </div>
   );
@@ -157,7 +159,7 @@ function StageHub({ src, alt, eager = false }) {
 function StageNode({ src, alt, pos, eager = false }) {
   return (
     <div className={`flt-ed-node flt-ed-node--${pos}`}>
-      <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" {...getImageDimensions(src)} />
     </div>
   );
 }
@@ -207,6 +209,7 @@ function CardIllus({ src, alt, className = '', focus = 'center' }) {
         loading="lazy"
         decoding="async"
         style={{ objectPosition: focus }}
+        {...getImageDimensions(src)}
       />
     </div>
   );
@@ -334,6 +337,8 @@ export function EdFinalCampusIllus({ className = '' }) {
         alt="Illuminated educational campus building with trees on a glowing platform"
         loading="lazy"
         decoding="async"
+        width={1050}
+        height={883}
       />
     </div>
   );

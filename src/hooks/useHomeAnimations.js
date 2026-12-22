@@ -85,7 +85,7 @@ export function useHomeAnimations(rootRef, showIntro) {
         )
       }
 
-      if (decodeTarget) {
+      if (decodeTarget && window.matchMedia('(min-width: 768px)').matches) {
         tl.call(
           () => {
             cleanups.push(runTextDecode(decodeTarget, 700))
@@ -174,16 +174,19 @@ export function useHomeAnimations(rootRef, showIntro) {
         })
 
         // Scroll-triggered digital text decode on key gradient accents
-        root.querySelectorAll('[data-decode-scroll]').forEach((el) => {
-          ScrollTrigger.create({
-            trigger: el,
-            start: 'top 88%',
-            once: true,
-            onEnter: () => {
-              cleanups.push(runTextDecode(el, 620))
-            },
+        // (desktop only: glyph width changes can reflow headings on narrow screens)
+        if (isDesktop) {
+          root.querySelectorAll('[data-decode-scroll]').forEach((el) => {
+            ScrollTrigger.create({
+              trigger: el,
+              start: 'top 88%',
+              once: true,
+              onEnter: () => {
+                cleanups.push(runTextDecode(el, 620))
+              },
+            })
           })
-        })
+        }
 
         // Circular clip-path image reveals (Why Core & Final CTA Growth Chart)
         root.querySelectorAll('[data-reveal-circle]').forEach((el) => {

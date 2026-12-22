@@ -19,6 +19,7 @@ import {
   BaFinalCinematicIllus,
   BA_OUTCOME_ICONS,
 } from '../../components/services/BusinessAutomationIllustrations';
+import { getImageDimensions } from '../../utils/imageDimensions'
 import '../../styles/businessAutomation.css';
 
 const SERVICE_ILLUSTRATIONS = [
@@ -200,7 +201,7 @@ export default function BusinessAutomation() {
                 <ScrollReveal key={item.label} animation="fade-up" delay={0.08 + idx * 0.06} className="flt-ba-outcome-item">
                   <div className="flt-ba-outcome-card">
                     <span className="flt-ba-outcome-icon" aria-hidden="true">
-                      <img src={item.icon.src} alt="" className="flt-ba-outcome-img" loading="lazy" decoding="async" />
+                      <img src={item.icon.src} alt="" className="flt-ba-outcome-img" loading="lazy" decoding="async" {...getImageDimensions(item.icon.src)} />
                     </span>
                     <span className="flt-ba-outcome-label">{item.label}</span>
                   </div>

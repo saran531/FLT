@@ -2,23 +2,31 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useIntro } from '../context/IntroContext'
 import { getUniverseRoute } from './universeBus'
+import { getWebGLSupport } from '../utils/webglSupport'
 
 function prefersReducedMotion() {
   if (typeof window === 'undefined' || !window.matchMedia) return false
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-function supportsWebGL() {
-  try {
-    const test = document.createElement('canvas')
-    const gl = test.getContext('webgl2') || test.getContext('webgl') || test.getContext('experimental-webgl')
-    if (!gl) return false
-    const lose = gl.getExtension('WEBGL_lose_context')
-    if (lose) lose.loseContext()
-    return true
-  } catch {
-    return false
-  }
+function supportsHardwareWebGL() {
+  const support = getWebGLSupport()
+  return support.supported && !support.software
+}
+
+/**
+ * The full-viewport Three.js universe is a progressive enhancement.
+ * Small / touch / data-saver / low-memory devices and reduced-motion users
+ * keep the lightweight CSS nebula fallback instead of paying the WebGL cost.
+ */
+function canBootEngine() {
+  if (typeof window === 'undefined' || !window.matchMedia) return false
+  if (window.matchMedia('(max-width: 767px)').matches) return false
+  if (window.matchMedia('(pointer: coarse)').matches) return false
+  if (navigator.connection?.saveData) return false
+  if (navigator.deviceMemory && navigator.deviceMemory <= 2) return false
+  if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) return false
+  return supportsHardwareWebGL()
 }
 
 /**
@@ -39,7 +47,22 @@ function UniverseStage() {
   const introRef = useRef(showIntro)
   const [live, setLive] = useState(false)
   const [reduced, setReduced] = useState(prefersReducedMotion)
+  const [engaged, setEngaged] = useState(false)
   const isLive = live && !reduced
+
+  /* Boot the decorative WebGL stage only after the visitor interacts with the
+     page, and never while the Earth intro overlay is still covering it. */
+  useEffect(() => {
+    if (engaged) return undefined
+    const markEngaged = () => setEngaged(true)
+    const events = ['pointermove', 'pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart']
+    events.forEach((event) =>
+      window.addEventListener(event, markEngaged, { passive: true, once: true }),
+    )
+    return () => {
+      events.forEach((event) => window.removeEventListener(event, markEngaged))
+    }
+  }, [engaged])
 
   /* Keep route ref in sync for async engine boot (outside render). */
   useEffect(() => {
@@ -75,10 +98,11 @@ function UniverseStage() {
     }
   }, [])
 
-  /* Lazy boot the engine after first paint / idle */
+  /* Lazy boot the engine after first meaningful interaction / idle.
+     The CSS fallback keeps the page looking complete until then. */
   useEffect(() => {
-    if (reduced) return undefined
-    if (!supportsWebGL()) return undefined
+    if (reduced || !engaged || showIntro) return undefined
+    if (!canBootEngine()) return undefined
 
     let cancelled = false
     let idleId = 0
@@ -86,6 +110,7 @@ function UniverseStage() {
     let created = null
 
     const boot = async () => {
+      if (document.hidden) return
       try {
         const mod = await import('./engine.js')
         if (cancelled || !canvasRef.current) return
@@ -108,7 +133,7 @@ function UniverseStage() {
     if (typeof window.requestIdleCallback === 'function') {
       idleId = window.requestIdleCallback(boot, { timeout: 1400 })
     } else {
-      timeoutId = window.setTimeout(boot, 220)
+      timeoutId = window.setTimeout(boot, 180)
     }
 
     return () => {
@@ -124,8 +149,8 @@ function UniverseStage() {
       }
       if (engineRef.current === created) engineRef.current = null
     }
-    // Intentionally boot once per reduced-toggle, not per route
-  }, [reduced])
+    // Boot once the visitor is engaged and the intro is out of the way
+  }, [reduced, engaged, showIntro])
 
   /* Route changes → engine scene swap */
   useEffect(() => {

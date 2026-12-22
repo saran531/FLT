@@ -23,6 +23,7 @@ import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
 import Breadcrumb from '../../components/common/Breadcrumb';
 import CardDetailModal from '../../components/effects/CardDetailModal';
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 // Section A & D & F Hero / Classroom / CTA Artwork
 import tcHeroImg from '../../assets/services/tc-hero-learning.webp';
@@ -319,6 +320,8 @@ export default function TrainingConsulting() {
               alt="Interactive digital training laptop, open book, analytics dashboards, target and lightbulb on illuminated platform"
               className="flt-tc-hero-img"
               loading="eager"
+              width={1152}
+              height={864}
             />
           </ScrollReveal>
         </div>
@@ -385,6 +388,7 @@ export default function TrainingConsulting() {
                         alt={area.imageAlt}
                         className="flt-tc-skill-img"
                         loading="lazy"
+                        {...getImageDimensions(area.image)}
                       />
                     </div>
                   </button>
@@ -435,6 +439,7 @@ export default function TrainingConsulting() {
                         alt={item.imageAlt}
                         className={item.isCircle ? 'flt-tc-consult-img flt-tc-consult-img--circle' : 'flt-tc-consult-img'}
                         loading="lazy"
+                        {...getImageDimensions(item.image)}
                       />
                     </div>
                     <h3 className="flt-tc-consult-title">{item.title}</h3>
@@ -478,6 +483,8 @@ export default function TrainingConsulting() {
                 alt="Interactive training laptop displaying instructor, books, and glowing participant figures"
                 className="flt-tc-classroom-img"
                 loading="lazy"
+                width={960}
+                height={720}
               />
             </ScrollReveal>
 
@@ -524,6 +531,7 @@ export default function TrainingConsulting() {
                       alt={stage.imageAlt}
                       className={stage.isCircle ? 'flt-tc-step-img flt-tc-step-img--circle' : 'flt-tc-step-img'}
                       loading="lazy"
+                      {...getImageDimensions(stage.image)}
                     />
                   </div>
                   <p className="flt-tc-step-desc">{stage.desc}</p>
@@ -558,6 +566,8 @@ export default function TrainingConsulting() {
               alt="Learning laptop with graduation cap, stacked books, lightbulb, and growth analytics chart"
               className="flt-tc-final-img"
               loading="lazy"
+              width={1200}
+              height={553}
             />
           </ScrollReveal>
         </div>

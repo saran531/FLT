@@ -10,7 +10,7 @@ import {
   isExactPath,
 } from '../../data/navigation'
 import { COMPANY_OFFICES } from '../../data/companyInfo'
-import logoImg from '../../assets/logo/download.png'
+import logoImg from '../../assets/logo/download.webp'
 import '../../styles/footer.css'
 
 function Footer() {
@@ -38,6 +38,8 @@ function Footer() {
                 src={logoImg}
                 alt="Faithandlifetech"
                 className="footer-logo-img"
+                width={512}
+                height={512}
               />
             </Link>
 

@@ -1,11 +1,31 @@
 import { useState, useEffect, useCallback } from 'react'
+import { getWebGLSupport } from '../utils/webglSupport'
 
 const INTRO_SESSION_KEY = 'flt_intro_seen'
+
+function shouldSkipHeavyMotion() {
+  if (!window.matchMedia) return false
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true
+    if (window.matchMedia('(pointer: coarse)').matches) return true
+    if (window.matchMedia('(max-width: 767px)').matches) return true
+    const conn = navigator.connection
+    if (conn?.saveData) return true
+    if (navigator.deviceMemory && navigator.deviceMemory <= 2) return true
+    if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) return true
+    if (getWebGLSupport().software) return true
+  } catch {
+    // Ignore unsupported media queries / navigator hints
+  }
+  return false
+}
 
 function computeInitialIntroState() {
   if (typeof window === 'undefined') return false
 
   try {
+    if (new URLSearchParams(window.location.search).has('nointro')) return false
+    if (shouldSkipHeavyMotion()) return false
     const hasSeenIntro = window.sessionStorage.getItem(INTRO_SESSION_KEY) === 'true'
     const currentPath = window.location.pathname
     const navEntries = window.performance?.getEntriesByType?.('navigation')

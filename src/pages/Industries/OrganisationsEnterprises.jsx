@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, MessageSquare } from 'lucide-react';
 import { INDUSTRIES_DATA } from '../../data/industriesData';
-import logoImg from '../../assets/logo/download.png';
+import logoImg from '../../assets/logo/download.webp';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';
 import Breadcrumb from '../../components/common/Breadcrumb';
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 // Hero & Meeting Room Architecture (newly generated matching reference)
 import oeHeroHqImg from '../../assets/services/oe-hero-headquarters.webp';
@@ -117,9 +118,11 @@ export default function OrganisationsEnterprises() {
                 alt="Modern glass corporate headquarters campus connected to digital globe, analytics, AI, cloud, and automation interfaces"
                 className="flt-oe-hero-img"
                 loading="eager"
+                width={1280}
+                height={720}
               />
               <span className="flt-oe-hero-facade-badge" aria-hidden="true">
-                <img src={logoImg} alt="" className="flt-oe-hero-facade-logo" />
+                <img src={logoImg} alt="" className="flt-oe-hero-facade-logo" width={512} height={512} />
               </span>
             </div>
           </ScrollReveal>
@@ -178,6 +181,7 @@ export default function OrganisationsEnterprises() {
                           alt={cfg.imageAlt}
                           className="flt-oe-card-img"
                           loading="lazy"
+                          {...getImageDimensions(cfg.image)}
                         />
                       </div>
 
@@ -217,6 +221,8 @@ export default function OrganisationsEnterprises() {
                   alt="Modern corporate boardroom overlooking sunset skyline with executive conference table and analytics display"
                   className="flt-oe-final-img"
                   loading="lazy"
+                  width={1200}
+                  height={675}
                 />
               </div>
             </ScrollReveal>

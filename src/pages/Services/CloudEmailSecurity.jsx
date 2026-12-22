@@ -19,6 +19,7 @@ import {
   CeFinalCinematicIllus,
   CE_OUTCOME_ICONS,
 } from '../../components/services/CloudEmailSecurityIllustrations';
+import { getImageDimensions } from '../../utils/imageDimensions'
 import '../../styles/cloudEmailSecurity.css';
 
 const SERVICE_ILLUSTRATIONS = [
@@ -196,7 +197,7 @@ export default function CloudEmailSecurity() {
                 <ScrollReveal key={item.label} animation="fade-up" delay={0.08 + idx * 0.06} className="flt-ce-outcome-item">
                   <div className="flt-ce-outcome-card">
                     <span className="flt-ce-outcome-icon" aria-hidden="true">
-                      <img src={item.Icon.src} alt="" className="flt-ce-outcome-img" loading="lazy" decoding="async" />
+                      <img src={item.Icon.src} alt="" className="flt-ce-outcome-img" loading="lazy" decoding="async" {...getImageDimensions(item.Icon.src)} />
                     </span>
                     <span className="flt-ce-outcome-label">{item.label}</span>
                   </div>

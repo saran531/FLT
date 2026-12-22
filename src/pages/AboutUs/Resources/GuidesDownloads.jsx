@@ -25,6 +25,7 @@ import guidesHeroImg from '../../../assets/resources/guides-downloads-hero.webp'
 import websiteChecklistImg from '../../../assets/resources/guide-website-checklist.webp'
 import startupChecklistImg from '../../../assets/resources/guide-startup-checklist.webp'
 import guidesBottomImg from '../../../assets/resources/guides-bottom-library.webp'
+import { getImageDimensions } from '../../../utils/imageDimensions'
 import '../../../styles/guidesDownloads.css'
 
 const GUIDE_CARD_META = [
@@ -128,6 +129,8 @@ function GuidesDownloads() {
                 alt="3D download workspace with laptop, stacked books, PDF badge, checklist, and cloud icon"
                 className="flt-gd-hero-img"
                 loading="eager"
+                width={1200}
+                height={896}
               />
             </ScrollReveal>
           </div>
@@ -205,6 +208,7 @@ function GuidesDownloads() {
                             alt={imageAlt}
                             className="flt-gd-card-img"
                             loading="lazy"
+                            {...getImageDimensions(image)}
                           />
                         ) : (
                           <Illustration />
@@ -282,6 +286,8 @@ function GuidesDownloads() {
                 alt="Illuminated open book surrounded by digital bookshelves and floating PDF, checklist, download, folder, and book cards"
                 className="flt-gd-bottom-img"
                 loading="lazy"
+                width={1344}
+                height={312}
               />
             </div>
           </ScrollReveal>

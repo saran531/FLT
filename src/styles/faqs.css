@@ -493,6 +493,43 @@
   margin-top: 2px;
 }
 
+.flt-faq-qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flt-faq-qa-item {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 193, 7, 0.16);
+}
+
+.flt-faq-qa-question {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 0.93rem;
+  font-weight: 750;
+  line-height: 1.45;
+  color: #FFE9A8;
+}
+
+.flt-faq-qa-index {
+  color: var(--color-golden-yellow);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.flt-faq-qa-answer {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #E5E5E5;
+}
+
 .flt-faq-accordion-links {
   display: flex;
   justify-content: flex-start;

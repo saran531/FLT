@@ -29,9 +29,9 @@ import SequentialSection, {
 import { useAboutAnimations } from '../../hooks/useAboutAnimations'
 
 const InteractiveAboutGlobe = lazy(() => import('../../components/effects/InteractiveAboutGlobe'))
-import aboutHero3dImg from '../../assets/about/about-hero-3d.jpg'
-import aboutGlobe3dImg from '../../assets/about/about-globe-3d.jpg'
-import whyCore3dImg from '../../assets/home/why-core-3d.jpg'
+import aboutHero3dImg from '../../assets/about/about-hero-3d.webp'
+import aboutGlobe3dImg from '../../assets/about/about-globe-3d.webp'
+import whyCore3dImg from '../../assets/home/why-core-3d.webp'
 import aboutOurStoryImg from '../../assets/about/about-our-story.webp'
 import aboutOurVisionImg from '../../assets/about/about-our-vision.webp'
 import aboutOurMissionImg from '../../assets/about/about-our-mission.webp'
@@ -222,6 +222,8 @@ function AboutUs() {
                 src={aboutHero3dImg}
                 alt="Technology professional interacting with floating analytics, laptop, team, and globe UI modules beside a glowing digital globe"
                 className="flt-about-hero-img"
+                width={1200}
+                height={670}
               />
             </div>
           </div>
@@ -258,6 +260,8 @@ function AboutUs() {
                           alt="Glowing golden digital globe on a holographic pedestal"
                           className="flt-about-globe-img"
                           loading="lazy"
+                          width={1024}
+                          height={1024}
                         />
                       }
                     >
@@ -406,6 +410,8 @@ function AboutUs() {
                             alt="Stacked books topped with an analytics laptop, glowing lightbulb, and an illuminated golden mountain pathway leading toward a flag at sunrise"
                             className="flt-about-recreated-img flt-about-recreated-img--story"
                             loading="lazy"
+                            width={1280}
+                            height={714}
                           />
                         </div>
                       </SectionSupport>
@@ -485,6 +491,8 @@ function AboutUs() {
                             alt="Sunlit mountain peak with a glowing golden-orange concentric target and arrow at the summit"
                             className="flt-about-recreated-img flt-about-recreated-img--vm"
                             loading="lazy"
+                            width={828}
+                            height={896}
                           />
                         </div>
                       </TiltCard>
@@ -507,6 +515,8 @@ function AboutUs() {
                             alt="Gleaming 3D golden mechanical gear hovering over an illuminated concentric circular platform"
                             className="flt-about-recreated-img flt-about-recreated-img--vm"
                             loading="lazy"
+                            width={1200}
+                            height={896}
                           />
                         </div>
                       </TiltCard>
@@ -597,6 +607,8 @@ function AboutUs() {
                       alt="Glowing golden isometric technology cube core"
                       className="flt-about-values-core-img"
                       loading="lazy"
+                      width={1024}
+                      height={1024}
                     />
                   </div>
 
@@ -651,6 +663,8 @@ function AboutUs() {
                     alt="Business executive standing before a glowing golden holographic world globe flanked by floating technology UI panels"
                     className="flt-about-recreated-img flt-about-recreated-img--feature"
                     loading="lazy"
+                    width={1200}
+                    height={896}
                   />
                 </SectionSupport>
 
@@ -823,6 +837,8 @@ function AboutUs() {
                     alt="Four business professionals looking toward a sunlit city skyline beneath a rising golden upward growth arrow"
                     className="flt-about-recreated-img flt-about-recreated-img--commitment"
                     loading="lazy"
+                    width={1280}
+                    height={714}
                   />
                 </SectionSupport>
 
@@ -880,6 +896,8 @@ function AboutUs() {
                     alt="Close-up of two business professionals shaking hands illuminated by glowing golden wireframe digital network lines"
                     className="flt-about-recreated-img flt-about-recreated-img--cta"
                     loading="lazy"
+                    width={1280}
+                    height={714}
                   />
                 </SectionSupport>
               </div>

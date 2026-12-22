@@ -1,0 +1,237 @@
+/* ==========================================================================
+   Faithandlifetech – AEO / GEO enhancements for the home page
+   Direct answers, capability list, research insights, quote and FAQ block.
+   ========================================================================== */
+
+.flt-direct-answer,
+.flt-why-answer {
+  font-size: clamp(0.93rem, 1.05vw, 1.01rem);
+  line-height: 1.7;
+  padding-left: 14px;
+  border-left: 3px solid var(--color-primary-orange);
+}
+
+.flt-direct-answer {
+  color: #3A2B1D;
+}
+
+.flt-why-answer {
+  color: #EFE8DD;
+  border-left-color: var(--color-golden-yellow);
+}
+
+.flt-home-capabilities-list {
+  list-style: none;
+  margin: 4px 0 6px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+}
+
+.flt-home-capabilities-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--color-secondary-text);
+}
+
+.flt-home-capabilities-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6B00, #FFC107);
+}
+
+.flt-insights-section {
+  position: relative;
+  background-color: #FFF9F0;
+  padding-block: clamp(44px, 5.2vw, 72px);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.flt-insights-header {
+  max-width: 720px;
+  margin-bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flt-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.flt-insight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 22px 20px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid rgba(255, 107, 0, 0.16);
+  box-shadow: 0 12px 28px rgba(36, 20, 12, 0.06);
+}
+
+.flt-insight-figure {
+  font-size: clamp(2.1rem, 3vw, 2.65rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #FF6B00 0%, #FFC107 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #FF6B00;
+}
+
+.flt-insight-title {
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.4;
+  color: #221A12;
+}
+
+.flt-insight-desc {
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: #5A5148;
+}
+
+.flt-insight-source {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: #B44700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast);
+}
+
+.flt-insight-source:hover {
+  color: #7A3000;
+}
+
+.flt-home-quote {
+  margin: 26px 0 0;
+  padding: 24px 26px;
+  border-radius: 16px;
+  background: var(--color-dark-bg);
+  border: 1px solid rgba(255, 193, 7, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.flt-home-quote-text {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: #FFF3D6;
+}
+
+.flt-home-quote-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.flt-home-quote-cite {
+  font-style: normal;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-golden-yellow);
+}
+
+.flt-home-quote-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: #FFFFFF;
+  transition: color var(--transition-fast);
+}
+
+.flt-home-quote-link:hover {
+  color: var(--color-golden-yellow);
+}
+
+.flt-home-faq-section {
+  position: relative;
+  background-color: #FFF5E9;
+  padding-block: clamp(44px, 5.2vw, 72px);
+}
+
+.flt-home-faq-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.flt-home-faq-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.flt-home-faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.flt-home-faq-item {
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid rgba(255, 140, 0, 0.2);
+  box-shadow: 0 10px 24px rgba(36, 20, 12, 0.05);
+}
+
+.flt-home-faq-question {
+  margin-bottom: 8px;
+  font-size: 0.98rem;
+  font-weight: 750;
+  line-height: 1.4;
+  color: #221A12;
+}
+
+.flt-home-faq-answer {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #5A5148;
+}
+
+@media (max-width: 1024px) {
+  .flt-insights-grid,
+  .flt-home-faq-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .flt-home-capabilities-list,
+  .flt-home-faq-list {
+    grid-template-columns: 1fr;
+  }
+
+  .flt-home-quote {
+    padding: 20px 18px;
+  }
+}

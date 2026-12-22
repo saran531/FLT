@@ -4,7 +4,7 @@ import { Menu, MessageCircle, ArrowRight } from 'lucide-react'
 import Navigation from './Navigation'
 import MobileMenu from './MobileMenu'
 import { WHATSAPP_URL, isExactPath } from '../../data/navigation'
-import logoImg from '../../assets/logo/download.png'
+import logoImg from '../../assets/logo/download.webp'
 import '../../styles/header.css'
 
 function Header() {
@@ -31,6 +31,8 @@ function Header() {
                 src={logoImg}
                 alt="Faithandlifetech"
                 className="header-logo-img"
+                width={512}
+                height={512}
               />
             </Link>
           </div>

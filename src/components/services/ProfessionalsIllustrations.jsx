@@ -6,6 +6,7 @@ import prCardMarketing from '../../assets/services/services-card-branding.webp';
 import prCardEmail from '../../assets/services/pr-card-email.webp';
 import prCardAi from '../../assets/services/services-card-ai.webp';
 import prCardConsulting from '../../assets/services/su-card-consulting.webp';
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 import prTileBrand from '../../assets/services/br-card-logo.webp';
 import prTileAnalytics from '../../assets/services/dm-card-seo.webp';
@@ -142,6 +143,7 @@ function StageHub({ src, alt, eager = false }) {
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
+        {...getImageDimensions(src)}
       />
     </div>
   );
@@ -150,7 +152,7 @@ function StageHub({ src, alt, eager = false }) {
 function StageNode({ src, alt, pos, eager = false }) {
   return (
     <div className={`flt-pr-node flt-pr-node--${pos}`}>
-      <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" {...getImageDimensions(src)} />
     </div>
   );
 }
@@ -200,6 +202,7 @@ function CardIllus({ src, alt, className = '', contain = false, focus = 'center'
         loading="lazy"
         decoding="async"
         style={contain ? undefined : { objectPosition: focus }}
+        {...getImageDimensions(src)}
       />
     </div>
   );
@@ -327,6 +330,8 @@ export function PrFinalGlobeIdentityIllus({ className = '' }) {
         alt="Professional consultant presenting beside a glowing digital globe and analytics panels"
         loading="lazy"
         decoding="async"
+        width={1200}
+        height={670}
       />
     </div>
   );

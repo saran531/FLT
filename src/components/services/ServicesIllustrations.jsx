@@ -18,6 +18,7 @@ import processPlan from '../../assets/services/services-process-plan.webp'
 import processDesign from '../../assets/services/services-process-design.webp'
 import processImplement from '../../assets/services/services-process-implement.webp'
 import processImprove from '../../assets/services/services-process-improve.webp'
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 const PROCESS_IMAGES = {
   discover: processDiscover,
@@ -35,6 +36,8 @@ export function ServicesHeroEcosystem() {
       className="flt-srv-hero-img"
       loading="eager"
       decoding="async"
+      width={843}
+      height={479}
     />
   )
 }
@@ -47,6 +50,8 @@ export function SrvWebDevCardIllus() {
       className="flt-srv-card-img"
       loading="lazy"
       decoding="async"
+      width={480}
+      height={360}
     />
   )
 }
@@ -59,6 +64,8 @@ export function SrvAiCardIllus() {
       className="flt-srv-card-img"
       loading="lazy"
       decoding="async"
+      width={480}
+      height={360}
     />
   )
 }
@@ -71,6 +78,8 @@ export function SrvMarketingCardIllus() {
       className="flt-srv-card-img"
       loading="lazy"
       decoding="async"
+      width={480}
+      height={360}
     />
   )
 }
@@ -83,6 +92,8 @@ export function SrvBrandingCardIllus() {
       className="flt-srv-card-img"
       loading="lazy"
       decoding="async"
+      width={480}
+      height={360}
     />
   )
 }
@@ -95,6 +106,8 @@ export function SrvAutomationCardIllus() {
       className="flt-srv-card-img"
       loading="lazy"
       decoding="async"
+      width={480}
+      height={360}
     />
   )
 }
@@ -107,6 +120,8 @@ export function SrvCloudSecurityCardIllus() {
       className="flt-srv-card-img"
       loading="lazy"
       decoding="async"
+      width={480}
+      height={360}
     />
   )
 }
@@ -119,6 +134,8 @@ export function ConnectedVisionEcosystemIllustration() {
       className="flt-srv-vision-img"
       loading="lazy"
       decoding="async"
+      width={890}
+      height={450}
     />
   )
 }
@@ -133,6 +150,7 @@ export function ProcessStageIllustration({ stage }) {
       className="flt-srv-proc-img"
       loading="lazy"
       decoding="async"
+      {...getImageDimensions(src)}
     />
   )
 }
@@ -145,6 +163,8 @@ export function ConsultationEcosystemIllustration() {
       className="flt-srv-cta-img"
       loading="lazy"
       decoding="async"
+      width={855}
+      height={464}
     />
   )
 }

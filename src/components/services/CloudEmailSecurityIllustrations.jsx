@@ -13,6 +13,7 @@ import ceOutcomeCommunication from '../../assets/services/ce-outcome-communicati
 import ceOutcomeCollaboration from '../../assets/services/ce-outcome-collaboration.webp';
 import ceOutcomeWorkspaces from '../../assets/services/ce-outcome-workspaces.webp';
 import ceOutcomeSecurity from '../../assets/services/ce-outcome-security.webp';
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 export const CE_OUTCOME_ICONS = [
   { src: ceOutcomeCommunication, alt: 'Golden email envelope representing professional communication' },
@@ -22,7 +23,7 @@ export const CE_OUTCOME_ICONS = [
 ];
 
 function ArtImage({ src, alt, className, loading = 'lazy' }) {
-  return <img src={src} alt={alt} className={className} loading={loading} decoding="async" />;
+  return <img src={src} alt={alt} className={className} loading={loading} decoding="async" {...getImageDimensions(src)} />;
 }
 
 export function CeHeroIllustration({ className = '' }) {

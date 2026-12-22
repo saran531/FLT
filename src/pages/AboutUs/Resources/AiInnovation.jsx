@@ -108,6 +108,8 @@ function AiInnovation() {
                 alt="Glowing 3D AI neural brain above an illuminated AI microchip processor"
                 className="flt-ai-hero-img"
                 loading="eager"
+                width={1200}
+                height={896}
               />
             </ScrollReveal>
           </div>
@@ -234,6 +236,8 @@ function AiInnovation() {
                 alt="Person viewing a glowing 3D AI neural brain inside a futuristic holographic skyline"
                 className="flt-ai-bottom-img"
                 loading="lazy"
+                width={1376}
+                height={684}
               />
             </div>
           </ScrollReveal>

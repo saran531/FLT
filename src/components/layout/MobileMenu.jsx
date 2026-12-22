@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { X, ChevronDown, MessageCircle, ArrowRight } from 'lucide-react'
 import { MAIN_NAV_ITEMS, WHATSAPP_URL, isNavPathActive, isExactPath } from '../../data/navigation'
-import logoImg from '../../assets/logo/download.png'
+import logoImg from '../../assets/logo/download.webp'
 
 function MobileMenu({ isOpen, onClose }) {
   const { pathname } = useLocation()
@@ -73,6 +73,7 @@ function MobileMenu({ isOpen, onClose }) {
         className={`mobile-menu-drawer${isOpen ? ' is-open' : ''}`}
         aria-label="Mobile navigation"
         aria-hidden={!isOpen}
+        inert={isOpen ? undefined : true}
       >
         <div className="mobile-menu-header">
           <Link to="/" className="brand-logo" onClick={onClose} aria-label="Faithandlifetech Home">
@@ -80,6 +81,8 @@ function MobileMenu({ isOpen, onClose }) {
               src={logoImg}
               alt="Faithandlifetech"
               className="header-logo-img"
+              width={512}
+              height={512}
             />
           </Link>
 

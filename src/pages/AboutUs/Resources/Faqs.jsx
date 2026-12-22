@@ -5,10 +5,10 @@ import {
   ArrowLeft,
   ArrowRight,
   Search,
-  Clock,
   HelpCircle,
 } from 'lucide-react'
 import { RESOURCE_CATEGORIES } from '../../../data/resourcesData'
+import { FAQ_CATEGORIES } from '../../../data/faqsData'
 import DigitalUniverseBackground from '../../../components/effects/DigitalUniverseBackground'
 import TiltCard from '../../../components/effects/TiltCard'
 import ScrollReveal from '../../../components/effects/ScrollReveal'
@@ -78,27 +78,39 @@ function Faqs() {
   const [modalFaq, setModalFaq] = useState(null)
 
   const categoryData = RESOURCE_CATEGORIES.find((c) => c.id === 'faqs')
+  const query = searchQuery.trim().toLowerCase()
 
-  const filteredCategories = categoryData.faqCategories
-    .map((cat, idx) => ({ cat, idx }))
-    .filter(({ cat }) => cat.toLowerCase().includes(searchQuery.toLowerCase()))
+  const filteredCategories = FAQ_CATEGORIES.map((category, idx) => ({
+    cat: category.title,
+    faqs: category.faqs,
+    idx,
+  })).filter(({ cat, faqs }) => {
+    if (!query) return true
+    return (
+      cat.toLowerCase().includes(query) ||
+      faqs.some(
+        (faq) =>
+          faq.q.toLowerCase().includes(query) ||
+          faq.a.toLowerCase().includes(query),
+      )
+    )
+  })
 
   const relatedCategories = RESOURCE_CATEGORIES.filter(
     (c) => c.id !== 'faqs'
   ).slice(0, 3)
 
-  const handleCardSelect = (cat, idx) => {
+  const handleCardSelect = (category, idx) => {
     const meta = FAQ_CARD_META[idx] || FAQ_CARD_META[0]
-    const cleanTitle = cat.replace('.', '')
     setActiveCategoryIndex(idx)
     setExpandedMap((prev) => ({ ...prev, [idx]: true }))
     setModalFaq({
       number: `Category 0${idx + 1}`,
-      tag: 'Verified Answers • In Preparation',
+      tag: 'Verified Answers',
       icon: HelpCircle,
-      title: cleanTitle,
-      headline: 'Transparency & Clarity',
-      description: `Questions and answers will be added soon. Verified responses for ${cleanTitle} are currently being prepared to ensure complete policy and technical accuracy.\n\nWe are organizing verified answers across eight service domains to address onboarding, technical integration, and delivery expectations.`,
+      title: category.title,
+      headline: 'Questions & Answers',
+      description: `Clear answers to common questions about ${category.title.toLowerCase()} from Faithandlifetech.`,
       businessOutcomes:
         'Our team is happy to discuss your business requirements and provide direct answers right away.',
       cta: meta.cta,
@@ -189,10 +201,11 @@ function Faqs() {
           </ScrollReveal>
 
           <div className="flt-faq-cards-grid">
-            {categoryData.faqCategories.map((cat, idx) => {
+            {FAQ_CATEGORIES.map((category, idx) => {
               const meta = FAQ_CARD_META[idx] || FAQ_CARD_META[0]
               const { Illustration } = meta
               const isSelected = activeCategoryIndex === idx
+              const cat = category.title
 
               return (
                 <ScrollReveal key={cat} animation="fade-up" delay={idx * 40}>
@@ -200,8 +213,8 @@ function Faqs() {
                     <button
                       type="button"
                       className={`flt-faq-category-card${isSelected ? ' is-selected' : ''}`}
-                      onClick={() => handleCardSelect(cat, idx)}
-                      aria-label={`View FAQ details for ${cat.replace('.', '')}`}
+                      onClick={() => handleCardSelect(category, idx)}
+                      aria-label={`View FAQ answers for ${cat}`}
                     >
                       <div className="flt-faq-card-media">
                         <Illustration />
@@ -247,10 +260,10 @@ function Faqs() {
             </div>
 
             <div className="flt-faq-accordion-list">
-              {(searchQuery.trim()
+              {(query
                 ? filteredCategories
                 : filteredCategories.filter(({ idx }) => idx === activeCategoryIndex)
-              ).map(({ cat, idx }) => {
+              ).map(({ cat, faqs, idx }) => {
                 const isOpen = Boolean(expandedMap[idx])
                 const meta = FAQ_CARD_META[idx] || FAQ_CARD_META[0]
                 return (
@@ -276,13 +289,18 @@ function Faqs() {
 
                     {isOpen && (
                       <div className="flt-faq-accordion-body">
-                        <div className="flt-faq-status-row">
-                          <Clock size={16} className="flt-faq-status-icon" aria-hidden="true" />
-                          <span>
-                            Questions and answers will be added soon. Verified responses for{' '}
-                            <strong>{cat.replace('.', '')}</strong> are currently being
-                            prepared to ensure complete policy and technical accuracy.
-                          </span>
+                        <div className="flt-faq-qa-list">
+                          {faqs.map((faq, qIdx) => (
+                            <article key={faq.q} className="flt-faq-qa-item">
+                              <h3 className="flt-faq-qa-question">
+                                <span className="flt-faq-qa-index" aria-hidden="true">
+                                  Q{qIdx + 1}.
+                                </span>{' '}
+                                {faq.q}
+                              </h3>
+                              <p className="flt-faq-qa-answer">{faq.a}</p>
+                            </article>
+                          ))}
                         </div>
                         <div className="flt-faq-accordion-links">
                           <Link to={meta.route} className="flt-faq-inline-link">

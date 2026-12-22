@@ -13,6 +13,7 @@ import outcomeConsistent from '../../assets/services/br-outcome-consistent.webp'
 import outcomePresentation from '../../assets/services/br-outcome-presentation.webp';
 import outcomeRecognition from '../../assets/services/br-outcome-recognition.webp';
 import outcomeAudience from '../../assets/services/br-outcome-audience.webp';
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 function ArtImage({ src, alt = '', className = '', eager = false }) {
   return (
@@ -22,6 +23,7 @@ function ArtImage({ src, alt = '', className = '', eager = false }) {
       className={`flt-br-art ${className}`.trim()}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
+      {...getImageDimensions(src)}
     />
   );
 }

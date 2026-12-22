@@ -18,6 +18,7 @@ import growthProcessImg from '../../../assets/resources/growth-productivity-proc
 import growthCustomerImg from '../../../assets/resources/growth-customer-engagement.webp'
 import growthSopImg from '../../../assets/resources/growth-systems-sops.webp'
 import bgBottomImg from '../../../assets/resources/business-growth-bottom.webp'
+import { getImageDimensions } from '../../../utils/imageDimensions'
 import '../../../styles/businessGrowth.css'
 
 const GROWTH_TOPIC_META = [
@@ -107,6 +108,8 @@ function BusinessGrowth() {
                 alt="Business professional analyzing a glowing holographic business growth dashboard"
                 className="flt-bg-hero-img"
                 loading="eager"
+                width={1200}
+                height={896}
               />
             </ScrollReveal>
           </div>
@@ -174,6 +177,7 @@ function BusinessGrowth() {
                           alt={imageAlt}
                           className="flt-bg-card-img"
                           loading="lazy"
+                          {...getImageDimensions(image)}
                         />
                       </div>
                       <div className="flt-bg-card-right">
@@ -240,6 +244,8 @@ function BusinessGrowth() {
                 alt="Businessman walking up illuminated stairs toward a golden target between city skyline and mountains"
                 className="flt-bg-bottom-img"
                 loading="lazy"
+                width={1376}
+                height={715}
               />
             </div>
           </ScrollReveal>

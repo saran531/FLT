@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { INDUSTRIES_DATA } from '../../data/industriesData';
-import logoImg from '../../assets/logo/download.png';
+import logoImg from '../../assets/logo/download.webp';
 import DigitalUniverseBackground from '../../components/effects/DigitalUniverseBackground';
 import TiltCard from '../../components/effects/TiltCard';
 import ScrollReveal from '../../components/effects/ScrollReveal';

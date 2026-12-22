@@ -19,6 +19,7 @@ import outcomeInformationImg from '../../assets/services/ai-outcome-information.
 import outcomeRepetitiveImg from '../../assets/services/ai-outcome-repetitive.webp'
 import outcomeSmarterImg from '../../assets/services/ai-outcome-smarter.webp'
 import finalImg from '../../assets/services/ai-final-ecosystem.webp'
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 const OUTCOME_ICONS = {
   productivity: outcomeProductivityImg,
@@ -35,6 +36,7 @@ function ArtImage({ src, baseClass, className = '', eager = false }) {
       className={`${baseClass} ${className}`.trim()}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
+      {...getImageDimensions(src)}
     />
   )
 }
@@ -97,6 +99,7 @@ export function AiOutcomeIcon({ outcome }) {
       className="flt-aibiz-outcome-icon-img"
       loading="lazy"
       decoding="async"
+      {...getImageDimensions(src)}
     />
   )
 }
