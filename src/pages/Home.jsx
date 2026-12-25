@@ -45,7 +45,8 @@ import {
 import heroIllustrationImg from '../assets/home/hero-illustration.webp'
 import introLaptopImg from '../assets/home/intro-laptop.webp'
 import whyCore3dImg from '../assets/home/why-core-3d.webp'
-import ourWorkMockupsImg from '../assets/home/our-work-mockups.webp'
+import ourWorkMockups768Img from '../assets/home/our-work-mockups-768.webp'
+import ourWorkMockups1536Img from '../assets/home/our-work-mockups-1536.webp'
 import trainingBooksImg from '../assets/home/training-books.webp'
 import resourcesBookImg from '../assets/home/resources-book.webp'
 import ctaGrowthChartImg from '../assets/home/cta-growth-chart.webp'
@@ -748,11 +749,13 @@ function Home() {
                 data-tilt-scale="1.02"
               >
                 <img
-                  src={ourWorkMockupsImg}
+                  src={ourWorkMockups1536Img}
+                  srcSet={`${ourWorkMockups768Img} 768w, ${ourWorkMockups1536Img} 1536w`}
+                  sizes="(max-width: 767px) 92vw, (max-width: 1199px) 46vw, 540px"
                   alt="Laptop and tablet mockups displaying Faithandlifetech web platforms and analytics dashboards"
                   className="flt-blend-multiply-img flt-work-mockups-img"
-                  width={1200}
-                  height={805}
+                  width={1536}
+                  height={1024}
                   data-reveal-diagonal
                   loading="lazy"
                 />
