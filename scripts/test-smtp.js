@@ -72,7 +72,7 @@ const transporter = nodemailer.createTransport({
   },
 })
 
-transporter.verify((err, success) => {
+transporter.verify((err) => {
   if (err) {
     console.log('----------------------------------------------------')
     console.error('RESULT: SMTP AUTHENTICATION FAILED')

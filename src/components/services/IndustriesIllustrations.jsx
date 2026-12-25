@@ -12,7 +12,7 @@ function ArtImage({ src, alt, className, loading = 'lazy' }) {
   return <img src={src} alt={alt} className={className} loading={loading} decoding="async" {...getImageDimensions(src)} />;
 }
 
-export function IndHeroEcosystemIllustration({ logoSrc: _logoSrc, className = '' }) {
+export function IndHeroEcosystemIllustration({ className = '' }) {
   return (
     <div className={`flt-in-hero-illus-wrap ${className}`}>
       <ArtImage
@@ -75,7 +75,7 @@ export function IndEnterpriseTowersIllus({ className = '' }) {
   );
 }
 
-export function IndConnectedEcosystemStrip({ logoSrc: _logoSrc, className = '' }) {
+export function IndConnectedEcosystemStrip({ className = '' }) {
   return (
     <div className={`flt-in-eco-strip-wrap ${className}`}>
       <ArtImage

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { ChevronDown, Search, Check } from 'lucide-react'
 import { COUNTRIES, DEFAULT_COUNTRY, validatePhoneDigits } from '../../data/countryPhoneCodes'
 
@@ -30,6 +30,8 @@ export default function CountryPhoneInput({
   const inputRef = useRef(null)
 
   // Initialize or synchronize internal digits from value prop
+  // This effect synchronizes the controlled value into the component's split input state.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (typeof value === 'string') {
       // If the incoming value contains a country dialCode like "+91 9876543210"
@@ -47,7 +49,8 @@ export default function CountryPhoneInput({
     } else {
       setDigits('')
     }
-  }, [value])
+  }, [value, selectedCountry.maxDigits])
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   // Handle clicking outside to close the dropdown
   useEffect(() => {

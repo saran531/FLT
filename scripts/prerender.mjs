@@ -37,10 +37,9 @@ import { ROUTE_BREADCRUMBS } from '../src/data/navigation.js'
 import { SERVICES_DATA } from '../src/data/servicesData.js'
 import { INDUSTRIES_DATA } from '../src/data/industriesData.js'
 import { RESOURCE_CATEGORIES } from '../src/data/resourcesData.js'
-import { FAQ_CATEGORIES, HOME_FAQS } from '../src/data/faqsData.js'
+import { FAQ_CATEGORIES } from '../src/data/faqsData.js'
 import { APPROACH_STEPS } from '../src/data/approachData.js'
 import { COMPANY_OFFICES, COMPANY_CONTACT } from '../src/data/companyInfo.js'
-import { getRouteInsights } from '../src/data/routeInsightsData.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -426,93 +425,6 @@ function approachSection() {
 ${approachList}`
 }
 
-function insightsSection() {
-  return `
-<h2 style="${S.h2}">Why Digital Transformation Matters Now</h2>
-<article style="${S.card}">
-  <p style="${S.stat}">75%</p>
-  <h3 style="${S.h3}">of knowledge workers use AI at work</h3>
-  <p style="${S.p}">Microsoft&rsquo;s 2024 Work Trend Index found that three in four knowledge workers already use artificial intelligence in their daily work. <a href="https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part" style="${S.link}" target="_blank" rel="noopener noreferrer">Source: Microsoft Work Trend Index 2024</a></p>
-</article>
-<article style="${S.card}">
-  <p style="${S.stat}">53%</p>
-  <h3 style="${S.h3}">of mobile visits are abandoned if pages take over 3 seconds</h3>
-  <p style="${S.p}">Google&rsquo;s mobile page speed research found that more than half of visitors leave sites that take longer than three seconds to load. <a href="https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/" style="${S.link}" target="_blank" rel="noopener noreferrer">Source: Google, Think with Google</a></p>
-</article>
-<article style="${S.card}">
-  <p style="${S.stat}">91%</p>
-  <h3 style="${S.h3}">of U.S. adults own a smartphone</h3>
-  <p style="${S.p}">Pew Research Center&rsquo;s mobile fact sheet shows mobile access is mainstream, making responsive, fast-loading websites essential for reach. <a href="https://www.pewresearch.org/internet/fact-sheet/mobile/" style="${S.link}" target="_blank" rel="noopener noreferrer">Source: Pew Research Center, Mobile Fact Sheet</a></p>
-</article>
-<blockquote style="${S.quote}">
-  <p style="margin:0 0 8px;font-size:1.05rem;font-weight:600;line-height:1.55;">&ldquo;To empower businesses and individuals through accessible technology, knowledge and innovation, creating opportunities for sustainable growth and a better future.&rdquo;</p>
-  <footer style="font-size:0.86rem;color:#FFC107;font-weight:700;">Faithandlifetech &mdash; Our Vision</footer>
-</blockquote>`
-}
-
-function commonTrustSections(route) {
-  const routeInsights = route ? routeInsightsSection(route) : ''
-  return `
-${whyChooseSection()}
-${approachSection()}
-${routeInsights || insightsSection()}`
-}
-
-function routeInsightsSection(route) {
-  const insights = getRouteInsights(route)
-  if (!insights) return ''
-
-  const paragraphs = insights.paragraphs
-    .map(
-      (paragraph) =>
-        `<p class="flt-route-insights-paragraph" style="${S.p}">${escapeHtml(paragraph)}</p>`,
-    )
-    .join('\n')
-
-  const checklist = insights.checklist.length
-    ? `<h3 class="flt-route-insights-subheading" style="${S.h3}">${escapeHtml(insights.checklistTitle)}</h3>
-${bulletList(insights.checklist.map((item) => escapeHtml(item)))}`
-    : ''
-
-  const stats = insights.stats
-    .map(
-      (stat) => `<article class="flt-route-insights-stat" style="${S.card}">
-  <p class="flt-route-insights-figure" style="${S.stat}">${escapeHtml(stat.value)}</p>
-  <p class="flt-route-insights-stat-title" style="margin:0 0 6px;font-weight:700;color:#1F1A15;">${escapeHtml(stat.title)}</p>
-  <p class="flt-route-insights-stat-note" style="${S.p}">${escapeHtml(stat.note)}</p>
-  <a class="flt-route-insights-source" href="${escapeHtml(stat.sourceUrl)}" style="${S.link}" target="_blank" rel="noopener noreferrer">Source: ${escapeHtml(stat.sourceLabel)}</a>
-</article>`,
-    )
-    .join('\n')
-
-  const questions = insights.questions
-    .map(
-      (item) => `<article class="flt-route-insights-question" style="${S.card}">
-  <h3 style="${S.h3}">${escapeHtml(item.q)}</h3>
-  <p class="flt-route-insights-answer" style="${S.p}">${escapeHtml(item.a)}</p>
-</article>`,
-    )
-    .join('\n')
-
-  return `
-<section class="flt-route-insights" aria-labelledby="route-insights-heading">
-<p class="flt-route-insights-eyebrow" style="margin:0 0 6px;font-size:0.78rem;font-weight:750;letter-spacing:0.08em;text-transform:uppercase;color:#B44700;">${escapeHtml(insights.eyebrow)}</p>
-<h2 id="route-insights-heading" class="flt-route-insights-heading" style="${S.h2}">${escapeHtml(insights.heading)}</h2>
-<p class="flt-route-insights-intro" style="${S.lead}">${escapeHtml(insights.intro)}</p>
-${paragraphs}
-${checklist}
-<div class="flt-route-insights-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0;">
-${stats}
-</div>
-<blockquote class="flt-route-insights-quote" style="${S.quote}">
-  <p style="margin:0 0 8px;font-size:1.02rem;font-weight:600;line-height:1.55;">&ldquo;${escapeHtml(insights.quote.text)}&rdquo;</p>
-  <footer style="font-size:0.85rem;color:#FFC107;font-weight:700;"><cite style="font-style:normal;">${escapeHtml(insights.quote.attribution)}</cite></footer>
-</blockquote>
-<h3 class="flt-route-insights-subheading" style="margin:22px 0 10px;font-size:1.15rem;color:#151515;">${escapeHtml(insights.faqHeading)}</h3>
-${questions}
-</section>`
-}
-
 function homeBody() {
   const serviceList = bulletList(
     SERVICES_DATA.map(
@@ -524,12 +436,6 @@ function homeBody() {
       (industry) => `<strong>${anchor(industry.route, industry.title)}</strong> &mdash; ${escapeHtml(industry.headline)}`,
     ),
   )
-  const faqBlocks = HOME_FAQS.map(
-    (faq) => `<article style="${S.card}">
-  <h3 style="${S.h3}">${escapeHtml(faq.q)}</h3>
-  <p style="${S.p}">${escapeHtml(faq.a)}</p>
-</article>`,
-  ).join('\n')
 
   return `
 <h1 style="${S.h1}">Transform Your Ideas Into Digital Growth.</h1>
@@ -553,9 +459,7 @@ ${industryList}
 <p style="${S.p}">Faithandlifetech is a practical digital transformation partner that combines business-first thinking, integrated technology and creative expertise with a personalised, transparent approach. We start by understanding your goals, then design, build and support reliable digital foundations, simpler operations and measurable long-term growth.</p>
 ${whyChooseSection(false)}
 ${approachSection()}
-${insightsSection()}
-<h2 style="${S.h2}">Frequently Asked Questions</h2>
-${faqBlocks}
+
 <h2 style="${S.h2}">Contact Faithandlifetech</h2>
 ${contactDetailsList()}
 ${ctaButtons([
@@ -905,7 +809,7 @@ const homeHeroPreload = findHashedAsset('hero-illustration-', '.webp')
 for (const route of Object.keys(PAGE_SEO)) {
   const pageMeta = getPageSeo(route)
   const routeHtml = buildMainContent(route)
-  const mainHtml = route === '/' ? routeHtml : `${routeHtml}\n${commonTrustSections(route)}`
+  const mainHtml = routeHtml
   const fallback = renderDocument(route, mainHtml)
   const graph = getPageGraph(route)
   let html = injectRoot(applyHead(template, pageMeta, graph), fallback)

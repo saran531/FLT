@@ -71,7 +71,7 @@ export default async function handler(req, res) {
 
     // 2. Server-side required field validation
     // Full Name: Alphabetic characters only (including Unicode letters and marks), spaces, hyphens, and apostrophes (min 2 chars)
-    const nameRegex = /^[\p{L}\p{M}]+(?:[ '\-][\p{L}\p{M}]+)*$/u
+    const nameRegex = /^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u
     if (
       !fullName ||
       typeof fullName !== 'string' ||

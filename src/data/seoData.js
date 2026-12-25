@@ -10,10 +10,9 @@ import { ROUTE_BREADCRUMBS, getBreadcrumbTrail } from './navigation.js'
 import { SERVICES_DATA } from './servicesData.js'
 import { INDUSTRIES_DATA } from './industriesData.js'
 import { RESOURCE_CATEGORIES } from './resourcesData.js'
-import { ALL_FAQS, HOME_FAQS } from './faqsData.js'
+import { ALL_FAQS } from './faqsData.js'
 import { APPROACH_STEPS } from './approachData.js'
 import { COMPANY_OFFICES, COMPANY_CONTACT } from './companyInfo.js'
-import { getRouteInsights } from './routeInsightsData.js'
 
 export const SITE_URL = 'https://www.faithandlifetech.com'
 export const SITE_NAME = 'Faithandlifetech'
@@ -153,21 +152,25 @@ export const PAGE_SEO = {
     title: 'Our Portfolio | Digital Projects by Faithandlifetech',
     description:
       'View Faithandlifetech portfolio examples across website development, AI and automation, digital marketing, branding and cloud and security projects.',
+    noindex: true,
   },
   '/our-work/case-studies': {
     title: 'Case Studies | Faithandlifetech',
     description:
       'Read Faithandlifetech case studies describing client challenges, the solutions delivered and the measurable results achieved across industries.',
+    noindex: true,
   },
   '/our-work/client-success-stories': {
     title: 'Client Success Stories | Faithandlifetech',
     description:
       'Discover how Faithandlifetech clients used websites, AI, automation, marketing and cloud solutions to improve operations and grow their businesses.',
+    noindex: true,
   },
   '/our-work/testimonials': {
     title: 'Client Testimonials | Faithandlifetech',
     description:
       'Read client feedback and testimonials about working with Faithandlifetech on websites, AI solutions, digital marketing, branding and business automation.',
+    noindex: true,
   },
 
   // Resource pages
@@ -526,15 +529,11 @@ export function getPageGraph(pathname = '/') {
   if (route === '/') {
     webPage.speakable = {
       '@type': 'SpeakableSpecification',
-      cssSelector: ['.flt-hero-lead', '.flt-faq-answer'],
+      cssSelector: ['.flt-hero-lead'],
     }
     graph.push(webPage)
     graph.push(getHowToNode())
-    graph.push(getFaqNode(HOME_FAQS, `${url}#faq`, url))
-    webPage.hasPart = [
-      { '@id': `${url}#approach` },
-      { '@id': `${url}#faq` },
-    ]
+    webPage.hasPart = [{ '@id': `${url}#approach` }]
   } else if (route === '/faqs') {
     graph.push(webPage)
     const faqId = `${url}#faq`
@@ -605,21 +604,6 @@ export function getPageGraph(pathname = '/') {
     webPage.mainEntity = { '@id': trainingNode['@id'] }
   } else {
     graph.push(webPage)
-  }
-
-  if (route !== '/') {
-    const routeInsights = getRouteInsights(route)
-    if (routeInsights) {
-      webPage.speakable = {
-        '@type': 'SpeakableSpecification',
-        cssSelector: ['.flt-route-insights-intro', '.flt-route-insights-answer'],
-      }
-      if (route !== '/faqs') {
-        const routeFaqId = `${url}#route-faq`
-        graph.push(getFaqNode(routeInsights.questions, routeFaqId, url))
-        webPage.hasPart = [...(webPage.hasPart || []), { '@id': routeFaqId }]
-      }
-    }
   }
 
   return {

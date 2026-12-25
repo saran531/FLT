@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import heroImg from '../../assets/services/ba-hero-automation.webp';
 import cardAnalysis from '../../assets/services/ba-card-analysis.webp';
 import cardWorkflow from '../../assets/services/ba-card-workflow.webp';

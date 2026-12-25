@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import ceHeroCloud from '../../assets/services/ce-hero-cloud.webp';
 import ceCardEmail from '../../assets/services/ce-card-email.webp';
 import ceCardM365 from '../../assets/services/ce-card-m365.webp';

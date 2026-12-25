@@ -3,7 +3,6 @@ import Header from './Header'
 import Footer from './Footer'
 import ScrollToTop from './ScrollToTop'
 import Seo from '../seo/Seo'
-import RouteInsights from '../seo/RouteInsights'
 import UniverseStage from '../../universe/UniverseStage'
 import UniverseTransition from '../../universe/UniverseTransition'
 
@@ -16,7 +15,6 @@ function MainLayout() {
       <Header />
       <main className="main-content">
         <Outlet />
-        <RouteInsights />
       </main>
       <Footer />
       <UniverseTransition />

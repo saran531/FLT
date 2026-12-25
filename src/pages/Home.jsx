@@ -24,7 +24,6 @@ import {
 } from 'lucide-react'
 import { SERVICES_DATA } from '../data/servicesData'
 import { INDUSTRIES_DATA } from '../data/industriesData'
-import { HOME_FAQS } from '../data/faqsData'
 import DigitalUniverseBackground from '../components/effects/DigitalUniverseBackground'
 import TiltCard from '../components/effects/TiltCard'
 import CardDetailModal from '../components/effects/CardDetailModal'
@@ -51,7 +50,6 @@ import trainingBooksImg from '../assets/home/training-books.webp'
 import resourcesBookImg from '../assets/home/resources-book.webp'
 import ctaGrowthChartImg from '../assets/home/cta-growth-chart.webp'
 import '../styles/home.css'
-import '../styles/homeSeo.css'
 
 const SERVICE_CARDS = [
   {
@@ -857,130 +855,7 @@ function Home() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 9B – RESEARCH INSIGHTS & VISION QUOTE
-          ===================================================================== */}
-      <section className="flt-insights-section" aria-labelledby="flt-insights-heading">
-        <div className="flt-light-wave-bg flt-light-wave-bg--alt" data-parallax-bg aria-hidden="true" />
-        <div className="container flt-section-inner">
-          <div className="flt-insights-header">
-            <h2 id="flt-insights-heading" className="flt-section-heading">
-              Why Digital Transformation Matters Now
-            </h2>
-            <p className="flt-section-text">
-              Independent research shows why businesses are investing in AI capability,
-              fast mobile experiences and continuous skills development.
-            </p>
-          </div>
-
-          <div className="flt-insights-grid">
-            <article className="flt-insight-card">
-              <p className="flt-insight-figure">75%</p>
-              <h3 className="flt-insight-title">of knowledge workers use AI at work</h3>
-              <p className="flt-insight-desc">
-                Microsoft&apos;s 2024 Work Trend Index found that three in four knowledge
-                workers already use artificial intelligence in their daily work.
-              </p>
-              <a
-                className="flt-insight-source"
-                href="https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Source: Microsoft Work Trend Index 2024
-              </a>
-            </article>
-
-            <article className="flt-insight-card">
-              <p className="flt-insight-figure">53%</p>
-              <h3 className="flt-insight-title">
-                of mobile visits are abandoned if pages take over 3 seconds
-              </h3>
-              <p className="flt-insight-desc">
-                Google&apos;s mobile page speed research found that more than half of
-                visitors leave sites that take longer than three seconds to load.
-              </p>
-              <a
-                className="flt-insight-source"
-                href="https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Source: Google, Think with Google
-              </a>
-            </article>
-
-            <article className="flt-insight-card">
-              <p className="flt-insight-figure">91%</p>
-              <h3 className="flt-insight-title">of U.S. adults own a smartphone</h3>
-              <p className="flt-insight-desc">
-                Pew Research Center&apos;s mobile fact sheet shows mobile access is
-                mainstream, making responsive, fast-loading websites essential for reach.
-              </p>
-              <a
-                className="flt-insight-source"
-                href="https://www.pewresearch.org/internet/fact-sheet/mobile/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Source: Pew Research Center, Mobile Fact Sheet
-              </a>
-            </article>
-          </div>
-
-          <blockquote className="flt-home-quote">
-            <p className="flt-home-quote-text">
-              &ldquo;To empower businesses and individuals through accessible technology,
-              knowledge and innovation, creating opportunities for sustainable growth and
-              a better future.&rdquo;
-            </p>
-            <footer className="flt-home-quote-footer">
-              <cite className="flt-home-quote-cite">Faithandlifetech — Our Vision</cite>
-              <Link to="/about-us" className="flt-home-quote-link">
-                <span>Read our mission and values</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-            </footer>
-          </blockquote>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 9C – FREQUENTLY ASKED QUESTIONS
-          ===================================================================== */}
-      <section className="flt-home-faq-section" aria-labelledby="flt-home-faq-heading">
-        <div className="container flt-section-inner">
-          <div className="flt-home-faq-layout">
-            <div className="flt-home-faq-intro">
-              <h2 id="flt-home-faq-heading" className="flt-section-heading">
-                Frequently Asked Questions
-              </h2>
-              <p className="flt-section-text">
-                Short, direct answers about working with Faithandlifetech and using
-                technology to grow your business.
-              </p>
-              <Link to="/faqs" className="flt-btn-primary" data-magnetic-btn>
-                <span>Browse All FAQs by Topic</span>
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </div>
-
-            <div className="flt-home-faq-list">
-              {HOME_FAQS.map((faq) => (
-                <article key={faq.q} className="flt-home-faq-item">
-                  <h3 className="flt-home-faq-question">{faq.q}</h3>
-                  <p className="flt-home-faq-answer flt-faq-answer">{faq.a}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 10 – FINAL CTA
+      </section>`r`n      {/* =====================================================================`r`n          SECTION 10 – FINAL CTA
           ===================================================================== */}
       <section className="flt-final-cta-section" aria-label="Final Call to Action" data-spotlight-surface data-universe-beat="9">
         <DigitalUniverseBackground variant="dark" nodeCount={32} />

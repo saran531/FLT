@@ -107,26 +107,6 @@
   </url>
 
   <!-- Our Work Pages -->
-  <url>
-    <loc>https://www.faithandlifetech.com/our-work/portfolio</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.faithandlifetech.com/our-work/case-studies</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.faithandlifetech.com/our-work/client-success-stories</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.faithandlifetech.com/our-work/testimonials</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
 
   <!-- Resources Pages -->
   <url>

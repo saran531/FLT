@@ -10,7 +10,7 @@ import {
   isExactPath,
 } from '../../data/navigation'
 import { COMPANY_OFFICES } from '../../data/companyInfo'
-import logoImg from '../../assets/logo/download.webp'
+import footerLogoImg from '../../assets/logo/Footer_logo.png'
 import '../../styles/footer.css'
 
 function Footer() {
@@ -35,15 +35,13 @@ function Footer() {
           <div className="footer-company-col">
             <Link to="/" className="footer-brand" aria-label="Faithandlifetech Home">
               <img
-                src={logoImg}
+                src={footerLogoImg}
                 alt="Faithandlifetech"
                 className="footer-logo-img"
-                width={512}
-                height={512}
+                width={1200}
+                height={1000}
               />
             </Link>
-
-            <p className="footer-tagline">Empowering Businesses. Enriching Lives.</p>
 
             <p className="footer-description">
               Faithandlifetech is a business enablement and digital transformation partner helping

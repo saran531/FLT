@@ -162,21 +162,3 @@ export const ALL_FAQS = FAQ_CATEGORIES.flatMap((category) =>
   })),
 )
 
-export const HOME_FAQS = [
-  {
-    q: 'What does Faithandlifetech do?',
-    a: 'Faithandlifetech is a business enablement and digital transformation partner. We help startups, small and medium businesses, professionals, educational institutions and organisations build websites and applications, adopt AI, improve marketing, create brands, automate processes, set up cloud email and train teams.',
-  },
-  {
-    q: 'How can AI help my business?',
-    a: 'AI can reduce repetitive work, speed up research and content tasks, improve customer response times and surface insights from business data. The best starting point is a specific, high-friction process. We assess where AI fits, then implement practical tools that support your team without disrupting operations.',
-  },
-  {
-    q: 'Do you work with clients outside India and Malaysia?',
-    a: 'Yes. We work with clients internationally through online workshops, cloud collaboration and regular check-ins. Project delivery is structured so you have clear communication, shared documentation, predictable milestones and handover materials regardless of your location.',
-  },
-  {
-    q: 'How do I start a project with Faithandlifetech?',
-    a: 'Send an enquiry through the contact form, request a consultation or message us on WhatsApp. We begin with a short discovery conversation to understand your goals, challenges and timeline, then recommend a practical scope and next steps.',
-  },
-]

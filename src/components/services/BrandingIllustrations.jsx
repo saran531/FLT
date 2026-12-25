@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import heroBrand from '../../assets/services/br-hero-brand.webp';
 import cardLogo from '../../assets/services/br-card-logo.webp';
 import cardGuidelines from '../../assets/services/br-card-guidelines.webp';
